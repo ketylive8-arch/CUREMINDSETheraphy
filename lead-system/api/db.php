@@ -184,6 +184,15 @@ function migrate(PDO $pdo): void
     try { $pdo->exec('ALTER TABLE leads ADD COLUMN source_group TEXT'); } catch (Throwable $e) {}
     try { $pdo->exec('ALTER TABLE leads ADD COLUMN raw_message TEXT'); } catch (Throwable $e) {}
     try { $pdo->exec('ALTER TABLE leads ADD COLUMN urgency TEXT'); } catch (Throwable $e) {}
+    // זיכרון החיבור של שירות הוואטסאפ (Baileys auth), שמור במסד הקבוע כדי שהחיבור
+    // ישרוד אתחולים בלי צורך בדיסק. בלוב JSON יחיד, מאובטח בסוד (worker בלבד).
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS wa_auth (
+            id         TEXT PRIMARY KEY,
+            blob       TEXT NOT NULL,
+            updated_at $now
+        )
+    ");
     // קבוצות וואטסאפ שהמנהלת הוסיפה למעקב (ייבוא מאקסל/הדבקה). המערכת אוספת מהן
     // רק פוסטים שבהם מישהו מבקש שירות — לא קוצרים את המספרים של כל חברי הקבוצה.
     $pdo->exec("

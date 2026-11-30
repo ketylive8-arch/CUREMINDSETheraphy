@@ -102,6 +102,8 @@ try {
         'GET /api/groups'       => handle_list_groups(),
         'POST /api/groups'      => handle_add_groups(),
         'POST /api/wa/ingest'   => handle_wa_ingest(),
+        'GET /api/wa/auth'      => handle_wa_auth_get(),
+        'POST /api/wa/auth'     => handle_wa_auth_set(),
         'POST /api/hunt/run'    => handle_hunt_run(),
         'GET /api/hunt/categories' => handle_hunt_categories(),
         'GET /api/hunt/report'  => handle_hunt_report(),

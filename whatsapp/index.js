@@ -5,7 +5,7 @@
 //  survives restarts. Voice is transcribed with OpenAI Whisper.
 // ============================================================
 import express from "express";
-import baileys, { DisconnectReason, useMultiFileAuthState, downloadMediaMessage } from "@whiskeysockets/baileys";
+import baileys, { DisconnectReason, useMultiFileAuthState, downloadMediaMessage, initAuthCreds, BufferJSON, proto } from "@whiskeysockets/baileys";
 import { Boom } from "@hapi/boom";
 import pino from "pino";
 import QRCode from "qrcode";
@@ -37,10 +37,14 @@ try {
   try { fs.mkdirSync(AUTH_PATH, { recursive: true }); } catch { /* ignore */ }
 }
 
+// When a shared secret is set we persist the WhatsApp link in the lead system's
+// Postgres (via /api/wa/auth) — no disk needed; the link survives restarts.
+const REMOTE_AUTH = !!HUNT_SECRET;
 const view = {
   status: "starting", qr: null, me: null, handled: 0,
-  lastEvent: persistent ? "מתחיל…" : "אין דיסק קבוע — החיבור זמני עד שיתווסף דיסק",
-  persistent,
+  lastEvent: REMOTE_AUTH ? "מתחיל… (זיכרון קבוע במסד הנתונים)"
+    : (persistent ? "מתחיל…" : "אין דיסק קבוע — החיבור זמני עד שיתווסף דיסק"),
+  persistent: REMOTE_AUTH || persistent,
 };
 
 /* ---------------- lead-system API (admin session, cached) ---------------- */
@@ -110,10 +114,74 @@ async function handleCommand(text) {
   return "קיבלתי: “" + t + "”.\nבגרסה הזו אני יודע: סטטוס · אתר לידים · עזרה. בקרוב אבצע גם פקודות חופשיות.";
 }
 
+/* ---------------- auth state kept in Postgres (no disk) ----------------
+ * The link's credentials + signal keys live as one JSON blob in the lead
+ * system's database, loaded on startup and saved (debounced) on every change.
+ * This replaces the need for a persistent disk entirely. Falls back to the
+ * local folder if no shared secret is configured.
+ */
+async function loadAuthBlob() {
+  try {
+    const r = await fetch(API + "/api/wa/auth", { headers: { "X-Hunt-Secret": HUNT_SECRET } });
+    if (!r.ok) return null;
+    const j = await r.json();
+    return j && j.blob ? j.blob : null;
+  } catch { return null; }
+}
+async function saveAuthBlob(blob) {
+  try {
+    await fetch(API + "/api/wa/auth", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Hunt-Secret": HUNT_SECRET },
+      body: JSON.stringify({ blob }),
+    });
+  } catch { /* a failed save is retried on the next change */ }
+}
+async function useRemoteAuthState() {
+  const raw = await loadAuthBlob();
+  const parsed = raw ? JSON.parse(raw, BufferJSON.reviver) : null;
+  const creds = parsed?.creds || initAuthCreds();
+  const keys = parsed?.keys || {};
+  let timer = null;
+  const persist = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => saveAuthBlob(JSON.stringify({ creds, keys }, BufferJSON.replacer)), 1200);
+  };
+  return {
+    state: {
+      creds,
+      keys: {
+        get: (type, ids) => {
+          const out = {};
+          for (const id of ids) {
+            let v = keys[type]?.[id];
+            if (type === "app-state-sync-key" && v) v = proto.Message.AppStateSyncKeyData.fromObject(v);
+            out[id] = v;
+          }
+          return out;
+        },
+        set: (data) => {
+          for (const type in data) {
+            keys[type] = keys[type] || {};
+            for (const id in data[type]) {
+              const v = data[type][id];
+              if (v) keys[type][id] = v; else delete keys[type][id];
+            }
+          }
+          persist();
+        },
+      },
+    },
+    saveCreds: persist,
+  };
+}
+
 /* ---------------- WhatsApp connection ---------------- */
 let sock = null;
 async function connect() {
-  const { state, saveCreds } = await useMultiFileAuthState(AUTH_PATH);
+  const { state, saveCreds } = REMOTE_AUTH
+    ? await useRemoteAuthState()
+    : await useMultiFileAuthState(AUTH_PATH);
   sock = makeWASocket({ auth: state, logger: log, printQRInTerminal: false, syncFullHistory: false });
 
   sock.ev.on("creds.update", saveCreds);

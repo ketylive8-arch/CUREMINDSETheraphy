@@ -247,6 +247,32 @@ function wa_touch_group(string $jid, string $name, bool $gotLead): void
         ->execute([date('Y-m-d H:i:s'), $val]);
 }
 
+/* ----------------------- זיכרון חיבור הוואטסאפ (worker בלבד) ----------------------- */
+
+/** טעינת בלוב החיבור ששמור במסד הקבוע. מאובטח בסוד. */
+function handle_wa_auth_get(): void
+{
+    wa_require_worker();
+    $row = db()->query("SELECT blob FROM wa_auth WHERE id = 'default'")->fetch();
+    json_out(['blob' => $row['blob'] ?? null]);
+}
+
+/** שמירת בלוב החיבור (upsert). מאובטח בסוד. */
+function handle_wa_auth_set(): void
+{
+    wa_require_worker();
+    $in = body();
+    $blob = (string) ($in['blob'] ?? '');
+    if ($blob === '') {
+        json_err('blob ריק');
+    }
+    db()->prepare(
+        "INSERT INTO wa_auth (id, blob, updated_at) VALUES ('default', ?, ?)
+         ON CONFLICT(id) DO UPDATE SET blob = excluded.blob, updated_at = excluded.updated_at"
+    )->execute([$blob, date('Y-m-d H:i:s')]);
+    json_out(['ok' => true, 'bytes' => strlen($blob)]);
+}
+
 /* ------------------------------------------------- ניהול קבוצות (מנהל) */
 
 function handle_list_groups(): void
