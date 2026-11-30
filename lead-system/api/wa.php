@@ -216,16 +216,16 @@ function handle_wa_ingest(): void
          VALUES (?, 'request', ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?)"
     )->execute([
         $owner,
-        $contact !== '' ? $contact : ($group !== '' ? "פונה מקבוצת $group" : 'פונה מקבוצה'),
-        $contact ?: null,
+        u8($contact !== '' ? $contact : ($group !== '' ? "פונה מקבוצת $group" : 'פונה מקבוצה')),
+        u8($contact ?: null),
         $phone ?: null,
-        $c['category'],
-        $c['summary'] ?: null,
-        $group ?: null,
-        mb_substr($text, 0, 1000),
+        u8($c['category']),
+        u8($c['summary'] ?: null),
+        u8($group ?: null),
+        u8(mb_substr($text, 0, 1000)),
         $c['urgency'],
         $phone !== '' ? 'https://wa.me/' . $phone : null,
-        $note,
+        u8($note),
     ]);
     $leadId = last_id('leads');
     log_activity($leadId, $owner, 'wa_lead', ($group ?: 'קבוצה') . ': ' . ($c['summary'] ?: $c['category']));

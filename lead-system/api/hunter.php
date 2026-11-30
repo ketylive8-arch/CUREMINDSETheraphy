@@ -665,8 +665,8 @@ function hunt_run_agent(array $agent, float $deadline): string
                 'INSERT INTO leads (owner_user_id, agent_id, company, email, sector, city, website, source_url, phone, subject, draft, notes, status)
                  VALUES (?,?,?,?,?,?,?,?,?,?,?,?,\'new\')'
             )->execute([
-                $owner, (int) $agent['id'], $b['name'], $email, $cat, $city, $b['website'] ?: null, $src,
-                $b['phone'] ?: null, $subject ?: null, $draft ?: null, $note,
+                $owner, (int) $agent['id'], u8($b['name']), u8($email), u8($cat), u8($city), u8($b['website'] ?: null), u8($src),
+                u8($b['phone'] ?: null), u8($subject ?: null), u8($draft ?: null), u8($note),
             ]);
             log_activity(last_id('leads'), $owner, 'agent_found', "{$agent['name']}: {$b['name']}" . ($email ? " · $email" : ''));
             $new++;

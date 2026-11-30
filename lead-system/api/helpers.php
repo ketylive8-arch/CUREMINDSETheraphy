@@ -129,3 +129,25 @@ function random_token(int $bytes = 32): string
 {
     return rtrim(strtr(base64_encode(random_bytes($bytes)), '+/', '-_'), '=');
 }
+
+/**
+ * Make a string safe to store in Postgres (strict UTF-8). Scraped web pages and
+ * search results sometimes contain broken/truncated byte sequences (e.g. a lone
+ * 0xd7 lead byte from a cut Hebrew character); Postgres rejects the whole INSERT
+ * with SQLSTATE[22021], which silently drops the lead. SQLite accepts it, which
+ * is why this only bit production. Strip invalid byte sequences before storing.
+ */
+function u8(?string $s): ?string
+{
+    if ($s === null || $s === '') {
+        return $s;
+    }
+    if (mb_check_encoding($s, 'UTF-8')) {
+        return $s;
+    }
+    $clean = @iconv('UTF-8', 'UTF-8//IGNORE', $s);
+    if ($clean === false || $clean === '') {
+        $clean = mb_convert_encoding($s, 'UTF-8', 'UTF-8');
+    }
+    return $clean;
+}
