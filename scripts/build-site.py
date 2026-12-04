@@ -74,7 +74,7 @@ def header(path):
 <a class="brand" href="/" aria-label="קטי שגב, לדף הבית">קטי שגב</a>
 <nav class="nav" id="nav" aria-label="ניווט ראשי">{links}<a class="only-m" href="/dashboard">התחברות</a><a class="only-m" href="/contact">צור קשר</a></nav>
 <a class="login" href="/dashboard">התחברות</a>
-<a class="btn" href="{CAL}" target="_blank" rel="noopener">קביעת שיחה</a>
+<a class="btn" href="{CAL}" target="_blank" rel="noopener">שיחת היכרות</a>
 <button class="menu-btn" type="button" aria-label="תפריט" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
 <main id="main">'''
@@ -82,7 +82,7 @@ def header(path):
 
 SOCIAL = [
     ("יוטיוב", "https://www.youtube.com/@ketynlplive", '<path d="M21.6 7.2a2.5 2.5 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 002.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 001.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/>'),
-    ("אינסטגרם", "https://instagram.com/ketysegev", '<path d="M7.5 2h9A5.5 5.5 0 0122 7.5v9a5.5 5.5 0 01-5.5 5.5h-9A5.5 5.5 0 012 16.5v-9A5.5 5.5 0 017.5 2zm0 2A3.5 3.5 0 004 7.5v9A3.5 3.5 0 007.5 20h9a3.5 3.5 0 003.5-3.5v-9A3.5 3.5 0 0016.5 4zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6zm5.3-3.2a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"/>'),
+    ("אינסטגרם", "https://instagram.com/kety_nlp", '<path d="M7.5 2h9A5.5 5.5 0 0122 7.5v9a5.5 5.5 0 01-5.5 5.5h-9A5.5 5.5 0 012 16.5v-9A5.5 5.5 0 017.5 2zm0 2A3.5 3.5 0 004 7.5v9A3.5 3.5 0 007.5 20h9a3.5 3.5 0 003.5-3.5v-9A3.5 3.5 0 0016.5 4zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6zm5.3-3.2a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"/>'),
     ("פייסבוק", "https://www.facebook.com/Ketyse", '<path d="M13.5 22v-8.2h2.8l.5-3.4h-3.3V8.2c0-1 .3-1.7 1.7-1.7h1.7V3.5c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.7H7.2v3.4H10V22z"/>'),
     ("ספוטיפיי", "https://open.spotify.com/episode/3XMpL3GBhi9YQ2FVIZNXd3", '<path d="M12 2a10 10 0 100 20 10 10 0 000-20zm4.6 14.4a.75.75 0 01-1 .3c-2.8-1.7-6.300-2.100-10.400-1.100a.75.75 0 11-.3-1.500c4.500-1 8.400-.6 11.500 1.300.4.2.5.7.2 1zm1.300-3a.94.94 0 01-1.300.3c-3.200-2-8.100-2.500-11.900-1.400a.94.94 0 11-.5-1.800c4.300-1.300 9.700-.7 13.400 1.600.4.2.5.8.3 1.300zm.1-3.100c-3.800-2.300-10.200-2.500-13.900-1.400a1.130 1.130 0 11-.7-2.100c4.200-1.300 11.200-1 15.600 1.600a1.130 1.130 0 01-1 2z"/>'),
     ("Linktree", "https://linktr.ee/Ketysegev", '<path d="M10.900 2h2.200v5.500l3.900-3.900 1.600 1.600-4.200 4.200H20v2.200h-5.800l4.100 4.100-1.600 1.600-4.700-4.700V22h-2.200v-8.400l-4.700 4.700-1.600-1.600 4.100-4.100H4V10.400h5.800L5.600 6.200l1.600-1.600 3.700 3.800z"/>'),
@@ -126,13 +126,9 @@ if(b&&n)b.addEventListener('click',function(){{var o=n.classList.toggle('open');
 '''
 
 
-def btns(primary="לשיחת היכרות", extra=None):
-    s = f'<div class="btns"><a class="btn" href="{CAL}" target="_blank" rel="noopener">{primary}</a>'
-    if extra:
-        s += f'<a class="btn ghost" href="{extra[0]}">{extra[1]}</a>'
-    else:
-        s += f'<a class="btn ghost" href="{WA}" target="_blank" rel="noopener">וואטסאפ</a>'
-    return s + '</div>'
+def btns(primary="לקביעת שיחת היכרות", extra=None):
+    # קריאה אחת לפעולה: קביעת שיחת היכרות ביומן (Calendly). אין כפתור שני לכיוון אחר.
+    return f'<div class="btns"><a class="btn" href="{CAL}" target="_blank" rel="noopener">{primary}</a></div>'
 
 
 def hero(h1, lead, photo=None, alt="", extra_btns=None, paras=()):
@@ -168,7 +164,7 @@ def related(items):
 
 ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "CureMindset · קטי שגב", "url": SITE,
        "logo": SITE + "/images/logo.png", "telephone": "+972-54-3032349", "areaServed": "IL",
-       "founder": {"@type": "Person", "name": "קטי שגב"}, "sameAs": ["https://www.youtube.com/@ketynlplive", "https://instagram.com/ketysegev", "https://www.facebook.com/Ketyse", "https://linktr.ee/Ketysegev", "https://open.spotify.com/episode/3XMpL3GBhi9YQ2FVIZNXd3"],
+       "founder": {"@type": "Person", "name": "קטי שגב"}, "sameAs": ["https://www.youtube.com/@ketynlplive", "https://instagram.com/kety_nlp", "https://www.facebook.com/Ketyse", "https://linktr.ee/Ketysegev", "https://open.spotify.com/episode/3XMpL3GBhi9YQ2FVIZNXd3"],
        "knowsAbout": ["חרדה", "חוסן רגשי", "ביטחון עצמי", "NLP", "אימון רגשי", "ליווי נוער"],
        "address": [{"@type": "PostalAddress", "addressLocality": "קריית מוצקין", "addressCountry": "IL"}, {"@type": "PostalAddress", "addressLocality": "קריית חיים", "addressCountry": "IL"}]}
 PERSON = {"@context": "https://schema.org", "@type": "Person", "name": "קטי שגב", "jobTitle": "מטפלת רגשית ומאמנת מנטלית (NLP)",
@@ -233,19 +229,19 @@ def build():
         "הם יושבים עמוק יותר, בדפוסים שהתת-מודע למד מזמן. הגוף מגיב לפני שהמחשבה מספיקה להגיע.",
         photo="/images/kety-920.jpg", alt="קטי שגב, מטפלת רגשית ומאמנת NLP",
         paras=("שיטת CureMindset עובדת בדיוק שם. על השורש, לא רק על מה שנראה מבחוץ. לנוער, לצעירים ולמבוגרים, בקריית מוצקין, בקריית חיים ובזום לכל הארץ.",),
-        extra_btns=f'<div class="btns"><a class="btn" href="{CAL}" target="_blank" rel="noopener">לקביעת שיחה</a><a class="btn ghost" href="/dashboard">התחברות לאזור האישי</a></div>')
+        extra_btns=btns())
     inside = [("הרגע שלי", "כפתור לרגעי מתח וכאב: נשימה והתבוננות בתחושה, צעד אחרי צעד."), ("תהליך להרגעת כאב", "תהליך מודרך שמלווה אותך בשיחה, בקצב שלך."),
               ("Somatic Tracking", "תרגול קצר של התבוננות בתחושה בגוף, בלי להילחם בה."), ("בדיקה מהירה", "חמש מדידות קצרות שמראות איך זה משתנה."),
               ("מדד חוסן והתקדמות", "מסך אישי שמשקף את ההצלחות והצעד הבא."), ("קיריטי", "העוזרת הדיגיטלית של CureMindset, זמינה בכל שעה.")]
     items = "".join(f"<li><h3>{t}</h3><p>{d}</p></li>" for t, d in inside)
     body += f'''<section class="sec"><div class="wrap wide inside"><div><h2>מה יש בפנים</h2><p class="lead">אזור אישי דיגיטלי שמלווה את הליווי האישי, ולא מחליף אותו.</p><ul class="six">{items}</ul>
-<div class="btns"><a class="btn" href="/practice">לנסות עכשיו</a><a class="btn ghost" href="/today">עוד על הליווי הדיגיטלי</a></div></div>
+<p><a href="/practice">לנסות עכשיו ←</a> &nbsp; <a href="/today">עוד על הליווי הדיגיטלי ←</a></p></div>
 <div class="phone" aria-label="הדגמה חיה של כלי התרגול"><iframe src="/practice?embed=1" title="הדגמה חיה של כלי התרגול המודרך" loading="lazy"></iframe></div></div></section>'''
     body += sec("שלושה דברים שהשיטה עושה", '''<div class="three"><div><h3>בהירות</h3><p>ממפים את הדפוס: מתי הוא מופיע, מה מפעיל אותו ומה קורה רגע לפניו.</p></div>
 <div><h3>שחרור</h3><p>נוגעים במה שמחזיק אותו במקום, כולל עבודה עם הגוף, בלי להילחם בתחושה.</p></div>
 <div><h3>חיווט מחדש והעצמה</h3><p>בונים תגובה חדשה, מתרגלים, ומחזיקים את השינוי בחיים עצמם.</p></div></div><p><a href="/method">להכיר את השיטה ←</a></p>''')
     body += quote("השינוי לא קורה כשמבינים.<br>הוא קורה כשהגוף לומד תגובה חדשה.")
-    body += sec("להאזין", '<p>תרגול מוקלט של שבע דקות בקולה של קטי, לרגעי מתח.</p><p><a class="btn" href="/first-aid">עזרה ראשונה לחרדה</a></p>')
+    body += sec("להאזין", '<p>תרגול מוקלט של שבע דקות בקולה של קטי, לרגעי מתח.</p><p><a href="/first-aid">עזרה ראשונה לחרדה ←</a></p>')
     body += sec("מי אני", '''<p>שמי קטי שגב. אני מטפלת רגשית, מאמנת מנטלית (NLP Master) ומפתחת שיטת CureMindset.</p>
 <p>במשך שנים חיפשתי פתרון. הבנתי הכול בראש, והגוף המשיך להגיב באותה דרך. הפתרון היה במקום שלא חיפשתי: בשכבה שבה הדפוסים נרשמים. מכאן נולדה השיטה, ומכאן אני מלווה היום נוער, צעירים ומבוגרים.</p>
 <p><a href="/about">הסיפור שלי ←</a></p>''')
@@ -284,7 +280,7 @@ def build():
     body = hero('לא כל נער ש"בסדר" הוא באמת בסדר',
                 "הציונים בסדר. החברים בסדר. הוא אומר \"הכול טוב\". ואתם מרגישים שמשהו שם. אתם לא מגזימים.",
                 photo="/images/kety-personal-candid.jpg", alt="קטי שגב בשיחה",
-                extra_btns=btns("שיחת היכרות להורים ולנער/ה"))
+                extra_btns=btns())
     body += sec("מה באמת קורה אצל מתבגרים", '''<p>לפעמים זה כיווץ לפני מבחן, לפעמים שתיקה בבית, לפעמים בריחה למסכים. ולפעמים זה נער שאיבד את החיוך ואי אפשר להצביע על הרגע שבו זה קרה.</p>
 <p>בגיל הזה פועלים יחד מתח הישגי (מבחנים, בגרויות, "מה יהיה איתך"), מתח חברתי (לקבל, לא להתבלט, לא להישאר בחוץ) ומתח זהות (מי אני ומה אני שווה). התוצאה: נער שנראה מתפקד, ובפנים עובד קשה מאוד.</p>''')
     body += sec("מה זה אימון מנטלי, ולמה זה לא טיפול", '''<p>בטיפול עובדים על מה שכבר קרה. באימון בונים את היכולת שתהיה שם בפעם הבאה: כלי, תגובה, תרגול.</p>
@@ -428,7 +424,7 @@ def build():
     body = hero("המאמן המנטלי שלך, זמין 24/7",
                 "בין המפגשים, ולמי שעדיין לא התחיל תהליך אישי, יש לך מקום דיגיטלי פרטי. מבוסס על שיטת CureMindset. תמיד זמין, תמיד ממוקד, תמיד בקצב שלך.",
                 photo="/images/kety-digital.jpg", alt="קטי שגב, ליווי דיגיטלי",
-                extra_btns=f'<div class="btns"><a class="btn" href="/dashboard">היכנס לאזור האישי</a><a class="btn ghost" href="/practice">התחל תרגול עכשיו</a><a class="btn ghost" href="{CAL}" target="_blank" rel="noopener">לשיחת היכרות אישית</a></div>')
+                extra_btns='<div class="btns"><a class="btn" href="/practice">להתחיל תרגול עכשיו</a></div><p class="pg-small">כבר יש לך חשבון? <a href="/dashboard">התחברות</a>. רוצה ליווי אישי? <a href="' + CAL + '" target="_blank" rel="noopener">קביעת שיחת היכרות</a>.</p>')
     body += sec("למה זה בנוי כך", '''<p>רוב האנשים יודעים מה צריך לעשות. הבעיה היא שבשעה שבה המתח עולה, הידע לא מספיק. הגוף כבר מגיב, המחשבות רצות, והכלים נשארים רחוק.</p>
 <p>האזור האישי הדיגיטלי נבנה בדיוק בשביל הרגעים האלה. לא במקום מפגש אישי, אלא כחיזוק אמיתי שלו. וכמקום בטוח לתרגל, גם כשאין לך כוח "לעבוד על עצמך".</p>''')
     body += sec("מה יש בפנים", '''<p><b>מאמן מנטלי חכם.</b> מבוסס על עקרונות CureMindset. אתה בוחר מה מטריד אותך עכשיו, והוא נותן לך תרגיל מדויק והדרכה קולית.</p>
@@ -457,7 +453,7 @@ def build():
          "כלי תרגול מודרך בעברית: כפתור חירום, נשימה, התבוננות בתחושה ותהליך להרגעת כאב. התשובות נשארות במכשיר שלך.", body)
 
     # ---------- מדד חוסן והתקדמות ----------
-    body = hero("מדד חוסן והתקדמות אישי", "השיקוף של התהליך שלך: מה הצלחת, איפה עדיין יש עומס, ומה הצעד הבא. מחושב מהתרגולים והמדידות שלך בלבד.", extra_btns='<div class="btns"><a class="btn" href="/practice#check">לבדיקה מהירה</a><a class="btn ghost" href="/practice">לתרגול מודרך</a></div>')
+    body = hero("מדד חוסן והתקדמות אישי", "השיקוף של התהליך שלך: מה הצלחת, איפה עדיין יש עומס, ומה הצעד הבא. מחושב מהתרגולים והמדידות שלך בלבד.", extra_btns='<div class="btns"><a class="btn" href="/practice#check">לבדיקה מהירה</a></div>')
     body += '<div id="progress"></div><noscript><div class="wrap"><p>המדד דורש JavaScript.</p></div></noscript>'
     body += '<script src="/vendor/react.min.js"></script><script src="/vendor/react-dom.min.js"></script><script src="/progress.js" defer></script>'
     body += note(" המדד אינו אבחון ואינו מחליף טיפול. הנתונים נשמרים במכשיר שלך בלבד.") + related([("/practice", "תרגול מודרך"), ("/today", "הליווי הדיגיטלי"), ("/contact", "צור קשר")])
@@ -476,7 +472,7 @@ def build():
 
     # ---------- צור קשר ----------
     body = hero("בואו נדבר",
-                "הדרך הטובה ביותר להתחיל היא שיחה קצרה, 20 דקות בטלפון או בזום. אני שומעת מה קורה, אתם שואלים כל מה שצריך, ויחד מבינים אם ואיך מתקדמים. אין מכירה בשיחה. יש תשובה ישרה, גם אם היא \"זה לא בשבילכם\".")
+                "הדרך הטובה ביותר להתחיל היא שיחה קצרה, 20 דקות בטלפון או בזום. אני שומעת מה קורה, אתם שואלים כל מה שצריך, ויחד מבינים אם ואיך מתקדמים. אין מכירה בשיחה. יש תשובה ישרה, גם אם היא \"זה לא בשבילכם\".", extra_btns=" ")
     body += sec("איך ליצור קשר", f'<p>טלפון: <a href="tel:0543032349">054-3032349</a></p><p>וואטסאפ: <a href="{WA}" target="_blank" rel="noopener">שליחת הודעה</a></p><p>קביעת שיחה ביומן: <a href="{CAL}" target="_blank" rel="noopener">לבחירת מועד</a></p>')
     body += sec("איפה פוגשים", "<p>קריית מוצקין, מרכז דיאלוג. קריית חיים, מרכז תכלת. ובזום, לכל הארץ. ליווי אישי וקבוצות מתקיימים גם בזום.</p>")
     body += sec("השאירו פרטים ואחזור אליכם", '''<form class="lead-form" id="leadForm" novalidate>
@@ -578,11 +574,11 @@ window.open('https://wa.me/972543032349?text='+encodeURIComponent(t),'_blank','n
     # ---------- עזרה ראשונה לחרדה (תוכן מהעמוד שהועלה, בעיצוב האתר) ----------
     body = hero("עזרה ראשונה לחרדה", "תרגול מודרך קצר שמחזיר את הגוף לרגיעה. שבע דקות, באוזניות, בכל מקום.",
                 paras=["זו לא הרצאה ולא היפנוזה. הקלטה בעברית, בקול שלי, שמובילה אתכם צעד אחר צעד: נשימה, עיגון בגוף ומשפטים שמרגיעים את המערכת. אתם נשארים עם העיניים פקוחות, בשליטה, ויכולים לעצור בכל רגע."],
-                extra_btns='<div class="btns"><a class="btn" href="#listen">להאזין עכשיו</a><a class="btn ghost" href="/practice">לתרגול המודרך</a></div>')
+                extra_btns='<div class="btns"><a class="btn" href="#listen">להאזין עכשיו</a></div>')
     body += '<section class="sec" id="listen"><div class="wrap"><h2>התרגול</h2><p>אם אתם באמצע הצפה, הקשיבו עכשיו. אם אתם רוצים להבין קודם מה זה, קראו את השורות שאחרי.</p><iframe title="עזרה ראשונה לחרדה, פרק בספוטיפיי" class="spot" src="https://open.spotify.com/embed/episode/3XMpL3GBhi9YQ2FVIZNXd3?theme=0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe><p class="pg-small">לא נפתח? <a href="https://open.spotify.com/episode/3XMpL3GBhi9YQ2FVIZNXd3" target="_blank" rel="noopener">להאזנה ישירות בספוטיפיי</a></p></div></section>'
     body += sec("איך להשתמש בזה נכון", "<p>פעם או פעמיים ביום, ועוד פעם אחת ברגע שמרגישים שהמתח עולה. לא בנהיגה ולא בזמן הליכה ברחוב, כדי שהקשב יהיה פנימי ובטוח.</p><p>שלושה שבועות של תרגול יומי עושים את ההבדל. לא בגלל שההקלטה משתנה, אלא בגלל שהגוף לומד להכיר את הדרך חזרה לעצמו ומתחיל לעשות אותה לבד.</p><p>התרגול הזה הוא כלי, לא טיפול. הוא מוריד עומס ברגע נתון, אבל הוא לא מפרק את הדפוס שמפעיל את החרדה. את זה עושים בתהליך אישי.</p>")
     body += sec("למי זה מתאים, ולמי לא", "<p><b>מתאים:</b> לפני שיחה חשובה, לפני מבחן, ברגע של הצפה, לפני שינה, ולמי שנמצא בתהליך ורוצה כלי לתרגול בין המפגשים.</p><p><b>לא מתאים:</b> לחרדה מתמשכת שמנהלת את היום בלי ליווי מקצועי, למי שנמצא במצב פסיכוטי או אחרי טראומה פעילה בלי מטפל שמלווה אותו, ולבני נוער מתחת לגיל שמונה עשרה בלי הסכמת הורה.</p><p><b>ואם זה לא מספיק:</b> אם אחרי כמה ימים של תרגול העומס לא יורד, או שהחרדה מתחילה לצמצם לכם את החיים, זה הסימן לעבור לליווי אישי. שם עובדים על השורש, בקצב שלכם.</p>")
-    body += cta("רוצים להתחיל?", "בחרו מועד לשיחת היכרות, או דברו איתי קודם.") + note() + related([("/anxiety", "חרדה"), ("/practice", "תרגול מודרך"), ("/programs", "תוכניות"), ("/articles/anxiety-body-and-mind", "מאמר: מה קורה בגוף בחרדה")])
+    body += sec("הצעד הבא", '<p>אם התרגול עזר ורוצים ללכת עמוק יותר: <a href="' + CAL + '" target="_blank" rel="noopener">קביעת שיחת היכרות</a>.</p>') + note() + related([("/anxiety", "חרדה"), ("/practice", "תרגול מודרך"), ("/programs", "תוכניות"), ("/articles/anxiety-body-and-mind", "מאמר: מה קורה בגוף בחרדה")])
     page("/first-aid", "first-aid.html", "עזרה ראשונה לחרדה: תרגול מוקלט של שבע דקות | קטי שגב · CureMindset",
          "תרגול מודרך בעברית שמחזיר את הגוף לרגיעה: נשימה, עיגון בגוף ומשפטים מרגיעים. שבע דקות, באוזניות, בכל מקום.", body)
 
