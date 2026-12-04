@@ -523,6 +523,8 @@ window.open('https://wa.me/972543032349?text='+encodeURIComponent(t),'_blank','n
         lead = re.search(r'<p class="lead">(.*?)</p>', inner, re.S)
         lead = lead.group(1) if lead else ""
         inner = re.sub(r'<div class="hero">.*?</div>', "", inner, count=1, flags=re.S)
+        inner = re.sub(r"<h1[^>]*>.*?</h1>", "", inner, count=1, flags=re.S)
+        inner = re.sub(r'<p class="lead">.*?</p>', "", inner, count=1, flags=re.S)
         inner = inner.replace('class="blk"', 'class="sec"')
         inner = re.sub(r'<section class="sec">(.*?)</section>', lambda mm: '<section class="sec"><div class="wrap"><div class="txt">' + mm.group(1) + '</div></div></section>', inner, flags=re.S)
         body = f'<section class="hero"><div class="wrap"><h1>{h1}</h1><p class="lead">{lead}</p></div></section>' + inner
