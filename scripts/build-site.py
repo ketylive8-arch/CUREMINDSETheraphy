@@ -545,9 +545,20 @@ window.open('https://wa.me/972543032349?text='+encodeURIComponent(t),'_blank','n
          "תוכניות CureMindset: נוער 12-17, צעירים 18-25, ליווי אישי למבוגרים וליווי דיגיטלי. קריית מוצקין, קריית חיים וזום.", body)
 
     # ---------- מאמרים ----------
-    rows = "".join(f'<li><h3><a href="/articles/{a["slug"]}">{esc(a["h1"])}</a></h3><p>{esc(a["short"])}</p><p><a class="more" href="/articles/{a["slug"]}">לקרוא עוד</a> <span class="tag">{esc(a["topic"])}</span></p></li>' for a in AD.A)
+    rows = "".join(f'<li data-topic="{esc(a["topic"])}"><h3><a href="/articles/{a["slug"]}">{esc(a["h1"])}</a></h3><p>{esc(a["short"])}</p><p><a class="more" href="/articles/{a["slug"]}">לקרוא עוד</a> <span class="tag">{esc(a["topic"])}</span></p></li>' for a in AD.A)
+    topics = [] 
+    for a in AD.A:
+        if a["topic"] not in topics:
+            topics.append(a["topic"])
+    chips = '<button type="button" class="chip" aria-pressed="true" data-f="">הכל</button>' + "".join(f'<button type="button" class="chip" aria-pressed="false" data-f="{esc(t)}">{esc(t)}</button>' for t in topics)
+    filt = f'<div class="filterbar" role="group" aria-label="סינון מאמרים לפי נושא">{chips}</div><p class="pg-small" id="fcount" aria-live="polite"></p>'
+    fjs = """<script>(function(){var bar=document.querySelector('.filterbar');if(!bar)return;var items=document.querySelectorAll('ul.reads li[data-topic]'),cnt=document.getElementById('fcount');
+bar.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;var f=b.getAttribute('data-f'),n=0;
+bar.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',c===b?'true':'false')});
+items.forEach(function(li){var ok=!f||li.getAttribute('data-topic')===f;li.hidden=!ok;if(ok)n++});
+cnt.textContent=f?('מוצגים '+n+' מאמרים בנושא '+f):'';});})();</script>"""
     body = hero("מאמרים", "מקום לקרוא, להבין ולבחור את הצעד הבא. כל מאמר מחובר לתוכנית ולכלי תרגול באתר.", extra_btns=" ")
-    body += f'<section class="sec"><div class="wrap"><ul class="reads big">{rows}</ul></div></section>'
+    body += f'<section class="sec"><div class="wrap">{filt}<ul class="reads big">{rows}</ul></div></section>' + fjs
     body += cta() + note() + related([("/programs", "תוכניות"), ("/method", "השיטה"), ("/faq", "שאלות נפוצות")])
     page("/articles", "articles.html", "מאמרים על חרדה, חוסן רגשי וביטחון עצמי | קטי שגב · CureMindset",
          "מאמרים בעברית על חרדה, חוסן רגשי, ביטחון עצמי, נוער וצעירים, ועל שיטת CureMindset. מאת קטי שגב.", body)
