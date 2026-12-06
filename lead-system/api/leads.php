@@ -126,11 +126,25 @@ function handle_bounces(): void
 function handle_export(): void
 {
     $u = require_user();
+    // Export honours the same status + search filter as the on-screen list, so
+    // "export" downloads exactly what the user is looking at (e.g. only the
+    // leads that have not been sent yet) — one aggregated list, not the whole pool.
+    $status = $_GET['status'] ?? '';
+    $q = trim((string) ($_GET['q'] ?? ''));
     [$w, $args] = scope_where($u);
-    $st = db()->prepare(
-        "SELECT company, contact, role, linkedin, email, phone, sector, city, status, bounce_reason, sent_at, replied_at, notes
-         FROM leads WHERE 1=1$w ORDER BY company"
-    );
+    $sql = "SELECT company, contact, role, linkedin, email, phone, sector, city, status, bounce_reason, sent_at, replied_at, notes
+            FROM leads WHERE 1=1$w";
+    if ($status !== '' && $status !== 'all') {
+        $sql .= ' AND status = ?';
+        $args[] = $status;
+    }
+    if ($q !== '') {
+        $sql .= ' AND (company LIKE ? OR email LIKE ? OR sector LIKE ?)';
+        $like = "%$q%";
+        array_push($args, $like, $like, $like);
+    }
+    $sql .= ' ORDER BY company';
+    $st = db()->prepare($sql);
     $st->execute($args);
     $headers = ['חברה', 'איש קשר', 'תפקיד', 'לינקדאין', 'מייל', 'טלפון', 'תחום', 'עיר', 'סטטוס', 'סיבת חזרה', 'נשלח', 'ענה', 'הערות'];
     http_response_code(200);

@@ -23,16 +23,17 @@
   }
 
   // Download the leads as a CSV (Excel opens it). Keeps the token in the header.
-  async function exportLeadsCsv() {
+  async function exportLeadsCsv(status, q) {
     try {
       const t = token.get();
-      const res = await fetch("/api/leads/export", { headers: t ? { Authorization: "Bearer " + t } : {} });
+      const qs = "?status=" + encodeURIComponent(status || "all") + "&q=" + encodeURIComponent(q || "");
+      const res = await fetch("/api/leads/export" + qs, { headers: t ? { Authorization: "Bearer " + t } : {} });
       if (!res.ok) throw new Error("export failed");
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "segev-leads-" + new Date().toISOString().slice(0, 10) + ".csv";
+      a.download = "segev-leads-" + (status && status !== "all" ? status + "-" : "") + new Date().toISOString().slice(0, 10) + ".csv";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -300,7 +301,7 @@
       setLeads(r.leads);
     }, [status, q]);
     useEffect(() => { load(); }, [status]);
-    const filters = [["all", "הכל"], ["sent", "נשלחו"], ["bounced", "חזרו"], ["no_reply", "ללא מענה"], ["replied", "ענו"], ["new", "חדשים"]];
+    const filters = [["all", "הכל"], ["new", "לא נשלחו"], ["sent", "נשלחו"], ["no_reply", "ללא מענה"], ["replied", "ענו"], ["bounced", "חזרו"]];
 
     async function act(lead, kind) {
       await onAction(lead, kind);
@@ -308,11 +309,11 @@
     }
     return html`
       <div class="card">
-        <div class="head"><h2>לידים</h2>
+        <div class="head"><h2>מרכז לידים</h2>
           <div style=${{ display: "flex", gap: "8px", alignItems: "center" }}>
-            <span class="muted">${leads ? leads.length + " רשומות" : ""}</span>
+            <span class="muted">${leads ? (leads.length + (status === "new" ? " לידים שלא נשלחו" : " רשומות")) : ""}</span>
             <button class="btn sm" onClick=${() => setAdding(true)}>➕ ליד חדש</button>
-            <button class="btn sm ghost" onClick=${exportLeadsCsv} title="ייצוא לאקסל">⬇ אקסל</button>
+            <button class="btn sm ghost" onClick=${() => exportLeadsCsv(status, q)} title="ייצוא הרשימה הנוכחית לאקסל/CSV">⬇ ייצוא לרשימה</button>
           </div></div>
         <div class="toolbar">
           ${filters.map(([v, l]) => html`<button key=${v} class=${"tab" + (status === v ? " active" : "")} onClick=${() => setStatus(v)}>${l}</button>`)}
