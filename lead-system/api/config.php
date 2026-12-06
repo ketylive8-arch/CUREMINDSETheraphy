@@ -38,6 +38,24 @@ if (!function_exists('env')) {
     }
 }
 
+// Env var names are case-sensitive on Linux. The Anthropic key is sometimes
+// saved as "Anthropic_API_KEY" (mixed case) in the dashboard, but the code
+// reads "ANTHROPIC_API_KEY". Normalize any common variant to the canonical
+// name so the AI features (lead classification, offer personalization) work.
+(function (): void {
+    if (getenv('ANTHROPIC_API_KEY') !== false && getenv('ANTHROPIC_API_KEY') !== '') {
+        return;
+    }
+    foreach (['Anthropic_API_KEY', 'anthropic_api_key', 'ANTHROPIC_KEY', 'CLAUDE_API_KEY'] as $alt) {
+        $v = getenv($alt);
+        if ($v !== false && $v !== '') {
+            putenv("ANTHROPIC_API_KEY=$v");
+            $_ENV['ANTHROPIC_API_KEY'] = $v;
+            return;
+        }
+    }
+})();
+
 /**
  * Accept a single DATABASE_URL (the form Render/Heroku provide:
  * postgres://user:pass@host:port/dbname) and translate it into the PDO DSN +
