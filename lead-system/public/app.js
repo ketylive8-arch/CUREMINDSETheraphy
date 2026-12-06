@@ -890,9 +890,11 @@
           </div>
           <div class="container">
             ${toast && html`<div class="notice">${toast}</div>`}
-            ${tab === "dashboard" && (isClient
-              ? html`<${ClientWelcome} profile=${profile} />`
-              : html`<${React.Fragment}><${Stats} stats=${stats} /><${LeadsTable} onAction=${onAction} /><//>`)}
+            ${tab === "dashboard" && html`<${React.Fragment}>
+              ${isClient && html`<${ClientWelcome} profile=${profile} />`}
+              <${Stats} stats=${stats} />
+              <${LeadsTable} onAction=${onAction} />
+            <//>`}
             ${tab === "bounces" && html`<${Bounces} onAction=${onAction} />`}
             ${tab === "activity" && html`<${Activity} />`}
             ${tab === "agents" && html`<${AgentsHub} />`}
