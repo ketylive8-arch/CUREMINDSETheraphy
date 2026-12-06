@@ -858,30 +858,47 @@
       setTimeout(() => setToast(""), 3500);
     }, [loadStats]);
 
+    const [navOpen, setNavOpen] = useState(false);
     const tabs = isClient
-      ? [["dashboard", "לוח בקרה"]]
-      : [["dashboard", "לוח בקרה"], ["agents", "חיבורי סוכנים"], ["groups", "קבוצות וואטסאפ"], ["bounces", "חזרו"], ["activity", "יומן פעילות"], ["users", "משתמשים"]];
+      ? [["dashboard", "לוח בקרה", "◧"]]
+      : [["dashboard", "לוח בקרה", "◧"], ["agents", "חיבורי סוכנים", "⚡"], ["groups", "קבוצות וואטסאפ", "💬"], ["bounces", "חזרו", "↩"], ["activity", "דוחות", "▤"], ["users", "משתמשים", "👥"]];
+    const cur = tabs.find((t) => t[0] === tab) || tabs[0];
 
     return html`
-      <div class="app">
-        <div class="topbar">
-          <div class="left">
+      <div class=${"app crm" + (navOpen ? " navopen" : "")}>
+        <div class="scrim" onClick=${() => setNavOpen(false)}></div>
+        <aside class="sidebar">
+          <div class="side-brand">
             <div class="logo"><img class="logo-img" src="/logo.svg" alt="Segev" /></div>
-            <div><div class="title">Segev MKG · מערכת לידים</div><div class="sub">שלום, ${user.name}</div></div>
+            <div><div class="title">Segev MKG</div><div class="sub">מערכת לידים</div></div>
           </div>
-          <div class="who"><button class="btn sm ghost" onClick=${onLogout}>יציאה</button></div>
-        </div>
-        <div class="container">
-          <div class="tabs">${tabs.map(([v, l]) => html`<button key=${v} class=${"tab" + (tab === v ? " active" : "")} onClick=${() => setTab(v)}>${l}</button>`)}</div>
-          ${toast && html`<div class="notice">${toast}</div>`}
-          ${tab === "dashboard" && (isClient
-            ? html`<${ClientWelcome} profile=${profile} />`
-            : html`<${React.Fragment}><${Stats} stats=${stats} /><${LeadsTable} onAction=${onAction} /><//>`)}
-          ${tab === "bounces" && html`<${Bounces} onAction=${onAction} />`}
-          ${tab === "activity" && html`<${Activity} />`}
-          ${tab === "agents" && html`<${AgentsHub} />`}
-          ${tab === "groups" && html`<${Groups} />`}
-          ${tab === "users" && html`<${Users} />`}
+          <nav class="side-nav">
+            ${tabs.map(([v, l, ic]) => html`<button key=${v} class=${"snav" + (tab === v ? " active" : "")} onClick=${() => { setTab(v); setNavOpen(false); }}><span class="ic">${ic}</span>${l}</button>`)}
+          </nav>
+          <div class="side-user">
+            <div class="av">${(user.name || "?").slice(0, 2)}</div>
+            <div><b>${user.name}</b><small>${isClient ? "לקוח" : "מנהלת"}</small></div>
+          </div>
+        </aside>
+        <div class="mainarea">
+          <div class="topbar">
+            <div class="left">
+              <button class="burger" onClick=${() => setNavOpen((v) => !v)} aria-label="תפריט">☰</button>
+              <div><div class="title">${cur[1]}</div><div class="sub">שלום, ${user.name}</div></div>
+            </div>
+            <div class="who"><button class="btn sm ghost" onClick=${onLogout}>יציאה</button></div>
+          </div>
+          <div class="container">
+            ${toast && html`<div class="notice">${toast}</div>`}
+            ${tab === "dashboard" && (isClient
+              ? html`<${ClientWelcome} profile=${profile} />`
+              : html`<${React.Fragment}><${Stats} stats=${stats} /><${LeadsTable} onAction=${onAction} /><//>`)}
+            ${tab === "bounces" && html`<${Bounces} onAction=${onAction} />`}
+            ${tab === "activity" && html`<${Activity} />`}
+            ${tab === "agents" && html`<${AgentsHub} />`}
+            ${tab === "groups" && html`<${Groups} />`}
+            ${tab === "users" && html`<${Users} />`}
+          </div>
         </div>
         ${draft && html`<${FollowupModal} draft=${draft} onClose=${() => setDraft(null)} />`}
       </div>`;

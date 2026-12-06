@@ -241,6 +241,41 @@ td .email{color:var(--ink-2);font-size:13px;direction:ltr;text-align:start}
 .entry-note{font-size:13px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:16px}
 .entry .login-card{flex:0 1 380px;margin:0}
 
+/* ---------- CRM sidebar shell (Salesforce-style left nav) ---------- */
+.app.crm{flex-direction:row;min-height:100vh}
+.sidebar{position:sticky;top:0;align-self:flex-start;height:100vh;width:250px;flex:0 0 250px;
+  background:var(--surface);border-inline-end:1px solid var(--line);
+  display:flex;flex-direction:column;gap:6px;padding:18px 12px;overflow-y:auto;z-index:50}
+.side-brand{display:flex;align-items:center;gap:10px;padding:4px 10px 16px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.side-brand .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(150deg,#2B3C62,#15203A);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(21,32,58,.3);flex:0 0 auto}
+.side-brand .title{font-weight:750;font-size:16px;letter-spacing:-.02em}
+.side-brand .sub{font-size:12px;color:var(--ink-2)}
+.side-nav{display:flex;flex-direction:column;gap:3px;flex:1}
+.snav{display:flex;align-items:center;gap:11px;border:none;background:transparent;color:var(--ink-2);
+  border-radius:10px;padding:11px 13px;font-size:14px;font-weight:650;text-align:start;transition:background .14s,color .14s}
+.snav .ic{width:20px;text-align:center;font-size:15px;opacity:.9;flex:0 0 auto}
+.snav:hover{background:var(--panel);color:var(--ink)}
+.snav.active{background:var(--primary-soft);color:var(--primary-ink)}
+.side-user{display:flex;align-items:center;gap:10px;padding:11px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.side-user .av{width:34px;height:34px;border-radius:9px;background:var(--navy);color:#fff;display:flex;align-items:center;
+  justify-content:center;font-weight:700;font-size:13px;flex:0 0 auto}
+.side-user b{font-size:13px}.side-user small{display:block;color:var(--ink-2);font-size:11px}
+.mainarea{flex:1;min-width:0;display:flex;flex-direction:column}
+.app.crm .container{max-width:1080px}
+.burger{display:none;background:transparent;border:1px solid var(--line-2);border-radius:9px;
+  width:38px;height:38px;color:var(--ink);font-size:16px;align-items:center;justify-content:center}
+.app.crm .scrim{display:none}
+@media(max-width:860px){
+  .sidebar{position:fixed;top:0;bottom:0;right:0;transform:translateX(105%);transition:transform .22s;
+    box-shadow:-12px 0 44px rgba(0,0,0,.16)}
+  .app.crm.navopen .sidebar{transform:none}
+  .app.crm .scrim{display:block;position:fixed;inset:0;background:rgba(10,14,22,.4);z-index:45;
+    opacity:0;visibility:hidden;transition:.2s}
+  .app.crm.navopen .scrim{opacity:1;visibility:visible}
+  .burger{display:inline-flex}
+}
+
 @media(max-width:600px){
   th.hide-sm,td.hide-sm{display:none}
   .container{padding:18px 14px 56px}
