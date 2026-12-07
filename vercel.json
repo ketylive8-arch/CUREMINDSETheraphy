@@ -408,6 +408,14 @@
     {
       "source": "/articles/what-is-nlp-coaching",
       "destination": "/articles/what-is-nlp-coaching.html"
+    },
+    {
+      "source": "/articles/what-is-emotional-healing",
+      "destination": "/articles/what-is-emotional-healing.html"
+    },
+    {
+      "source": "/articles/anxiety-at-night",
+      "destination": "/articles/anxiety-at-night.html"
     }
   ]
 }
