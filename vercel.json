@@ -416,6 +416,38 @@
     {
       "source": "/articles/anxiety-at-night",
       "destination": "/articles/anxiety-at-night.html"
+    },
+    {
+      "source": "/articles/teen-closed-door",
+      "destination": "/articles/teen-closed-door.html"
+    },
+    {
+      "source": "/articles/procrastination-is-protection",
+      "destination": "/articles/procrastination-is-protection.html"
+    },
+    {
+      "source": "/articles/teen-exam-anxiety",
+      "destination": "/articles/teen-exam-anxiety.html"
+    },
+    {
+      "source": "/articles/teen-anger-outbursts",
+      "destination": "/articles/teen-anger-outbursts.html"
+    },
+    {
+      "source": "/articles/emotional-anchor",
+      "destination": "/articles/emotional-anchor.html"
+    },
+    {
+      "source": "/articles/limiting-beliefs",
+      "destination": "/articles/limiting-beliefs.html"
+    },
+    {
+      "source": "/articles/emotional-therapist-teens-krayot",
+      "destination": "/articles/emotional-therapist-teens-krayot.html"
+    },
+    {
+      "source": "/articles/intro-call",
+      "destination": "/articles/intro-call.html"
     }
   ]
 }
