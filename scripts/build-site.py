@@ -85,7 +85,6 @@ SOCIAL = [
     ("אינסטגרם", "https://instagram.com/kety_nlp", '<path d="M7.5 2h9A5.5 5.5 0 0122 7.5v9a5.5 5.5 0 01-5.5 5.5h-9A5.5 5.5 0 012 16.5v-9A5.5 5.5 0 017.5 2zm0 2A3.5 3.5 0 004 7.5v9A3.5 3.5 0 007.5 20h9a3.5 3.5 0 003.5-3.5v-9A3.5 3.5 0 0016.5 4zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6zm5.3-3.2a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"/>'),
     ("פייסבוק", "https://www.facebook.com/Ketyse", '<path d="M13.5 22v-8.2h2.8l.5-3.4h-3.3V8.2c0-1 .3-1.7 1.7-1.7h1.7V3.5c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.7H7.2v3.4H10V22z"/>'),
     ("ספוטיפיי", "https://open.spotify.com/episode/3XMpL3GBhi9YQ2FVIZNXd3", '<path d="M12 2a10 10 0 100 20 10 10 0 000-20zm4.6 14.4a.75.75 0 01-1 .3c-2.8-1.7-6.300-2.100-10.400-1.100a.75.75 0 11-.3-1.500c4.500-1 8.400-.6 11.500 1.300.4.2.5.7.2 1zm1.300-3a.94.94 0 01-1.300.3c-3.200-2-8.100-2.500-11.900-1.400a.94.94 0 11-.5-1.800c4.300-1.300 9.700-.7 13.400 1.600.4.2.5.8.3 1.300zm.1-3.100c-3.800-2.300-10.200-2.500-13.900-1.400a1.130 1.130 0 11-.7-2.100c4.200-1.300 11.200-1 15.600 1.600a1.130 1.130 0 01-1 2z"/>'),
-    ("Linktree", "https://linktr.ee/Ketysegev", '<path d="M10.900 2h2.200v5.500l3.900-3.900 1.600 1.600-4.200 4.200H20v2.200h-5.800l4.100 4.100-1.600 1.600-4.700-4.700V22h-2.200v-8.400l-4.700 4.700-1.600-1.600 4.100-4.100H4V10.400h5.800L5.600 6.200l1.600-1.600 3.700 3.800z"/>'),
 ]
 
 
@@ -164,7 +163,7 @@ def related(items):
 
 ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "CureMindset · קטי שגב", "url": SITE,
        "logo": SITE + "/images/logo.png", "telephone": "+972-54-3032349", "areaServed": "IL",
-       "founder": {"@type": "Person", "name": "קטי שגב"}, "sameAs": ["https://www.youtube.com/@ketynlplive", "https://instagram.com/kety_nlp", "https://www.facebook.com/Ketyse", "https://linktr.ee/Ketysegev", "https://open.spotify.com/episode/3XMpL3GBhi9YQ2FVIZNXd3"],
+       "founder": {"@type": "Person", "name": "קטי שגב"}, "sameAs": ["https://www.youtube.com/@ketynlplive", "https://instagram.com/kety_nlp", "https://www.facebook.com/Ketyse", "https://open.spotify.com/episode/3XMpL3GBhi9YQ2FVIZNXd3"],
        "knowsAbout": ["חרדה", "חוסן רגשי", "ביטחון עצמי", "NLP", "אימון רגשי", "ליווי נוער"],
        "address": [{"@type": "PostalAddress", "addressLocality": "קריית מוצקין", "addressCountry": "IL"}, {"@type": "PostalAddress", "addressLocality": "קריית חיים", "addressCountry": "IL"}]}
 PERSON = {"@context": "https://schema.org", "@type": "Person", "name": "קטי שגב", "jobTitle": "מטפלת רגשית ומאמנת מנטלית (NLP)",

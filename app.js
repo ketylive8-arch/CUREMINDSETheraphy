@@ -69,7 +69,7 @@ const PAYMENT_LINKS = {
 };
 
 const MEDIA_LINKS = {
-  linktree: "https://linktr.ee/Ketysegev",
+  linktree: "",
   instagram: "https://instagram.com/kety_nlp",
   youtubeChannel: "https://www.youtube.com/@ketynlplive",
   radio: "https://youtu.be/8q_5IAAJohQ?si=eL3RHvjbHDqWsuqj",
@@ -1625,7 +1625,6 @@ function HbServices() {
     { label: "רדיו חיפה", href: MEDIA_LINKS.radio },
     { label: "פודקאסט", href: MEDIA_LINKS.spotify },
     { label: "ערוץ היוטיוב", href: MEDIA_LINKS.youtubeChannel },
-    { label: "כל הקישורים", href: MEDIA_LINKS.linktree },
   ];
   return (
     <section id="services" className="py-20 sm:py-28 bg-white">

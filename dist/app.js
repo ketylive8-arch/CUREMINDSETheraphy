@@ -143,7 +143,7 @@ const PAYMENT_LINKS = {
   premium: ""
 };
 const MEDIA_LINKS = {
-  linktree: "https://linktr.ee/Ketysegev",
+  linktree: "",
   instagram: "https://instagram.com/kety_nlp",
   youtubeChannel: "https://www.youtube.com/@ketynlplive",
   radio: "https://youtu.be/8q_5IAAJohQ?si=eL3RHvjbHDqWsuqj",
@@ -1885,9 +1885,6 @@ function HbServices() {
   }, {
     label: "ערוץ היוטיוב",
     href: MEDIA_LINKS.youtubeChannel
-  }, {
-    label: "כל הקישורים",
-    href: MEDIA_LINKS.linktree
   }];
   return /*#__PURE__*/React.createElement("section", {
     id: "services",
