@@ -8,6 +8,8 @@
     { "source": "/workshops", "destination": "/index.html" },
     { "source": "/dashboard", "destination": "/index.html" },
     { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/team", "destination": "/team/index.html" },
+    { "source": "/team/", "destination": "/team/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
