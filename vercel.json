@@ -255,12 +255,12 @@
     },
     {
       "source": "/program",
-      "destination": "/dashboard",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/program.html",
-      "destination": "/dashboard",
+      "destination": "/",
       "permanent": true
     },
     {
@@ -281,6 +281,11 @@
     {
       "source": "/app-today.html",
       "destination": "/today",
+      "permanent": true
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/",
       "permanent": true
     }
   ],
@@ -372,10 +377,6 @@
     {
       "source": "/progress",
       "destination": "/progress.html"
-    },
-    {
-      "source": "/dashboard",
-      "destination": "/app.html"
     },
     {
       "source": "/first-aid",

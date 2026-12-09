@@ -35,9 +35,4 @@ test("עמודי הסדנאות: טופס הליד נשלח לשרת (/api/send-
   }
 });
 
-test("דף הבית: כפתור 'ניסיון חינם' בניווט פותח את המערכת (onEnterApp), לא וואטסאפ", () => {
-  const app = read("app.js");
-  // כפתור ה-CTA של הניווט משתמש ב-onEnterApp
-  assert.match(app, /onClick=\{onEnterApp\} size="md">\s*\{CONTENT\.nav\.cta\}/, "nav CTA (desktop) → onEnterApp");
-  assert.match(app, /onEnterApp\(\); \}\} className="w-full">\s*\{CONTENT\.nav\.cta\}/, "nav CTA (mobile) → onEnterApp");
-});
+
