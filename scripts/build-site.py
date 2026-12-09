@@ -561,7 +561,7 @@ window.open('https://wa.me/972543032349?text='+encodeURIComponent(t),'_blank','n
         if P.get("draft") and not PD.HABITS_APPROVED:
             NOINDEX.add(P["path"])
         CRUMB_NAME[P["path"]] = P["crumb"]
-        body = f'<section class="hero"><div class="wrap hero-in"><div><p class="crumbs"><a href="/programs">התוכניות</a> ←</p><p class="tagpill">{P["tag"]}</p><h1>{P["h1"]}</h1><p class="lead">{P["lead"]}</p>{btns()}</div></div></section>'
+        body = f'<section class="hero"><div class="wrap hero-in"><div><p class="crumbs"><a href="/programs">התוכניות</a> ←</p>{('<p class="tagpill">'+P["tag"]+'</p>') if P["tag"] else ""}<h1>{P["h1"]}</h1><p class="lead">{P["lead"]}</p>{btns()}</div></div></section>'
         for t, html_ in P["blocks"]:
             if t == "TRY":
                 body += f'<section class="sec try"><div class="wrap">{html_}</div></section>'
