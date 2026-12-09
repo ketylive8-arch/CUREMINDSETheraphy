@@ -457,6 +457,22 @@
     {
       "source": "/articles/intro-call",
       "destination": "/articles/intro-call.html"
+    },
+    {
+      "source": "/programs/anxiety",
+      "destination": "/programs/anxiety.html"
+    },
+    {
+      "source": "/programs/self-confidence",
+      "destination": "/programs/self-confidence.html"
+    },
+    {
+      "source": "/programs/fears",
+      "destination": "/programs/fears.html"
+    },
+    {
+      "source": "/programs/habits",
+      "destination": "/programs/habits.html"
     }
   ]
 }

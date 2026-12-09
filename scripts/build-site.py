@@ -20,6 +20,9 @@ APP_PATHS = {"/practice", "/progress", "/today", "/first-aid"}
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import articles_data as AD
+import programs_data as PD
+NOINDEX = set()
+CRUMB_NAME = {}
 PAGES = []
 TODAY = "2026-11-23"
 
@@ -34,8 +37,12 @@ def ld(obj):
 def head(title, desc, path, extra=""):
     url = SITE + path
     crumbs = [{"@type": "ListItem", "position": 1, "name": "בית", "item": SITE + "/"}]
-    if path != "/":
+    if path.startswith("/programs/"):
+        crumbs.append({"@type": "ListItem", "position": 2, "name": "תוכניות", "item": SITE + "/programs"})
+        crumbs.append({"@type": "ListItem", "position": 3, "name": CRUMB_NAME.get(path, title.split("|")[0].strip()), "item": url})
+    elif path != "/":
         crumbs.append({"@type": "ListItem", "position": 2, "name": title.split("|")[0].strip(), "item": url})
+    robots = "noindex, nofollow" if path in NOINDEX else "index, follow, max-image-preview:large"
     return f'''<!doctype html>
 <html lang="he" dir="rtl">
 <head>
@@ -43,7 +50,7 @@ def head(title, desc, path, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="{robots}">
 <meta name="theme-color" content="#C29A4B">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
@@ -187,7 +194,8 @@ def readmore(path):
 
 
 def page(path, file, title, desc, body, extra_ld=""):
-    PAGES.append((path, file))
+    if path not in NOINDEX:
+        PAGES.append((path, file))
     if path == "/":
         extra_ld += ld(ORG)
     if path == "/about":
@@ -533,20 +541,46 @@ window.open('https://wa.me/972543032349?text='+encodeURIComponent(t),'_blank','n
         page(path, f"{f}.html", title, desc, body)
 
 
-    # ---------- תוכניות ----------
-    PROGS = [
-        ("/teens", "תוכנית הנוער, גילאי 12 עד 17", "קבוצה קטנה של שלושה מפגשים או ליווי אישי. בונים ויסות, ביטחון עצמי וחוסן, עם כלים לתרגול בין המפגשים. ליווי של קטינים נעשה בהסכמת הורה או אפוטרופוס.", "teen-emotional-resilience"),
-        ("/young-adults", "תוכנית לצעירים, גילאי 18 עד 25", "קבוצה של עד שישה משתתפים בשלושה מפגשים של שעתיים, או ליווי אישי בקצב שלך. לשלבי מעבר, ערפל ועומס אחרי הצבא ובתחילת הדרך.", "young-adults-after-army"),
-        ("/adults", "ליווי אישי למבוגרים", "תהליך ממוקד של 6 עד 10 מפגשים של 50 עד 60 דקות. עובדים על דפוסים חוזרים, חרדה ועומס, דימוי עצמי וחסמים, ובונים שגרה שמחזיקה.", "self-confidence-inner-critic"),
-        ("/today", "ליווי דיגיטלי, בכל שעה", "מאמן מנטלי חכם, תרגול מודרך וכפתור חירום, זמינים בין המפגשים ולפניהם.", "anxiety-body-and-mind"),
-    ]
-    rows = "".join(f'<li><h3><a href="{h}">{esc(t)}</a></h3><p>{esc(d)}</p><p><a class="more" href="{h}">לפרטים על התוכנית</a> <a class="more" href="/articles/{a}">לקרוא עוד על הנושא</a></p></li>' for h, t, d, a in PROGS)
-    body = hero("התוכניות", "שלוש דרכים להתחיל, לפי הגיל והצורך. את ההתאמה בודקים יחד בשיחת היכרות קצרה.", extra_btns=btns())
-    body += f'<section class="sec"><div class="wrap"><ul class="reads big">{rows}</ul></div></section>'
-    body += sec("איפה פוגשים", "<p>בקריית מוצקין (מרכז דיאלוג), בקריית חיים (מרכז תכלת) ובזום, לכל הארץ.</p>")
-    body += cta() + note() + related([("/method", "השיטה"), ("/articles", "מאמרים"), ("/faq", "שאלות נפוצות")])
-    page("/programs", "programs.html", "תוכניות ליווי רגשי לנוער, צעירים ומבוגרים | קטי שגב · CureMindset",
-         "תוכניות CureMindset: נוער 12-17, צעירים 18-25, ליווי אישי למבוגרים וליווי דיגיטלי. קריית מוצקין, קריית חיים וזום.", body)
+    # ---------- תוכניות (תוכן מקובץ התוכן של קטי: scripts/programs_data.py) ----------
+    IX = PD.INDEX
+    cards = [c for c in PD.CARDS if c["slug"] != "habits" or PD.HABITS_APPROVED]
+    crow = "".join(f'<li><p class="tagpill">{c["tag"]}</p><h3><a href="{c["href"]}">{c["title"]}</a></h3><p><b>{c["sub"]}</b></p><p>{c["text"]}</p><p><a class="more" href="{c["href"]}">לתוכנית ←</a></p></li>' for c in cards)
+    age = " · ".join(f'<a href="{h}">{t}</a>' for t, h in IX["by_age"])
+    body = hero(IX["h1"], IX["intro"], extra_btns=btns())
+    body += f'<section class="sec"><div class="wrap wide"><ul class="reads big programs">{crow}</ul></div></section>'
+    body += sec("לפי גיל", f"<p>{age}</p>")
+    body += sec("מה כלול בכל תוכנית", ul(IX["included"]))
+    body += sec("איפה פוגשים", f"<p>{IX['where']}</p>")
+    body += f'<section class="band"><div class="wrap"><h2>{IX["unsure_title"]}</h2><p>{IX["unsure_text"]}</p>{btns()}</div></section>'
+    body += note()
+    page("/programs", "programs.html", IX["title"], IX["desc"], body)
+
+    # ---------- ארבעת דפי התוכנית ----------
+    os.makedirs(os.path.join(ROOT, "programs"), exist_ok=True)
+    for key in PD.PAGES_ORDER:
+        P = PD.PROGRAMS[key]
+        if P.get("draft") and not PD.HABITS_APPROVED:
+            NOINDEX.add(P["path"])
+        CRUMB_NAME[P["path"]] = P["crumb"]
+        body = f'<section class="hero"><div class="wrap hero-in"><div><p class="crumbs"><a href="/programs">התוכניות</a> ←</p><p class="tagpill">{P["tag"]}</p><h1>{P["h1"]}</h1><p class="lead">{P["lead"]}</p>{btns()}</div></div></section>'
+        for t, html_ in P["blocks"]:
+            if t == "TRY":
+                body += f'<section class="sec try"><div class="wrap">{html_}</div></section>'
+                continue
+            if "{{STORY}}" in html_:
+                story = ""
+                if PD.STORY_APPROVED and P.get("story"):
+                    story = f'<blockquote class="story"><b>{P["story"][0]}</b><br>{P["story"][1]}</blockquote>'
+                html_ = html_.replace("{{STORY}}", story)
+            body += f'<section class="sec"><div class="wrap"><h2>{t}</h2><div class="txt">{html_}</div></div></section>'
+        faqh = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in P["faq"])
+        body += f'<section class="sec"><div class="wrap"><h2>שאלות נפוצות</h2><div class="faq">{faqh}</div></div></section>'
+        links = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in P["articles"])
+        body += f'<section class="sec"><div class="wrap"><h2>לקרוא עוד</h2><ul class="list">{links}<li><a href="/programs">חזרה לכל התוכניות</a></li></ul></div></section>'
+        body += f'<section class="band"><div class="wrap"><h2>{PD.CTA_TITLE}</h2><p>{PD.CTA_TEXT}</p>{btns()}</div></section>' + note()
+        fq = ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in P["faq"]]})
+        page(P["path"], "programs/" + key + ".html", P["title"], P["desc"], body, fq)
 
     # ---------- מאמרים ----------
     rows = "".join(f'<li data-topic="{esc(a["topic"])}"><h3><a href="/articles/{a["slug"]}">{esc(a["h1"])}</a></h3><p>{esc(a["short"])}</p><p><a class="more" href="/articles/{a["slug"]}">לקרוא עוד</a> <span class="tag">{esc(a["topic"])}</span></p></li>' for a in AD.A)
@@ -603,6 +637,9 @@ cnt.textContent=f?('מוצגים '+n+' מאמרים בנושא '+f):'';});})();<
     vj["rewrites"] = [r for r in vj["rewrites"] if not r["source"].startswith("/articles/")]
     for a in AD.A:
         vj["rewrites"].append({"source": "/articles/" + a["slug"], "destination": "/articles/" + a["slug"] + ".html"})
+    vj["rewrites"] = [r for r in vj["rewrites"] if not r["source"].startswith("/programs/")]
+    for key in PD.PAGES_ORDER:
+        vj["rewrites"].append({"source": "/programs/" + key, "destination": "/programs/" + key + ".html"})
     json.dump(vj, open(vp, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
     # ---------- מפת אתר ----------

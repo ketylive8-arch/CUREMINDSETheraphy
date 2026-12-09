@@ -266,3 +266,13 @@ h1,h2{letter-spacing:-.02em}
 .nav{transition:none}
 @media(max-width:960px){.nav.open{animation:fadeIn 180ms var(--ease-out)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* דפי תוכנית */
+.tagpill{display:inline-block;font-size:.85rem;font-weight:600;padding:2px 14px;border:1px solid var(--gold-deep);border-radius:999px;color:var(--gold-deep);background:var(--bg);margin:0 0 .6em}
+.crumbs{font-size:.9rem;margin:0 0 .4em}
+.steps{list-style:none;counter-reset:s;margin:.4em 0 1em;padding:0;max-width:680px}
+.steps li{counter-increment:s;position:relative;padding:.5em 3em .5em 0;margin-bottom:.4em}
+.steps li::before{content:counter(s);position:absolute;right:0;top:.35em;width:2em;height:2em;border-radius:50%;background:var(--gold);color:#1F1B16;font-weight:600;display:flex;align-items:center;justify-content:center}
+.steps.plain li::before{background:var(--band);color:var(--ink)}
+.try>.wrap{background:var(--band);border:1.5px solid var(--gold);box-shadow:var(--sh-btn)}
+.story{margin:1em 0;padding:1em 1.2em;border-inline-start:3px solid var(--gold);background:var(--bg);border-radius:12px}
+ul.reads.big.programs li .tagpill{justify-self:start}
