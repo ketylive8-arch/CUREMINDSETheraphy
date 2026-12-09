@@ -11,7 +11,7 @@ CSSV = "20261124a"
 
 DISCLAIMER = ('התכנים באתר הם אימון ותמיכה רגשית בשיטת NLP ו-CureMindset. הם אינם טיפול פסיכולוגי או פסיכיאטרי, '
               'אבחון או תחליף לייעוץ רפואי. הליווי משלים טיפול מקצועי ואינו מחליף אותו, ומי שמטופל כבר מוזמן לעדכן את המטפל/ת. '
-              'במצוקה חריפה, מחשבות על פגיעה עצמית או חשש לסיכון: ער"ן 1201, מד"א 101 או חדר מיון. '
+              ' '
               'ליווי של קטינים נעשה בהסכמת הורה או אפוטרופוס.')
 
 NAV = [("/method", "השיטה"), ("/programs", "תוכניות"), ("/today", "ליווי דיגיטלי"), ("/about", "על קטי"), ("/faq", "שאלות נפוצות")]
@@ -116,7 +116,7 @@ def footer():
 <div><h4>איפה פוגשים</h4><p>קריית מוצקין, מרכז דיאלוג</p><p>קריית חיים, מרכז תכלת</p><p>בזום, לכל הארץ</p></div>
 <div><h4>מידע</h4><a href="/privacy">פרטיות</a><a href="/terms">תנאי שימוש</a><a href="/accessibility">נגישות</a><a href="/responsibility">הבהרת אחריות</a></div>
 </div>
-<p class="legal">© 2026 CureMindset · קטי שגב. במצב חירום: ער"ן 1201 · מד"א 101.</p>
+<p class="legal">© 2026 CureMindset · קטי שגב.</p>
 </div></footer>
 <script>
 (function(){{var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
@@ -447,7 +447,7 @@ def build():
         "למי שרוצה להתחיל בכלים מעשיים לפני שקובעים שיחה",
         "לנוער ולמבוגרים שצריכים תמיכה זמינה ברגע האמת",
         "למי שמרגיש שהידע בראש קיים, אבל הגוף עדיין מגיב אחרת"]))
-    body += sec("חשוב לדעת", "<p>הליווי הדיגיטלי הוא כלי תמיכה ותרגול. הוא אינו מחליף טיפול פסיכולוגי, אבחון או ייעוץ רפואי. במצוקה חריפה פונים לגורם מקצועי או למוקד חירום: ער\"ן 1201, מד\"א 101.</p>")
+    body += sec("חשוב לדעת", "<p>הליווי הדיגיטלי הוא כלי תמיכה ותרגול. הוא אינו מחליף טיפול פסיכולוגי, אבחון או ייעוץ רפואי.</p>")
     body += quote("הגוף שלך כבר יודע להירגע.<br>צריך רק ללמד אותו מחדש, צעד אחד בכל פעם.")
     body += note() + related([("/method", "השיטה"), ("/faq", "שאלות נפוצות"), ("/contact", "צור קשר")])
     page("/today", "app-today.html", "המאמן המנטלי שלך, זמין 24/7 | קטי שגב · CureMindset",
@@ -495,7 +495,7 @@ def build():
 <p id="leadMsg" role="status"></p>
 <button class="btn" type="submit">שליחה</button>
 </form>
-<p class="note" style="border:0;padding-top:12px">הפרטים נשלחים אליי בוואטסאפ לצורך יצירת קשר בלבד ואינם נשמרים באתר. במצוקה חריפה: ער"ן 1201, מד"א 101.</p>
+<p class="note" style="border:0;padding-top:12px">הפרטים נשלחים אליי בוואטסאפ לצורך יצירת קשר בלבד ואינם נשמרים באתר.</p>
 <script>
 (function(){var f=document.getElementById('leadForm');
 f.addEventListener('submit',function(e){e.preventDefault();var m=document.getElementById('leadMsg'),n=f.name.value.trim(),p=f.phone.value.trim();
@@ -544,13 +544,12 @@ window.open('https://wa.me/972543032349?text='+encodeURIComponent(t),'_blank','n
     # ---------- תוכניות (תוכן מקובץ התוכן של קטי: scripts/programs_data.py) ----------
     IX = PD.INDEX
     cards = [c for c in PD.CARDS if c["slug"] != "habits" or PD.HABITS_APPROVED]
-    crow = "".join(f'<li><p class="tagpill">{c["tag"]}</p><h3><a href="{c["href"]}">{c["title"]}</a></h3><p><b>{c["sub"]}</b></p><p>{c["text"]}</p><p><a class="more" href="{c["href"]}">לתוכנית ←</a></p></li>' for c in cards)
+    crow = "".join(f'<li>{('<p class="tagpill">'+c["tag"]+'</p>') if c["tag"] else ""}<h3><a href="{c["href"]}">{c["title"]}</a></h3><p><b>{c["sub"]}</b></p><p>{c["text"]}</p><p><a class="more" href="{c["href"]}">לתוכנית ←</a></p></li>' for c in cards)
     age = " · ".join(f'<a href="{h}">{t}</a>' for t, h in IX["by_age"])
     body = hero(IX["h1"], IX["intro"], extra_btns=btns())
     body += f'<section class="sec"><div class="wrap wide"><ul class="reads big programs">{crow}</ul></div></section>'
     body += sec("לפי גיל", f"<p>{age}</p>")
     body += sec("מה כלול בכל תוכנית", ul(IX["included"]))
-    body += sec("איפה פוגשים", f"<p>{IX['where']}</p>")
     body += f'<section class="band"><div class="wrap"><h2>{IX["unsure_title"]}</h2><p>{IX["unsure_text"]}</p>{btns()}</div></section>'
     body += note()
     page("/programs", "programs.html", IX["title"], IX["desc"], body)

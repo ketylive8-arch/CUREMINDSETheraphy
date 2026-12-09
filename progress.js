@@ -157,7 +157,7 @@
       })) : null;
 
     var reset = h("section", { className: "pg-sec" },
-      h("p", { className: "pg-small" }, "הנתונים נשמרים רק בדפדפן של המכשיר הזה. אם במצוקה חריפה: ער\"ן 1201, מד\"א 101."),
+      h("p", { className: "pg-small" }, "הנתונים נשמרים רק בדפדפן של המכשיר הזה."),
       h("button", { type: "button", className: "btn ghost", onClick: function () {
         if (window.confirm("למחוק את כל נתוני המעקב מהמכשיר הזה?")) { try { localStorage.removeItem("cm_practice_v1"); } catch (e) {} setS(load()); }
       } }, "מחיקת הנתונים מהמכשיר"));
