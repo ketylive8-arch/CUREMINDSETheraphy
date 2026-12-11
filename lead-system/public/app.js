@@ -225,15 +225,15 @@
   function Stats({ stats }) {
     if (!stats) return null;
     const items = [
-      { k: "total", l: "סה״כ לידים", dot: "#C9A96E" },
-      { k: "sent", l: "נשלחו", dot: STATUS.sent.dot },
-      { k: "bounced", l: "חזרו", dot: STATUS.bounced.dot },
-      { k: "no_reply", l: "ללא מענה", dot: STATUS.no_reply.dot },
-      { k: "replied", l: "ענו", dot: STATUS.replied.dot },
+      { k: "total", l: "סה״כ לידים", dot: "#C9A96E", ic: "◉" },
+      { k: "new", l: "לא נשלחו", dot: STATUS.new.dot, ic: "✦" },
+      { k: "sent", l: "נשלחו", dot: STATUS.sent.dot, ic: "✉" },
+      { k: "no_reply", l: "ללא מענה", dot: STATUS.no_reply.dot, ic: "⏳" },
+      { k: "replied", l: "ענו", dot: STATUS.replied.dot, ic: "↩" },
     ];
     return html`<div class="stats">${items.map((i) => html`
       <div class="tile" key=${i.k}>
-        <div class="n">${stats[i.k] ?? 0}</div>
+        <div class="tile-row"><div class="n">${stats[i.k] ?? 0}</div><span class="tile-ic" style=${{ color: i.dot }}>${i.ic}</span></div>
         <div class="l"><span class="dot" style=${{ background: i.dot }}></span>${i.l}</div>
       </div>`)}</div>`;
   }
@@ -291,6 +291,7 @@
   // ---------- Leads table ----------
   function LeadsTable({ onAction }) {
     const [offer, setOffer] = useState(null);
+    const [record, setRecord] = useState(null);
     const [leads, setLeads] = useState(null);
     const [status, setStatus] = useState("all");
     const [q, setQ] = useState("");
@@ -329,22 +330,22 @@
               <th>חברה</th><th>איש קשר</th><th>מייל / טלפון</th><th class="hide-sm">תחום</th><th>סטטוס</th><th>פעולות</th>
             </tr></thead>
             <tbody>
-              ${leads.map((l) => html`<tr key=${l.id}>
+              ${leads.map((l) => html`<tr key=${l.id} class="clickable" onClick=${() => setRecord(l)}>
                 <td><div class="company">${l.company}</div>
                   ${l.bounce_reason && html`<div class="reason">${l.bounce_reason}</div>`}</td>
-                <td>
+                <td onClick=${(e) => e.stopPropagation()}>
                   ${l.contact ? html`<div class="company">${l.contact}</div>` : html`<div class="email">—</div>`}
                   ${l.role && html`<div class="email">${l.role}</div>`}
                   ${l.linkedin && /^https?:\/\//i.test(l.linkedin) && html`<a class="lk" href=${l.linkedin} target="_blank" rel="noopener noreferrer">לינקדאין ↗</a>`}
                 </td>
-                <td>
+                <td onClick=${(e) => e.stopPropagation()}>
                   <div class="email">${l.email || ""}</div>
                   ${l.phone && html`<div class="email">📞 ${l.phone} · <a class="lk" href=${waLink(l.phone)} target="_blank" rel="noopener noreferrer">וואטסאפ ↗</a></div>`}
                   ${!l.email && !l.phone && html`<div class="email">—</div>`}
                 </td>
                 <td class="hide-sm">${l.sector || "—"}</td>
                 <td><${Badge} s=${l.status} /></td>
-                <td><div class="row-actions">
+                <td onClick=${(e) => e.stopPropagation()}><div class="row-actions">
                   ${l.status === "bounced"
                     ? html`<button class="btn sm" onClick=${() => act(l, "refind")}>אתר מייל</button>`
                     : html`<button class="btn sm ghost" onClick=${() => act(l, "followup")}>מייל אחרון</button>`}
@@ -358,6 +359,7 @@
         </div>
         ${adding && html`<${AddLeadModal} onClose=${() => setAdding(false)} onSaved=${() => { setAdding(false); load(); }} />`}
         ${offer && html`<${FollowupModal} draft=${offer} title="ההצעה של הסוכן — טיוטה" onClose=${() => setOffer(null)} />`}
+        ${record && html`<${LeadRecordModal} lead=${record} onClose=${() => setRecord(null)} onAction=${act} />`}
       </div>`;
   }
 
@@ -461,6 +463,50 @@
         </div>
         <div class="m-foot">
           <button class="btn" onClick=${copy}>${copied ? "הועתק ✓" : "העתק טקסט"}</button>
+          <button class="btn ghost" onClick=${onClose}>סגור</button>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  // ---------- Lead record (CRM-style) ----------
+  function LeadRecordModal({ lead, onClose, onAction }) {
+    const [copied, setCopied] = useState(false);
+    function copyEmail() {
+      try { navigator.clipboard.writeText(lead.email || ""); setCopied(true); setTimeout(() => setCopied(false), 1400); } catch (e) {}
+    }
+    const rows = [
+      ["תחום", lead.sector], ["עיר", lead.city], ["איש קשר", lead.contact], ["תפקיד", lead.role],
+      ["טלפון", lead.phone], ["נוצר", (lead.created_at || "").replace("T", " ")], ["עודכן", (lead.updated_at || "").replace("T", " ")],
+    ].filter((r) => r[1]);
+    return html`<div class="modal-bg" onClick=${onClose}>
+      <div class="modal record" onClick=${(e) => e.stopPropagation()}>
+        <div class="m-head">
+          <div><h3>${lead.company}</h3><div class="rec-sub">${lead.sector || ""}${lead.city ? " · " + lead.city : ""}</div></div>
+          <button class="btn sm ghost" onClick=${onClose}>סגירה</button>
+        </div>
+        <div class="m-body">
+          <div class="rec-top">
+            <${Badge} s=${lead.status} />
+            ${lead.email && html`<span class="rec-mail" dir="ltr">${lead.email}</span>`}
+          </div>
+          <div class="rec-grid">
+            ${rows.map((r) => html`<div class="rec-cell"><span class="rec-k">${r[0]}</span><span class="rec-v">${r[1]}</span></div>`)}
+          </div>
+          ${lead.bounce_reason && html`<div class="err" style=${{ marginTop: "12px" }}>סיבת חזרה: ${lead.bounce_reason}</div>`}
+          ${lead.notes && html`<div class="rec-notes"><span class="rec-k">הערות</span><div>${lead.notes}</div></div>`}
+          ${lead.draft && html`<div class="rec-notes"><span class="rec-k">טיוטת הצעה</span><div class="rec-draft">${lead.draft}</div></div>`}
+          <div class="rec-actions">
+            ${lead.email && html`<button class="btn sm ghost" onClick=${copyEmail}>${copied ? "הועתק ✓" : "העתק מייל"}</button>`}
+            ${lead.phone && html`<a class="btn sm ghost" href=${waLink(lead.phone)} target="_blank" rel="noopener noreferrer">וואטסאפ</a>`}
+            ${lead.source_url && /^https?:\/\//i.test(lead.source_url) && html`<a class="btn sm ghost" href=${lead.source_url} target="_blank" rel="noopener noreferrer">מקור</a>`}
+          </div>
+        </div>
+        <div class="m-foot">
+          ${lead.status === "bounced"
+            ? html`<button class="btn" onClick=${() => { onAction(lead, "refind"); onClose(); }}>אתר מייל</button>`
+            : html`<button class="btn" onClick=${() => { onAction(lead, "followup"); onClose(); }}>מייל אחרון</button>`}
+          ${lead.email && lead.status !== "bounced" && html`<button class="btn ghost" onClick=${() => { onAction(lead, "resend"); onClose(); }}>שלח שוב</button>`}
           <button class="btn ghost" onClick=${onClose}>סגור</button>
         </div>
       </div>

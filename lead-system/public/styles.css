@@ -276,6 +276,29 @@ td .email{color:var(--ink-2);font-size:13px;direction:ltr;text-align:start}
   .burger{display:inline-flex}
 }
 
+/* ---------- Scorecard tiles (icon) + clickable rows ---------- */
+.tile-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tile-ic{font-size:19px;opacity:.9;line-height:1}
+tbody tr.clickable{cursor:pointer}
+tbody tr.clickable:hover{background:var(--panel)}
+
+/* ---------- Lead record (CRM record page) ---------- */
+.modal.record{max-width:640px}
+.record .m-head .rec-sub{font-size:12.5px;color:var(--ink-2);margin-top:3px}
+.rec-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.rec-mail{direction:ltr;font-size:13px;color:var(--ink-2);background:var(--panel);border:1px solid var(--line);padding:5px 11px;border-radius:9px}
+.rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.rec-cell{background:var(--surface);padding:11px 15px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.rec-k{font-size:10.5px;color:var(--ink-3);font-weight:800;letter-spacing:.05em}
+.rec-v{font-size:14px;color:var(--ink);font-weight:650;word-break:break-word}
+.rec-notes{margin-top:15px}
+.rec-notes>div{font-size:13.5px;color:var(--ink);line-height:1.65;margin-top:6px;white-space:pre-wrap;
+  background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 14px}
+.rec-draft{max-height:210px;overflow:auto}
+.rec-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px}
+.rec-actions .btn{text-decoration:none}
+@media(max-width:560px){.rec-grid{grid-template-columns:1fr}}
+
 @media(max-width:600px){
   th.hide-sm,td.hide-sm{display:none}
   .container{padding:18px 14px 56px}
