@@ -200,6 +200,18 @@ def page(path, file, title, desc, body, extra_ld=""):
         extra_ld += ld(ORG)
     if path == "/about":
         extra_ld += ld(PERSON)
+    # נוסף 11.12.2026 (סוכן SEO): סכמה מקומית לעמוד הקריות ו-ContactPage לעמוד יצירת קשר. רק עובדות שכבר מופיעות באתר.
+    if path == "/emotional-therapist-krayot":
+        extra_ld += ld({"@context": "https://schema.org", "@type": "ProfessionalService", "name": "קטי שגב · CureMindset, מטפלת רגשית בקריות",
+                        "url": SITE + path, "telephone": "+972543032349", "image": SITE + "/images/kety-920.jpg",
+                        "address": [{"@type": "PostalAddress", "addressLocality": "קריית מוצקין", "addressCountry": "IL"},
+                                    {"@type": "PostalAddress", "addressLocality": "קריית חיים", "addressCountry": "IL"}],
+                        "areaServed": ["קריית מוצקין", "קריית חיים", "קריית ביאליק", "קריית ים", "קריית אתא", "חיפה", "ישראל"],
+                        "provider": {"@type": "Person", "name": "קטי שגב", "url": SITE + "/about"}})
+    if path == "/contact":
+        extra_ld += ld({"@context": "https://schema.org", "@type": "ContactPage", "name": "יצירת קשר · קטי שגב · CureMindset", "url": SITE + path,
+                        "mainEntity": {"@type": "Organization", "name": "CureMindset · קטי שגב", "url": SITE, "telephone": "+972543032349",
+                                       "contactPoint": {"@type": "ContactPoint", "telephone": "+972543032349", "contactType": "customer service", "availableLanguage": "he", "areaServed": "IL"}}})
     if path in SERVICE_NAMES:
         extra_ld += ld({"@context": "https://schema.org", "@type": "Service", "name": SERVICE_NAMES[path], "provider": {"@type": "Person", "name": "קטי שגב"},
                         "areaServed": "IL", "serviceType": "ליווי רגשי ואימון מנטלי", "url": SITE + path})
@@ -604,13 +616,13 @@ cnt.textContent=f?('מוצגים '+n+' מאמרים בנושא '+f):'';});})();<
         path = "/articles/" + a["slug"]
         toc = "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in a["toc"])
         body = hero(esc(a["h1"]), esc(a["answer"]), extra_btns=" ")
-        body += f'<section class="sec art"><div class="wrap"><p class="byline">מאת קטי שגב · עודכן ב-23.11.2026</p><nav class="toc" aria-label="תוכן העניינים"><h2>במאמר</h2><ol>{toc}</ol></nav><div class="txt">{a["body"]}</div></div></section>'
+        body += f'<section class="sec art"><div class="wrap"><p class="byline">מאת קטי שגב · עודכן ב-{a.get("upd_he", "23.11.2026")}</p><nav class="toc" aria-label="תוכן העניינים"><h2>במאמר</h2><ol>{toc}</ol></nav><div class="txt">{a["body"]}</div></div></section>'
         faqh = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(an)}</p></details>" for q, an in a["faq"])
         body += f'<section class="sec"><div class="wrap"><h2>שאלות נפוצות</h2><div class="faq">{faqh}</div></div></section>'
         body += f'<section class="sec"><div class="wrap"><h2>לצעד הבא</h2><p>רוצים להבין אם זה מתאים לכם? <a href="{a["program"][0]}">{esc(a["program"][1])}</a>, או שיחת היכרות קצרה.</p></div></section>'
         body += cta() + note() + related([(a["program"][0], a["program"][1]), ("/articles", "כל המאמרים"), ("/programs", "תוכניות")])
         extra = ld({"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["desc"], "inLanguage": "he",
-                    "datePublished": AD.PUB, "dateModified": TODAY, "mainEntityOfPage": SITE + path,
+                    "datePublished": a.get("pub", AD.PUB), "dateModified": a.get("pub", TODAY), "mainEntityOfPage": SITE + path,
                     "author": {"@type": "Person", "name": "קטי שגב", "url": SITE + "/about"},
                     "publisher": {"@type": "Organization", "name": "CureMindset · קטי שגב", "url": SITE, "logo": {"@type": "ImageObject", "url": SITE + "/images/logo.png"}},
                     "image": SITE + "/images/kety-920.jpg"})
@@ -643,10 +655,11 @@ cnt.textContent=f?('מוצגים '+n+' מאמרים בנושא '+f):'';});})();<
 
     # ---------- מפת אתר ----------
     pr = {"/": "1.0", "/programs": "0.9", "/articles": "0.8"}
+    LASTMOD = {"/articles/" + x["slug"]: x["pub"] for x in AD.A if x.get("pub")}  # תאריך אמיתי למאמרים חדשים בלבד
     urls = [(p, pr.get(p, "0.6" if p.startswith("/articles/") else "0.8")) for p, _ in PAGES] + [("/v3/", "0.6")]
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-            f'  <url><loc>{SITE}{u if u != "/" else "/"}</loc><lastmod>{TODAY}</lastmod><priority>{q}</priority></url>\n' for u, q in urls) + "</urlset>\n")
+            f'  <url><loc>{SITE}{u if u != "/" else "/"}</loc><lastmod>{LASTMOD.get(u, TODAY)}</lastmod><priority>{q}</priority></url>\n' for u, q in urls) + "</urlset>\n")
     # ---------- llms.txt ----------
     lt = open(os.path.join(ROOT, "llms.txt"), encoding="utf-8").read()
     pages_txt = "## עמודים מרכזיים\n" + "".join(f"- [{t}]({SITE}{h}): {d}\n" for h, t, d in [
