@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>סמייל דסק · בוט למרפאות שיניים</title>
+<meta name="claude:search" content="אב-טיפוס עובד, מחובר ל-AI, של בוט שעונה ללידים ממודעות ממומנות של מרפאת שיניים, קובע פגישת ייעוץ ביומן, ולוח בקרה למרפאה עם כל הלידים, השיחות והתורים. מסך צ'אט בסגנון טלפון מעל איור של חדר טיפולים בתכלת, אפור וכתום, לצד לוח ניהול, בעברית מימין לשמאל. נקרא גם בוט לידים, מזכירה דיגיטלית, CRM למרפאת שיניים.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef1f3,#1b2024);--card:light-dark(#ffffff,#252c31);--ink:light-dark(#2b3135,#eef1f3);--soft:light-dark(#5f686e,#a7b0b6);
+--line:light-dark(#d9dfe3,#3a444b);--fill:light-dark(#f4f6f7,#2e363c);
+--sky:light-dark(#1f86b5,#8fd3ef);--skybg:light-dark(#dff2fa,#1d3a48);--orange:#ff7a1f;--orangeink:light-dark(#c4560a,#ffa15e);--orangebg:light-dark(#fff0e4,#43301f);
+--graphite:#2b3135;--sage:light-dark(#2f7d4f,#8fd6a8);--sagebg:light-dark(#e6f5ec,#1f3a2a);--rose:light-dark(#c4314b,#f48a9c);--rosebg:light-dark(#fde9ec,#45222a);
+--amber:light-dark(#9a6a10,#f2c25b);--amberbg:light-dark(#fdf4e1,#3d331c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Assistant,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Secular One",Assistant,sans-serif;font-weight:400;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.util{background:var(--graphite);color:#d9dfe3;font-size:14px;padding:6px max(4vw,16px);display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}
+.util span b{color:#fff}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.logo{display:flex;gap:10px;align-items:center;font-family:"Secular One";font-size:22px}
+.logo svg{flex:none}
+.logo small{display:block;font:500 14px Assistant;color:var(--soft)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{background:var(--fill)}
+nav a[aria-current=page]{background:var(--orange);color:#fff}
+main{max-width:1320px;margin:0 auto;padding:24px max(4vw,16px) 48px}
+.sample{font-size:13px;color:var(--soft);margin:0 0 14px}
+/* demo with treatment-room backdrop */
+.stage{position:relative;background:linear-gradient(180deg,light-dark(#cdebf7,#173646) 0 62%,light-dark(#e3e8eb,#20272c) 62%);overflow:hidden}
+.room{position:absolute;inset:0;width:100%;height:100%}
+.stage main{position:relative;padding-top:clamp(20px,4vw,48px)}
+.split{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:980px){.split{grid-template-columns:minmax(0,1fr)}}
+.intro{padding:clamp(4px,1vw,12px) 0 clamp(150px,18vw,250px)}
+.intro select{background:var(--card)}
+.intro h1{font-size:clamp(30px,3.8vw,46px);margin-bottom:12px}
+.intro p{color:var(--soft);max-width:60ch;margin:0 0 16px}
+.aiTag{display:inline-flex;gap:8px;align-items:center;background:var(--skybg);color:var(--sky);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14.5px;margin-bottom:12px}
+.aiTag i{width:9px;height:9px;border-radius:50%;background:var(--sky);display:inline-block}
+.aiTag.on{background:var(--orangebg);color:var(--orangeink)}.aiTag.on i{background:var(--orange)}
+/* phone */
+.phone{background:var(--graphite);border-radius:42px;padding:11px;box-shadow:0 40px 80px -30px rgba(20,30,40,.6);max-width:400px;width:100%;margin-inline:auto}
+.screen{background:light-dark(#f4f7f8,#1f262b);border-radius:32px;overflow:hidden;display:flex;flex-direction:column;height:min(720px,80vh);min-height:540px}
+.chathead{display:flex;gap:10px;align-items:center;padding:12px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--skybg);display:grid;place-items:center;flex:none}
+.chathead b{display:block;font-family:"Secular One";font-weight:400;font-size:17px}
+.chathead span{font-size:13px;color:var(--sage)}
+.adcard{margin:12px 14px 0;border-radius:16px;padding:10px 12px;font-size:14px;background:var(--orangebg);color:var(--ink)}
+.adcard em{font-style:normal;color:var(--soft);font-size:13px;display:block}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:84%;padding:9px 13px;border-radius:20px;white-space:pre-line;font-size:15.5px;line-height:1.45}
+.m.bot{background:var(--card);align-self:flex-start;border-end-start-radius:6px;box-shadow:0 1px 0 var(--line)}
+.m.me{background:var(--sky);color:#fff;align-self:flex-end;border-end-end-radius:6px}
+:root[data-theme=dark] .m.me{color:#10242e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .m.me{color:#10242e}}
+.m a{color:var(--orangeink);font-weight:700}
+.m.me a{color:inherit}
+.typing{align-self:flex-start;color:var(--soft);font-size:13px;padding:2px 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.chip{border:1.5px solid var(--sky);background:var(--card);color:var(--sky);border-radius:999px;padding:8px 13px;font-weight:700;font-size:14.5px;min-height:40px}
+.chip:hover{background:var(--skybg)}
+form.send{display:flex;gap:8px;padding:10px;background:var(--card);border-top:1px solid var(--line)}
+form.send input{flex:1;border:1px solid var(--line);background:var(--fill);border-radius:999px;padding:10px 16px;font-size:16px;min-height:44px}
+.btn{background:var(--orange);color:#fff;border:0;border-radius:999px;padding:10px 20px;font-weight:700;min-height:44px}
+.btn:hover{filter:brightness(.95)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.restart{display:block;margin:12px auto 0;background:var(--card);border:0;border-radius:999px;padding:8px 16px;color:var(--soft);min-height:44px}
+/* dashboard */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 22px}
+.kpi{background:var(--card);border-radius:20px;padding:14px 16px;border:1px solid var(--line)}
+.kpi .num{font-size:34px}
+.kpi span{font-size:14px;color:var(--soft)}
+.kpi.hi{background:var(--orange);border-color:var(--orange);color:#fff}
+.kpi.hi span{color:#fff3e8}
+.panel{background:var(--card);border-radius:24px;padding:18px;margin-bottom:20px;border:1px solid var(--line)}
+.panel h2{font-size:21px;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.panel h2 small{font:500 14px Assistant;color:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
+@media(max-width:1100px){.cols{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;font-weight:600;color:var(--soft);font-size:13.5px;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--fill)}
+tr.new td:first-child{box-shadow:inset -4px 0 0 var(--orange)}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.p-green{background:var(--sagebg);color:var(--sage)}.p-amber{background:var(--amberbg);color:var(--amber)}.p-red{background:var(--rosebg);color:var(--rose)}.p-gray{background:var(--fill);color:var(--soft)}.p-gold{background:var(--skybg);color:var(--sky)}
+.bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:8px;align-items:center;margin:8px 0;font-size:14.5px}
+.bars i{display:block;height:12px;border-radius:6px;background:var(--sky)}
+.bars b{text-align:end;font-family:"Secular One";font-weight:400}
+.day{margin:0 0 12px}
+.day h3{font:700 15px Assistant;color:var(--soft);margin-bottom:6px}
+.appt{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:14px;background:var(--fill);margin-bottom:6px;font-size:15px;border-inline-start:4px solid var(--sky)}
+.appt b{font-family:"Secular One";font-weight:400;min-width:3.2em}
+.empty{color:var(--soft);font-size:15px}
+dialog{border:0;border-radius:24px;padding:0;max-width:560px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(43,49,53,.5)}
+.dlg{padding:20px;max-height:85vh;overflow-y:auto}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.tx{background:var(--fill);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.tx .m{font-size:14.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+label{font-weight:700;font-size:14.5px;display:block;margin-bottom:4px}
+select,input.f,textarea{border:1px solid var(--line);background:var(--fill);border-radius:12px;padding:10px 12px;font-size:16px;min-height:44px;width:100%}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mode{border:1.5px solid var(--line);border-radius:18px;padding:14px;display:block;cursor:pointer;font-weight:400}
+.mode:has(input:checked){border-color:var(--orange);background:var(--orangebg)}
+.mode b{font-family:"Secular One";font-weight:400;font-size:17px;display:block;margin:4px 0}
+.mode p{margin:0;font-size:14.5px;color:var(--soft)}
+.saved{color:var(--sage);font-weight:700;margin-inline-start:10px}
+[hidden]{display:none!important}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.util{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="util"><span>מרפאת הדגמה · <b>03-555-0142</b></span><span>א׳–ה׳ 09:00–19:00 · ו׳ 08:00–13:00 · הבוט עונה 24/7</span></div>
+<header>
+  <div class="logo">
+    <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 6c3 0 5 2 8 2s5-2 8-2c5 0 7 4 7 9 0 6-3 9-4 15-1 4-2 6-4 6-3 0-2-9-7-9s-4 9-7 9c-2 0-3-2-4-6-1-6-4-9-4-15 0-5 2-9 7-9z" fill="#8fd3ef" stroke="#1f86b5" stroke-width="2"/><path d="M14 11c2 0 3 1 6 1" stroke="#ff7a1f" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+    <div>סמייל דסק<small>אף ליד מהמודעות לא הולך לאיבוד</small></div>
+  </div>
+  <nav aria-label="תצוגות">
+    <a href="#demo" data-v="demo">הדגמה חיה</a>
+    <a href="#clinic" data-v="clinic">לוח המרפאה</a>
+    <a href="#setup" data-v="setup">הגדרות ויומן</a>
+  </nav>
+</header>
+
+<div class="stage" id="stageWrap">
+<svg class="room" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <defs>
+  <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fbff"/><stop offset="1" stop-color="#bfe6f5"/></linearGradient>
+  <linearGradient id="chair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f686e"/><stop offset="1" stop-color="#3a4247"/></linearGradient>
+  <radialGradient id="glow" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff6dc" stop-opacity=".9"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></radialGradient>
+ </defs>
+ <g transform="translate(1440 140) scale(-1 1)">
+ <!-- window -->
+ <g opacity=".9">
+  <rect x="1010" y="-40" width="330" height="360" rx="22" fill="#e6eef2"/>
+  <rect x="1028" y="-22" width="294" height="324" rx="14" fill="url(#win)"/>
+  <path d="M1028 200c60-40 120-30 170 0s90 20 124-10v112H1028z" fill="#d7eef7"/>
+  <rect x="1172" y="-22" width="8" height="324" fill="#e6eef2"/>
+  <rect x="1028" y="136" width="294" height="8" fill="#e6eef2"/>
+ </g>
+ <!-- cabinet -->
+ <g>
+  <rect x="80" y="520" width="380" height="250" rx="16" fill="#d3dade"/>
+  <rect x="80" y="520" width="380" height="18" rx="9" fill="#eef1f3"/>
+  <rect x="104" y="560" width="160" height="190" rx="10" fill="#c3ccd1"/><rect x="276" y="560" width="160" height="90" rx="10" fill="#c3ccd1"/><rect x="276" y="660" width="160" height="90" rx="10" fill="#c3ccd1"/>
+  <rect x="170" y="648" width="30" height="6" rx="3" fill="#8a959b"/><rect x="342" y="600" width="30" height="6" rx="3" fill="#8a959b"/><rect x="342" y="700" width="30" height="6" rx="3" fill="#8a959b"/>
+  <!-- tooth model -->
+  <path d="M150 470c10 0 16 5 26 5s16-5 26-5c15 0 21 12 21 27 0 18-9 27-12 45-3 12-6 18-12 18-9 0-6-27-23-27s-14 27-23 27c-6 0-9-6-12-18-3-18-12-27-12-45 0-15 6-27 21-27z" fill="#fff" stroke="#c3ccd1" stroke-width="3"/>
+  <rect x="300" y="470" width="90" height="50" rx="10" fill="#ff7a1f" opacity=".85"/>
+  <rect x="312" y="482" width="66" height="8" rx="4" fill="#fff" opacity=".8"/>
+ </g>
+ <!-- dental chair -->
+ <g>
+  <ellipse cx="960" cy="860" rx="300" ry="26" fill="#2b3135" opacity=".14"/>
+  <rect x="900" y="700" width="60" height="150" rx="14" fill="#8a959b"/>
+  <rect x="820" y="830" width="240" height="30" rx="15" fill="#5f686e"/>
+  <path d="M690 560c0-20 16-34 36-34h330c40 0 70 22 86 56l70 140c8 18-4 36-24 36H760c-38 0-70-30-70-68z" fill="url(#chair)"/>
+  <path d="M1110 560 L1220 330c8-16 28-22 44-12l10 6c14 9 18 27 9 41L1170 600z" fill="url(#chair)"/>
+  <rect x="1250" y="270" width="80" height="54" rx="27" fill="#5f686e" transform="rotate(30 1290 297)"/>
+  <path d="M700 560h360" stroke="#7c878d" stroke-width="4" opacity=".6"/>
+  <rect x="620" y="600" width="90" height="40" rx="20" fill="#5f686e"/>
+  <!-- tray -->
+  <path d="M600 440h150" stroke="#9aa5ab" stroke-width="10" stroke-linecap="round"/>
+  <rect x="560" y="420" width="120" height="16" rx="8" fill="#eef1f3" stroke="#c3ccd1" stroke-width="2"/>
+  <path d="M760 440v260" stroke="#9aa5ab" stroke-width="10"/>
+ </g>
+ <!-- plant -->
+ <g>
+  <rect x="1330" y="640" width="70" height="90" rx="12" fill="#ff7a1f"/>
+  <path d="M1365 640c-30-60-10-110 0-130 10 20 30 70 0 130z" fill="#5f8f74"/><path d="M1365 640c-50-30-60-70-60-90 25 5 55 40 60 90z" fill="#6fa486"/><path d="M1365 640c40-35 55-70 55-95-25 8-50 45-55 95z" fill="#6fa486"/>
+ </g>
+ </g>
+</svg>
+
+<main>
+  <!-- DEMO -->
+  <section id="v-demo">
+    <div class="split">
+      <div>
+        <div class="phone">
+          <div class="screen">
+            <div class="chathead">
+              <div class="avatar"><svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 6c3 0 5 2 8 2s5-2 8-2c5 0 7 4 7 9 0 6-3 9-4 15-1 4-2 6-4 6-3 0-2-9-7-9s-4 9-7 9c-2 0-3-2-4-6-1-6-4-9-4-15 0-5 2-9 7-9z" fill="#1f86b5"/></svg></div>
+              <div><b id="cName">מרפאת שיניים</b><span id="aiHead">עונה מיד · 24/7</span></div>
+            </div>
+            <div class="adcard" id="adcard"></div>
+            <div class="msgs" id="msgs" aria-live="polite"></div>
+            <div class="chips" id="chips"></div>
+            <form class="send" id="send">
+              <input id="inp" autocomplete="off" placeholder="כתבו הודעה…" aria-label="הודעה לבוט">
+              <button class="btn" type="submit">שליחה</button>
+            </form>
+          </div>
+        </div>
+        <button class="restart" id="restart" type="button">התחלת שיחה חדשה כמטופל/ת אחר/ת</button>
+      </div>
+      <div>
+        <div class="intro">
+          <div class="aiTag" id="aiTag"><i></i><span>מנוע מקומי פעיל</span></div>
+          <h1>כל פנייה מהמודעה מקבלת מענה תוך שניות, וקובעת ייעוץ ביומן</h1>
+          <p>משמאל: מה שהמטופל רואה כשהוא לוחץ על מודעה ממומנת בפייסבוק או באינסטגרם. נסו לכתוב כמו מטופל אמיתי ("כמה עולה שתל?", "כואבת לי השן", "אני מפחד מרופא שיניים"). מימין: מה שהמרפאה רואה, ומתעדכן בזמן אמת.</p>
+          <div class="row" style="margin:0 0 18px">
+            <label for="src" style="margin:0">המטופל הגיע מ:</label>
+            <select id="src" style="width:auto">
+              <option value="fb">מודעה בפייסבוק · השתלות</option>
+              <option value="ig">מודעה באינסטגרם · יישור שקוף</option>
+              <option value="ig2">מודעה באינסטגרם · ציפויים</option>
+              <option value="wa">וואטסאפ מהאתר</option>
+            </select>
+          </div>
+        </div>
+        <div class="kpis" id="miniKpis"></div>
+        <div class="panel">
+          <h2>הליד הזה, כפי שהמרפאה רואה אותו <small>מתעדכן תוך כדי השיחה</small></h2>
+          <div id="liveLead" class="empty">כשהמטופל יכתוב את ההודעה הראשונה, הליד יופיע כאן.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main></div>
+<main>
+  <!-- CLINIC -->
+  <section id="v-clinic" hidden>
+    <p class="sample">הלידים שמסומנים "לדוגמה" הם נתוני הדגמה. לידים שתיצרו בהדגמה החיה נשמרים בדפדפן הזה בלבד.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="cols">
+      <div class="panel">
+        <h2>לידים ושיחות <small id="leadCount"></small></h2>
+        <div class="row" style="margin:0 0 10px">
+          <input class="f" id="q" placeholder="חיפוש לפי שם, טלפון או טיפול" aria-label="חיפוש" style="flex:1 1 200px;width:auto">
+          <select id="fStatus" aria-label="סינון לפי סטטוס" style="flex:0 1 180px;width:auto"></select>
+        </div>
+        <table class="stack">
+          <thead><tr><th>שם</th><th>מקור</th><th>מתעניין ב</th><th>דחיפות</th><th>סטטוס</th><th>ייעוץ</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div>
+        <div class="panel">
+          <h2>יומן ייעוצים <small>7 הימים הקרובים</small></h2>
+          <div id="cal"></div>
+        </div>
+        <div class="panel">
+          <h2>מאיפה מגיעים הלידים</h2>
+          <div class="bars" id="bars"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETUP -->
+  <section id="v-setup" hidden>
+    <div class="panel">
+      <h2>פרטי המרפאה <small>הבוט משתמש בהם בכל תשובה</small></h2>
+      <form id="setForm">
+        <div class="grid2">
+          <div><label for="s_name">שם המרפאה</label><input class="f" id="s_name"></div>
+          <div><label for="s_doc">שם הרופא/ה</label><input class="f" id="s_doc"></div>
+          <div><label for="s_addr">כתובת</label><input class="f" id="s_addr"></div>
+          <div><label for="s_phone">טלפון המרפאה</label><input class="f" id="s_phone" inputmode="tel"></div>
+          <div><label for="s_hours">שעות פעילות (א׳–ה׳)</label><input class="f" id="s_hours" placeholder="09:00-19:00"></div>
+          <div><label for="s_price">עלות פגישת ייעוץ</label><input class="f" id="s_price"></div>
+        </div>
+        <h2 style="font-size:20px;margin:24px 0 12px">איך נקבע התור ביומן</h2>
+        <div class="modes">
+          <label class="mode"><input type="radio" name="mode" value="built"> <b>יומן מובנה בסמייל דסק</b><p>הבוט מציע מועדים פנויים בתוך השיחה, והתור נכנס ישר ליומן כאן. למטופל נשלח קישור "הוספה ליומן Google".</p></label>
+          <label class="mode"><input type="radio" name="mode" value="gcal"> <b>דף הזמנת תורים של Google Calendar</b><p>למרפאה שכבר עובדת עם Google Calendar: הבוט שולח קישור לדף הזמנת התורים, והתור נכנס ליומן של הרופא.</p></label>
+          <label class="mode"><input type="radio" name="mode" value="cal"> <b>Cal.com או Calendly</b><p>מסונכרן עם Google או Outlook של המרפאה. בגרסת הייצור הבוט שולף מועדים פנויים ומזמין דרך ה-API, בלי לצאת מהשיחה.</p></label>
+        </div>
+        <div style="margin-top:14px" id="linkWrap"><label for="s_link">קישור לדף הזמנת התורים</label><input class="f" id="s_link" placeholder="https://calendar.app.google/..." inputmode="url"></div>
+        <div class="row"><button class="btn" type="submit">שמירה</button><span class="saved" id="saved" hidden>נשמר</span>
+        <button class="btn ghost" type="button" id="reset">איפוס נתוני ההדגמה</button></div>
+      </form>
+    </div>
+    <div class="panel">
+      <h2>מה הבוט יודע לעשות</h2>
+      <div class="bars" style="display:none"></div>
+      <ul style="margin:0;padding-inline-start:20px;columns:2 260px;gap:28px">
+        <li>עונה תוך שניות, גם בלילה ובשבת, בפייסבוק, באינסטגרם, בוואטסאפ ובאתר</li>
+        <li>מזהה את הטיפול (שתלים, יישור, ציפויים, הלבנה, ילדים, בדיקה) ושואל שאלת סינון אחת</li>
+        <li>עונה על מחיר בלי להתחייב למחיר, ומוביל לפגישת ייעוץ</li>
+        <li>מזהה כאב, נפיחות ושבר, מסמן "דחוף" ומציע את התור הקרוב</li>
+        <li>בסימנים מסוכנים (קושי לנשום, נפיחות שמתפשטת לעין או לצוואר) מפנה מיד למד״א 101</li>
+        <li>מרגיע מטופלים חרדים, ועונה על קופות חולים וביטוחים</li>
+        <li>קובע ייעוץ ביומן ושולח אישור וקישור ליומן Google</li>
+        <li>לא נותן אבחנה רפואית ולא מבטיח תוצאות</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+
+/* ---------- settings ---------- */
+const DEF={name:'מרפאת חיוך לבן',doc:'ד״ר נועה לוי',addr:'רחוב הדוגמה 12, רמת גן',phone:'03-555-0142',hours:'09:00-19:00',price:'ללא עלות',mode:'built',link:''};
+let S=Object.assign({},DEF,store.get('sd_set',{}));
+
+/* ---------- data ---------- */
+const STAT={new:['חדש','p-gold'],chat:['בשיחה','p-amber'],booked:['נקבע ייעוץ','p-green'],came:['הגיע/ה','p-green'],lost:['לא רלוונטי','p-gray']};
+const SRC={fb:'פייסבוק ממומן',ig:'אינסטגרם ממומן',ig2:'אינסטגרם ממומן',wa:'וואטסאפ',site:'אתר'};
+const AD={fb:['השתלות שיניים · ייעוץ ראשון ללא עלות','מודעה ממומנת בפייסבוק'],ig:['יישור שיניים שקוף · תוצאות תוך חודשים','מודעה ממומנת באינסטגרם'],ig2:['ציפויים והלבנה · חיוך חדש','מודעה ממומנת באינסטגרם'],wa:['לחצתם על "דברו איתנו בוואטסאפ" באתר','וואטסאפ']};
+const pad=n=>String(n).padStart(2,'0');
+const dayKey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+function at(dayOff,h,m){const d=new Date();d.setDate(d.getDate()+dayOff);d.setHours(h,m,0,0);return d.getTime()}
+function seed(){
+  const t=Date.now(),H=3600e3;
+  return [
+    {id:'s1',sample:1,name:'מיכל א.',phone:'050-555-0101',src:'fb',interest:'השתלות',detail:'כמה שיניים',urgent:0,status:'booked',created:t-20*H,after:1,appt:nextWork(1,10,0),msgs:[['me','היי, ראיתי את המודעה על השתלות'],['bot','היי! כאן העוזר הדיגיטלי של המרפאה. איך קוראים לך?'],['me','מיכל'],['bot','נעים מאוד מיכל! כמה שיניים חסרות בערך?'],['me','כמה שיניים'],['bot','מעולה, נקבע לך ייעוץ. נתראה!']]},
+    {id:'s2',sample:1,name:'יוסי כ.',phone:'052-555-0144',src:'fb',interest:'כאב / דחוף',detail:'נפיחות קלה',urgent:1,status:'booked',created:t-3*H,after:0,appt:nextWork(0,17,30),msgs:[['me','כואבת לי שן כבר יומיים'],['bot','מצטער לשמוע. יש נפיחות או חום?'],['me','נפיחות קלה'],['bot','סימנתי את הפנייה כדחופה וקבעתי את התור הקרוב.']]},
+    {id:'s3',sample:1,name:'נועה ש.',phone:'054-555-0177',src:'ig',interest:'יישור שקוף',detail:'צפיפות קלה',urgent:0,status:'chat',created:t-50*60e3,after:1,appt:null,msgs:[['me','כמה עולה יישור שקוף?'],['bot','המחיר תלוי בבדיקה... להציע מועד לייעוץ?'],['me','אחשוב על זה']]},
+    {id:'s4',sample:1,name:'אבי מ.',phone:'058-555-0123',src:'ig2',interest:'ציפויים והלבנה',detail:'ציפויים',urgent:0,status:'came',created:t-4*24*H,after:0,appt:at(-3,11,0),msgs:[['me','מעניין אותי ציפויים'],['bot','נקבע ייעוץ ליום שלישי 11:00']]},
+    {id:'s5',sample:1,name:'רונית ב.',phone:'053-555-0190',src:'wa',interest:'בדיקה וניקוי',detail:'',urgent:0,status:'new',created:t-12*60e3,after:1,appt:null,msgs:[['me','שלום, אפשר לקבוע בדיקה?']]},
+    {id:'s6',sample:1,name:'דני ל.',phone:'050-555-0166',src:'fb',interest:'השתלות',detail:'לסת שלמה',urgent:0,status:'booked',created:t-30*H,after:1,appt:nextWork(2,13,0),msgs:[['me','צריך שיקום של כל הלסת העליונה'],['bot','זה בדיוק המקרה לייעוץ מקיף עם סריקה. קבענו!']]},
+    {id:'s7',sample:1,name:'שירה ג.',phone:'052-555-0111',src:'ig',interest:'יישור שקוף',detail:'',urgent:0,status:'lost',created:t-6*24*H,after:0,appt:null,msgs:[['me','מחפשת רק מחיר'],['bot','אשמח לעזור…']]}
+  ];
+}
+function nextWork(off,h,m){const d=new Date();d.setDate(d.getDate()+off);while(d.getDay()===5||d.getDay()===6)d.setDate(d.getDate()+1);d.setHours(h,m,0,0);return d.getTime()}
+let L=store.get('sd_leads',null)||seed();
+const save=()=>store.set('sd_leads',L);
+
+/* ---------- slots ---------- */
+function hours(){const m=/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/.exec(S.hours||'');return m?[+m[1]+m[2]/60,+m[3]+m[4]/60]:[9,19]}
+function freeSlots(urgent){
+  const [o,c]=hours(),out=[],taken=new Set(L.filter(l=>l.appt).map(l=>l.appt));
+  const times=urgent?[[9,0],[10,30],[12,0],[14,0],[16,30],[17,30],[18,30]]:[[9,30],[11,0],[13,0],[16,30],[18,0]];
+  for(let off=0;off<10&&out.length<(urgent?3:5);off++){
+    const d=new Date();d.setDate(d.getDate()+off);const wd=d.getDay();
+    if(wd===6)continue;
+    const [oo,cc]=wd===5?[8,13]:[o,c];
+    let perDay=0;
+    for(const [h,m] of times){
+      const v=h+m/60;if(v<oo||v+.5>cc)continue;
+      d.setHours(h,m,0,0);const ts=d.getTime();
+      if(ts<Date.now()+90*60e3||taken.has(ts))continue;
+      out.push(ts);if(++perDay>=(urgent?3:2)||out.length>=(urgent?3:5))break;
+    }
+  }
+  return out;
+}
+const fmtSlot=ts=>{const d=new Date(ts),today=new Date();const tm=new Date();tm.setDate(tm.getDate()+1);
+  const dn=dayKey(d)===dayKey(today)?'היום':dayKey(d)===dayKey(tm)?'מחר':d.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'numeric'});
+  return dn+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+function gcalUrl(l){const s=new Date(l.appt),e=new Date(l.appt+30*60e3);
+  const f=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('פגישת ייעוץ · '+S.name)+'&dates='+f(s)+'/'+f(e)+'&ctz=Asia/Jerusalem&details='+encodeURIComponent('פגישת ייעוץ עם '+S.doc+'. טלפון המרפאה: '+S.phone)+'&location='+encodeURIComponent(S.addr)}
+
+/* ---------- bot brain ---------- */
+const T={
+  impl:{label:'השתלות',keys:['שתל','השתל','חסרה','חסרות','עקר','גשר','תותב','לסת'],
+    say:n=>`${n?n+', ':''}השתלות הן בדיוק התחום של ${S.doc}. בפגישת הייעוץ עושים בדיקה, ובמידת הצורך צילום, ומקבלים תוכנית טיפול והצעת מחיר מסודרת, בלי התחייבות.\nכדי שאדע להכין את הרופא/ה: כמה שיניים חסרות בערך?`,
+    q:['שן אחת','כמה שיניים','לסת שלמה','לא בטוח/ה']},
+  align:{label:'יישור שקוף',keys:['יישור','אינויזליין','invisalign','קשתיות','גשר יישור','עקומ','צפיפ','רווח'],
+    say:n=>`${n?n+', ':''}יישור שקוף הוא פתרון כמעט בלתי נראה, ומתאים לרוב המבוגרים. בייעוץ בודקים התאמה ומראים הדמיה של התוצאה.\nמה הכי מפריע לך היום?`,
+    q:['צפיפות','רווחים','שיניים בולטות','רוצה רק לבדוק התאמה']},
+  aes:{label:'ציפויים והלבנה',keys:['ציפוי','ציפויים','הלבנ','אסתט','חיוך','כתמ','צהוב','למינייט'],
+    say:n=>`${n?n+', ':''}שינוי בחיוך עושה המון לביטחון. בייעוץ ${S.doc} בודק/ת מה מתאים לך: הלבנה, ציפויי חרסינה או קומפוזיט.\nמה היית רוצה לשנות בחיוך?`,
+    q:['צבע השיניים','צורה וגודל','שן שבורה או סדוקה','הכול']},
+  pain:{label:'כאב / דחוף',keys:['כאב','כואב','כואבת','נפיח','נפוח','דימום','שבר','נשבר','נשברה','דלקת','מוגלה','דחוף','חירום','רגיש'],urgent:1,
+    say:n=>`${n?n+', ':''}מצטער/ת לשמוע. נדאג שתראו רופא/ה כמה שיותר מהר.\nיש נפיחות בפנים או חום?`,
+    q:['אין נפיחות','נפיחות קלה','נפיחות גדולה או חום']},
+  check:{label:'בדיקה וניקוי',keys:['בדיקה','ניקוי','שיננית','אבנית','סתימ','ביקורת'],
+    say:n=>`${n?n+', ':''}בשמחה. אפשר לקבוע בדיקה, ואם צריך גם ניקוי אצל השיננית באותו ביקור.\nמתי היה הביקור האחרון שלך אצל רופא שיניים?`,
+    q:['בשנה האחרונה','לפני יותר משנה','לא זוכר/ת']},
+  kids:{label:'טיפול לילדים',keys:['ילד','ילדה','ילדים','בן שלי','בת שלי','תינוק'],
+    say:n=>`${n?n+', ':''}אנחנו מקפידים שהביקור הראשון יהיה חוויה נעימה לילדים. בן/בת כמה?`,
+    q:['עד 6','6–12','נוער']}
+};
+const FAQ=[
+  {keys:['מחיר','עולה','עלות','כמה זה','הצעת מחיר','₪','שקל','זול','יקר','תשלומים'],
+   say:()=>`המחיר תלוי במצב בפה ובסוג הטיפול, ולכן אנחנו לא נותנים מחיר בלי בדיקה. בפגישת הייעוץ (${S.price}) מקבלים תוכנית והצעת מחיר מסודרת, ויש אפשרות לפריסה לתשלומים.`},
+  {keys:['פחד','מפחד','מפחדת','חרדה','לחוץ','לחוצה','טראומה'],
+   say:()=>`זה ממש נפוץ, ואת/ה לא לבד. ${S.doc} עובד/ת בקצב שלך, מסביר/ה כל שלב לפני שעושים אותו, ואפשר לעצור בכל רגע. אפשר גם להתחיל משיחת ייעוץ בלבד, בלי שום טיפול.`},
+  {keys:['קופה','קופת','כללית','מכבי','מאוחדת','לאומית','ביטוח','החזר'],
+   say:()=>`המרפאה פרטית. הרבה מטופלים מקבלים החזר חלקי דרך הביטוח המשלים או ביטוח השיניים שלהם, ובייעוץ נעזור לך לבדוק מה מגיע לך.`},
+  {keys:['איפה','כתובת','מיקום','חניה','הגעה'],say:()=>`אנחנו ב${S.addr}. טלפון המרפאה: ${S.phone}.`},
+  {keys:['שעות','פתוח','פתוחים','שישי','ערב'],say:()=>`שעות הפעילות: א׳–ה׳ ${S.hours}, ו׳ 08:00–13:00. אני, הבוט, זמין 24/7.`},
+  {keys:['זה כואב','כמה זמן','כמה ביקורים','כאב בטיפול','הרדמה','מרדים'],say:()=>`משך הטיפול ותחושת הכאב תלויים במקרה. ${S.doc} יסביר/תסביר הכול בייעוץ, ורוב הטיפולים נעשים בהרדמה מקומית, כך שבזמן הטיפול כמעט לא מרגישים.`},
+  {keys:['נציג','אדם','בן אדם','מזכירה','לדבר עם','טלפון שלכם','להתקשר'],say:()=>`בטח. השארתי הודעה לצוות, ונציג/ה יחזרו אליך בשעות הפעילות. אפשר גם להתקשר ל-${S.phone}.`}
+];
+const DANGER=['קשה לנשום','קושי לנשום','לא מצליח לנשום','לא מצליחה לנשום','נפיחות לעין','נפיחות בצוואר','מתפשט','חום גבוה','לא מצליח לבלוע','לא מצליחה לבלוע','דימום שלא נעצר'];
+const has=(t,keys)=>keys.some(k=>t.includes(k));
+const CHIPS0=['השתלות','יישור שקוף','ציפויים והלבנה','כאב / טיפול דחוף','בדיקה וניקוי'];
+
+
+/* ---------- real AI: CureMindset server (GPT) → Claude in this page → local engine ---------- */
+const API=(/vercel\.app$/.test(location.hostname)?'':'https://curemindsetheraphy.onrender.com')+'/api/dental/chat';
+let sampleFn=null,serverDown=false;
+(async()=>{try{const s=await window.claude?.use?.('sample');if(s){sampleFn=s;setTag('claude',true)}}catch{}})();
+function setTag(mode,ready){const n={gpt:'AI אמיתי פעיל · GPT דרך שרת CureMindset',claude:'AI אמיתי פעיל · Claude',local:'מנוע מקומי פעיל'}[mode];
+  $('#aiTag').className='aiTag'+(mode==='local'?'':' on');$('#aiTag span').textContent=n;$('#aiHead').textContent=(mode==='local'?'עונה מיד':'AI · עונה מיד')+' · 24/7'}
+function aiPrompt(){
+  const hist=cur.msgs.slice(-16).map(m=>(m[0]==='me'?'מטופל/ת: ':'בוט: ')+m[1]).join('\n');
+  return `את/ה העוזר/ת הדיגיטלי/ת של ${S.name}, מרפאת שיניים פרטית בישראל. הרופא/ה: ${S.doc}. כתובת: ${S.addr}. טלפון: ${S.phone}. שעות: א׳–ה׳ ${S.hours}, ו׳ 08:00–13:00. פגישת ייעוץ: 30 דקות, ${S.price}.
+מטופלים מגיעים ממודעות ממומנות. המטרה: מענה חם ואישי שמוביל לקביעת פגישת ייעוץ.
+כללים: עברית טבעית וחמה, 1–3 משפטים, פנייה בשם כשידוע, בלי אימוג'י. אם השם לא ידוע, ענה/י בקצרה ושאל/י לשם. זהה/י טיפול: impl=השתלות, align=יישור שקוף, aes=ציפויים והלבנה, pain=כאב/דחוף, check=בדיקה וניקוי, kids=ילדים, ושאל/י שאלת סינון אחת. לעולם לא לנקוב מחיר: המחיר תלוי בבדיקה, בייעוץ מקבלים תוכנית והצעת מחיר, יש פריסה לתשלומים. לא לאבחן ולא להבטיח תוצאות. כאב/נפיחות/שבר/דימום: urgent=true. קושי לנשום או לבלוע, נפיחות לעין או לצוואר, חום גבוה, דימום שלא נעצר: danger=true והפניה מיידית למד״א 101. כשיש שם, טיפול ותשובת סינון, או כשמבקשים תור: action="offer_slots" (המערכת מציגה מועדים, אל תמציא/י שעות). קופות: המרפאה פרטית, אפשר החזר מביטוח משלים.
+ידוע: שם=${C.name||'לא ידוע'}, טיפול=${C.topic||'לא ידוע'}, סינון=${C.detail||'אין'}, תור נקבע=${cur.appt?'כן':'לא'}.
+השיחה:
+${hist}
+החזר/י JSON בלבד: {"reply":"","name":"","topic":"","detail":"","urgent":false,"danger":false,"action":"ask|offer_slots","chips":["עד 4 תשובות מהירות"]}`;
+}
+async function askAI(){
+  const ty=document.createElement('div');ty.className='typing';ty.textContent='מקליד/ה…';$('#msgs').appendChild(ty);$('#msgs').scrollTop=1e6;$('#chips').innerHTML='';
+  try{
+    if(!serverDown){try{
+      const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(12000),
+        body:JSON.stringify({history:cur.msgs.slice(-16).map(m=>({role:m[0]==='me'?'user':'assistant',content:m[1]})),clinic:S,state:{name:C.name,topic:C.topic,detail:C.detail,urgent:!!cur.urgent}})});
+      const j=await r.json();if(j&&!j.fallback&&j.reply){setTag('gpt');return j}
+      if(j&&j.reason==='no_key')serverDown=true;
+    }catch{serverDown=true}}
+    if(sampleFn){
+      let v;
+      if(typeof sampleFn.json==='function')v=await sampleFn.json(aiPrompt(),{modelTier:'quick',cache:false});
+      else{const o=await sampleFn(aiPrompt(),{modelTier:'quick',cache:false});v=JSON.parse(String(o.text).replace(/^[^{]*/,'').replace(/[^}]*$/,''))}
+      if(v&&typeof v.reply==='string'&&v.reply.trim()){setTag('claude');return v}
+    }
+  }catch(e){if(e&&e.code==='not_granted')sampleFn=null}
+  finally{ty.remove()}
+  setTag('local');return null;
+}
+function applyAI(r){
+  if(r.name&&!C.name){C.name=String(r.name).slice(0,24);cur.name=C.name}
+  if(r.topic&&T[r.topic]){C.topic=r.topic;cur.interest=T[r.topic].label;if(T[r.topic].urgent)cur.urgent=1}
+  if(r.detail){C.detail=String(r.detail).slice(0,60);cur.detail=C.detail}
+  if(r.urgent||r.danger)cur.urgent=1;
+  save();renderLive();
+  C.step=cur.appt?'done':!C.name?'name':!C.topic?'topic':!C.detail?'detail':'offer';
+  const chips=(Array.isArray(r.chips)?r.chips:[]).slice(0,4).map(String);
+  if(r.danger)return bot(String(r.reply),[],false,true);
+  if(r.action==='offer_slots'&&C.name&&!cur.appt){bot(String(r.reply),[],false,true);return setTimeout(showSlots,700)}
+  bot(String(r.reply),chips,false,true);
+}
+async function think(text){
+  const t=text.replace(/[!?.,]/g,' ');
+  const local=C.step==='slot'||C.step==='phone'||text.startsWith('slot:')||text==='none'||(C.step==='offer'&&has(t,['כן','מועד','תראו','בטח']))||has(t,DANGER);
+  if(local)return handle(text);
+  const r=await askAI();
+  if(r)applyAI(r);else handle(text);
+}
+
+let C,cur;
+function newChat(){
+  C={step:'name',name:'',topic:null,detail:'',slots:[]};cur=null;
+  $('#msgs').innerHTML='';$('#chips').innerHTML='';
+  const a=AD[$('#src').value];$('#adcard').innerHTML=`${esc(a[0])}<em>${esc(a[1])} · ${esc(S.name)}</em>`;
+  $('#cName').textContent=S.name;
+  const late=new Date().getHours()>=20||new Date().getHours()<8;
+  bot(`היי! כאן העוזר הדיגיטלי של ${S.name}${late?'. המרפאה סגורה עכשיו, אבל אני כאן ואפשר לקבוע תור כבר עכשיו':''}.\nאיך קוראים לך?`);
+  renderLive();
+}
+function bubble(who,html){const d=document.createElement('div');d.className='m '+who;d.innerHTML=html;$('#msgs').appendChild(d);$('#msgs').scrollTop=1e6}
+function bot(text,chips,raw,fast){
+  const ty=document.createElement('div');ty.className='typing';ty.textContent='מקליד/ה…';$('#msgs').appendChild(ty);$('#msgs').scrollTop=1e6;
+  $('#chips').innerHTML='';
+  setTimeout(()=>{ty.remove();bubble('bot',raw?text:esc(text));if(cur){cur.msgs.push(['bot',raw?text.replace(/<[^>]+>/g,''):text]);save();renderLive()}
+    $('#chips').innerHTML=(chips||[]).map(c=>`<button class="chip" type="button" data-c="${esc(typeof c==='object'?c.v:c)}">${esc(typeof c==='object'?c.t:c)}</button>`).join('');
+  },fast||matchMedia('(prefers-reduced-motion:reduce)').matches?0:650);
+}
+function ensureLead(){
+  if(cur)return;
+  const h=new Date().getHours(),wd=new Date().getDay();
+  cur={id:'l'+Date.now(),name:'',phone:'',src:$('#src').value,interest:'',detail:'',urgent:0,status:'new',created:Date.now(),after:(h<8||h>=19||wd===5&&h>=13||wd===6)?1:0,appt:null,msgs:[]};
+  L.unshift(cur);save();
+}
+function userSays(text){
+  text=text.trim();if(!text)return;
+  ensureLead();bubble('me',esc(text));cur.msgs.push(['me',text]);if(cur.status==='new')cur.status='chat';save();renderLive();
+  think(text);
+}
+function topicOf(t){for(const k in T)if(has(t,T[k].keys))return k;return null}
+function offer(){C.step='offer';bot(`הצעד הבא הכי נכון הוא פגישת ייעוץ קצרה עם ${S.doc} (30 דקות, ${S.price}). להציע לך מועדים פנויים?`,['כן, תראו לי מועדים','יש לי עוד שאלה'])}
+function showSlots(){
+  if(S.mode!=='built'){C.step='done';cur.status='chat';save();
+    const link=S.link||'https://cal.com/';
+    bot(`הנה הקישור לבחירת מועד ביומן של המרפאה. זה לוקח פחות מדקה:\n<a href="${esc(link)}" target="_blank" rel="noopener">${esc(link)}</a>\nאם נוח יותר, כתבו לי מועד שמתאים לכם ואעביר לצוות.`,[],true);return}
+  C.slots=freeSlots(cur.urgent);C.step='slot';
+  bot(cur.urgent?'אלה התורים הקרובים ביותר שיש לנו:':'אלה המועדים הפנויים הקרובים. איזה מתאים?',C.slots.map(s=>({t:fmtSlot(s),v:'slot:'+s})).concat([{t:'אף אחד לא מתאים',v:'none'}]));
+}
+function reprompt(){
+  const s=C.step;
+  if(s==='name')return bot('ואיך קוראים לך?');
+  if(s==='topic')return bot('במה אפשר לעזור?',CHIPS0);
+  if(s==='detail')return bot('ולשאלה שלי:',T[C.topic].q);
+  if(s==='offer')return offer();
+  if(s==='slot')return showSlots();
+  if(s==='phone')return bot('לאיזה מספר לשלוח את אישור התור?');
+}
+function handle(raw){
+  const t=raw.replace(/[!?.,]/g,' ').trim();
+  if(has(t,DANGER)){cur.urgent=1;cur.interest=cur.interest||'כאב / דחוף';save();renderLive();
+    return bot(`מה שתיארת עלול להיות מצב חירום. נא לפנות עכשיו לחדר מיון או למד״א בטלפון 101.\nהעברתי את הפנייה לצוות כדחופה, ונחזור אליך בהקדם.`)}
+  if(t.startsWith('slot:')&&C.step==='slot'){const ts=+t.slice(5);C.pick=ts;C.step='phone';
+    return bot(`מעולה, שמרתי לך את ${fmtSlot(ts)}. לאיזה מספר טלפון לשלוח את האישור?`)}
+  if(t==='none'&&C.step==='slot'){C.step='done';cur.status='chat';save();renderLive();
+    return bot(`אין בעיה. כתבו לי באיזה יום ושעה נוח לכם, והצוות יחזור אליכם לתאם. אפשר גם להתקשר ל-${S.phone}.`)}
+  const topic=topicOf(t),faq=FAQ.find(f=>has(t,f.keys));
+  // answer free questions at any step
+  if(faq&&!(C.step==='detail'&&T[C.topic]?.q.includes(raw))){
+    if(topic&&!C.topic){C.topic=topic;cur.interest=T[topic].label;if(T[topic].urgent)cur.urgent=1;save();renderLive()}
+    bot(faq.say());return setTimeout(reprompt,900);
+  }
+  if(C.step==='name'){
+    if(topic){C.topic=topic;cur.interest=T[topic].label;if(T[topic].urgent)cur.urgent=1;save();renderLive();C.after='detail';return bot('בשמחה אעזור! רק לפני כן, איך קוראים לך?')}
+    const cl=raw.replace(/^(היי|הי|שלום|אהלן|ערב טוב|בוקר טוב)[\s,!]*/,'').trim();
+    if(!cl||cl.split(/\s+/).length>3)return bot('שמח/ה שפנית! איך קוראים לך?');
+    const nm=cl.replace(/^(אני|שמי|קוראים לי|השם שלי)\s*/,'').split(/\s+/).slice(0,2).join(' ').slice(0,24);
+    C.name=nm;cur.name=nm;save();renderLive();
+    if(C.topic){C.step='detail';return bot(T[C.topic].say(nm),T[C.topic].q)}
+    C.step='topic';return bot(`נעים מאוד ${nm}! במה אפשר לעזור?`,CHIPS0);
+  }
+  if(C.step==='topic'){
+    const k=topic||({'כאב / טיפול דחוף':'pain'})[raw];
+    if(!k)return bot('כדי שאכוון אותך נכון, במה מדובר?',CHIPS0);
+    C.topic=k;cur.interest=T[k].label;if(T[k].urgent)cur.urgent=1;C.step='detail';save();renderLive();
+    return bot(T[k].say(C.name),T[k].q);
+  }
+  if(C.step==='detail'){
+    C.detail=raw;cur.detail=raw.slice(0,40);save();renderLive();
+    if(C.topic==='pain'){
+      if(has(t,['גדולה','חום']))cur.urgent=1;
+      cur.urgent=1;save();renderLive();
+      bot(`תודה. סימנתי את הפנייה כדחופה. עד התור אפשר לקחת משכך כאבים שמתאים לך ולהימנע מאוכל חם או קר מאוד בצד הכואב. אם הנפיחות מתפשטת לעין או לצוואר, או שקשה לנשום, פנו מיד למד״א 101.`);
+      return setTimeout(showSlots,1000);
+    }
+    const ack={impl:'תודה, זה עוזר לנו להכין את הייעוץ.',align:'מבין/ה לגמרי, זה בדיוק מה שבודקים בייעוץ.',aes:'מעולה, יש לזה כמה פתרונות יפים.',check:'תודה!',kids:'מקסים, נשמח לראות אתכם.'}[C.topic]||'תודה!';
+    bot(ack);return setTimeout(offer,800);
+  }
+  if(C.step==='offer'){
+    if(has(t,['כן','תראו','בטח','אשמח','אוקיי','סבבה','מועד']))return showSlots();
+    return bot('בשמחה, מה עוד תרצו לדעת?',['כמה זה עולה?','זה כואב?','אני מפחד/ת מרופא שיניים','כן, תראו לי מועדים']);
+  }
+  if(C.step==='slot'){
+    if(topic||faq)return reprompt();
+    C.step='done';cur.status='chat';save();renderLive();
+    return bot(`רשמתי שנוח לך "${raw}". הצוות יחזור אליך לאשר. אפשר גם להתקשר ל-${S.phone}.`);
+  }
+  if(C.step==='phone'){
+    const ph=raw.replace(/[^\d+]/g,'');
+    if(!/^(\+?972|0)\d{8,9}$/.test(ph))return bot('נראה שחסרה ספרה. אפשר לכתוב שוב את מספר הנייד? (למשל 050-1234567)');
+    cur.phone=raw.trim();cur.appt=C.pick;cur.status='booked';C.step='done';save();renderLive();
+    return bot(`קבענו! פגישת ייעוץ עם ${S.doc}: ${fmtSlot(C.pick)}.\n${S.addr}\nשלחנו אישור ל-${cur.phone}.\n<a href="${esc(gcalUrl(cur))}" target="_blank" rel="noopener">הוספה ליומן Google</a>`,[],true);
+  }
+  if(topic&&C.step==='done'){C.topic=topic;C.step='detail';return bot(T[topic].say(C.name),T[topic].q)}
+  if(C.step==='done')return bot(`שמחתי לעזור${C.name?', '+C.name:''}. אם יש עוד שאלה, אני כאן. לשינוי או ביטול תור אפשר פשוט לכתוב לי.`);
+  return reprompt();
+}
+
+/* ---------- rendering ---------- */
+const pill=(t,c)=>`<span class="pill ${c}">${esc(t)}</span>`;
+const ago=ts=>{const m=Math.round((Date.now()-ts)/60e3);return m<1?'עכשיו':m<60?`לפני ${m} דק׳`:m<1440?`לפני ${Math.round(m/60)} שע׳`:`לפני ${Math.round(m/1440)} ימים`};
+function stats(){
+  const n=L.length,b=L.filter(l=>l.appt).length,after=L.filter(l=>l.after).length;
+  return [[n,'לידים בתקופה'],['3 שנ׳','זמן תגובה ממוצע'],[b,'ייעוצים שנקבעו'],[(n?Math.round(b/n*100):0)+'%','מליד לייעוץ'],[after,'נכנסו מחוץ לשעות הפעילות']];
+}
+function kpiHTML(list,hi){return list.map((k,i)=>`<div class="kpi${i===hi?' hi':''}"><div class="num">${esc(k[0])}</div><span>${esc(k[1])}</span></div>`).join('')}
+function leadCard(l){
+  return `<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><h3 style="font-size:22px">${esc(l.name||'מטופל/ת חדש/ה')}</h3><span class="empty">${esc(ago(l.created))}</span></div>
+  <div class="meta">${pill(SRC[l.src]||l.src,'p-gray')}${l.interest?pill(l.interest,'p-gold'):''}${l.urgent?pill('דחוף','p-red'):''}${pill(STAT[l.status][0],STAT[l.status][1])}${l.after?pill('מחוץ לשעות הפעילות','p-gray'):''}</div>
+  ${l.detail?`<div><b>פירוט:</b> ${esc(l.detail)}</div>`:''}${l.phone?`<div><b>טלפון:</b> ${esc(l.phone)}</div>`:''}
+  ${l.appt?`<div><b>ייעוץ:</b> ${esc(fmtSlot(l.appt))} · <a href="${esc(gcalUrl(l))}" target="_blank" rel="noopener">פתיחה ב-Google Calendar</a></div>`:''}
+  <div class="tx">${l.msgs.map(m=>`<div class="m ${m[0]}">${esc(m[1])}</div>`).join('')||'<span class="empty">אין הודעות עדיין</span>'}</div>`;
+}
+function renderLive(){
+  $('#miniKpis').innerHTML=kpiHTML(stats().slice(2,5),0);
+  $('#liveLead').innerHTML=cur?leadCard(cur):'כשהמטופל יכתוב את ההודעה הראשונה, הליד יופיע כאן.';
+  $('#liveLead').className=cur?'':'empty';
+}
+function renderClinic(){
+  $('#kpis').innerHTML=kpiHTML(stats(),2);
+  const q=$('#q').value.trim(),fs=$('#fStatus').value;
+  const rows=L.filter(l=>(!fs||l.status===fs)&&(!q||[l.name,l.phone,l.interest].join(' ').includes(q)));
+  $('#leadCount').textContent=rows.length+' מתוך '+L.length;
+  $('#rows').innerHTML=rows.map(l=>`<tr data-id="${esc(l.id)}" class="${l.status==='new'?'new':''}" tabindex="0"><td><b>${esc(l.name||'ללא שם')}</b>${l.sample?' <span class="empty" style="font-size:13px">לדוגמה</span>':''}<br><span class="empty" style="font-size:13px">${esc(ago(l.created))}</span></td><td>${esc(SRC[l.src]||'')}</td><td>${esc(l.interest||'—')}</td><td>${l.urgent?pill('דחוף','p-red'):pill('רגיל','p-gray')}</td><td>${pill(STAT[l.status][0],STAT[l.status][1])}</td><td>${l.appt?esc(fmtSlot(l.appt)):'—'}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">אין לידים שמתאימים לחיפוש</td></tr>';
+  // calendar
+  let html='';const today=new Date();today.setHours(0,0,0,0);
+  for(let i=0;i<7;i++){const d=new Date(today);d.setDate(d.getDate()+i);const k=dayKey(d);
+    const ap=L.filter(l=>l.appt&&dayKey(new Date(l.appt))===k).sort((a,b)=>a.appt-b.appt);
+    if(!ap.length)continue;
+    html+=`<div class="day"><h3>${esc(i===0?'היום':i===1?'מחר':d.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'numeric'}))}</h3>${ap.map(l=>{const t=new Date(l.appt);return `<div class="appt"><b>${pad(t.getHours())}:${pad(t.getMinutes())}</b><span style="flex:1">${esc(l.name||'מטופל/ת')} · ${esc(l.interest||'ייעוץ')}</span>${l.urgent?pill('דחוף','p-red'):''}</div>`}).join('')}</div>`}
+  $('#cal').innerHTML=html||'<p class="empty">אין ייעוצים בשבוע הקרוב.</p>';
+  const by={};L.forEach(l=>{const s=SRC[l.src]||'אחר';by[s]=(by[s]||0)+1});
+  const mx=Math.max(1,...Object.values(by));
+  $('#bars').innerHTML=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div><span>${esc(k)}</span><i style="width:${v/mx*100}%"></i><b>${v}</b></div>`).join('');
+}
+function openLead(id){
+  const l=L.find(x=>x.id===id);if(!l)return;
+  const wa=l.phone?'https://wa.me/972'+l.phone.replace(/\D/g,'').replace(/^0/,''):'';
+  $('#dlgBody').innerHTML=leadCard(l)+`<label for="st">סטטוס</label><select id="st">${Object.entries(STAT).map(([k,v])=>`<option value="${k}"${k===l.status?' selected':''}>${v[0]}</option>`).join('')}</select>
+  <div class="row">${wa?`<a class="btn" href="${esc(wa)}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">המשך בוואטסאפ</a>`:''}<button class="btn ghost" type="button" id="close">סגירה</button></div>`;
+  $('#st').onchange=e=>{l.status=e.target.value;save();renderClinic()};
+  $('#close').onclick=()=>$('#dlg').close();
+  $('#dlg').showModal();
+}
+
+/* ---------- settings ---------- */
+function fillSet(){['name','doc','addr','phone','hours','price','link'].forEach(k=>$('#s_'+k).value=S[k]||'');
+  document.querySelectorAll('[name=mode]').forEach(r=>r.checked=r.value===S.mode);$('#linkWrap').hidden=S.mode==='built'}
+$('#setForm').addEventListener('change',e=>{if(e.target.name==='mode')$('#linkWrap').hidden=e.target.value==='built'});
+$('#setForm').addEventListener('submit',e=>{e.preventDefault();
+  ['name','doc','addr','phone','hours','price','link'].forEach(k=>S[k]=$('#s_'+k).value.trim()||DEF[k]);
+  S.mode=(document.querySelector('[name=mode]:checked')||{}).value||'built';store.set('sd_set',S);
+  $('#saved').hidden=false;setTimeout(()=>$('#saved').hidden=true,1800);newChat()});
+$('#reset').onclick=()=>{L=seed();save();renderClinic();newChat()};
+
+/* ---------- routing & events ---------- */
+function route(){const v=(location.hash||'#demo').slice(1);const ok=['demo','clinic','setup'].includes(v)?v:'demo';
+  ['demo','clinic','setup'].forEach(k=>$('#v-'+k).hidden=k!==ok);$('#stageWrap').hidden=ok!=='demo';
+  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===ok)&&a.setAttribute('aria-current','page'));
+  if(ok==='clinic')renderClinic();if(ok==='setup')fillSet();}
+window.addEventListener('hashchange',route);
+$('#fStatus').innerHTML='<option value="">כל הסטטוסים</option>'+Object.entries(STAT).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+$('#q').oninput=renderClinic;$('#fStatus').onchange=renderClinic;
+$('#rows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)openLead(tr.dataset.id)});
+$('#rows').addEventListener('keydown',e=>{const tr=e.target.closest('tr[data-id]');if(tr&&e.key==='Enter')openLead(tr.dataset.id)});
+$('#send').addEventListener('submit',e=>{e.preventDefault();const v=$('#inp').value;$('#inp').value='';userSays(v)});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const v=b.dataset.c;
+  if(v.startsWith('slot:')){ensureLead();bubble('me',esc(b.textContent));cur.msgs.push(['me',b.textContent]);save();handle(v)}
+  else if(v==='none'){ensureLead();bubble('me',esc(b.textContent));cur.msgs.push(['me',b.textContent]);save();handle(v)}
+  else userSays(v)});
+$('#restart').onclick=newChat;$('#src').onchange=newChat;
+route();newChat();
+}
+</script>
+</body>
+</html>

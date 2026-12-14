@@ -408,7 +408,7 @@ const CHIPS0=['השתלות','יישור שקוף','ציפויים והלבנה'
 
 
 /* ---------- real AI: CureMindset server (GPT) → Claude in this page → local engine ---------- */
-const API=(/(^|\.)ketysegev\.com$|vercel\.app$/.test(location.hostname)?'':'https://ketysegev.com')+'/api/dental/chat';
+const API=(/vercel\.app$/.test(location.hostname)?'':'https://curemindsetheraphy.onrender.com')+'/api/dental/chat';
 let sampleFn=null,serverDown=false;
 (async()=>{try{const s=await window.claude?.use?.('sample');if(s){sampleFn=s;setTag('claude',true)}}catch{}})();
 function setTag(mode,ready){const n={gpt:'AI אמיתי פעיל · GPT דרך שרת CureMindset',claude:'AI אמיתי פעיל · Claude',local:'מנוע מקומי פעיל'}[mode];

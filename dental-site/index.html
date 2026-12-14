@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>הצעה למרפאה · סמייל דסק</title>
+<meta name="claude:search" content="הצעת שירות למרפאת שיניים: בוט שעונה לכל ליד מהמודעות הממומנות תוך שניות וקובע פגישת ייעוץ ביומן. כולל תרשים חיבור, תוכנית הטמעה ומסלול אחד במחיר קבוע ומה המרפאה מקבלת. עמוד הצעה בעברית בגוון כהה וזהב.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f3,#1b2024);--card:light-dark(#fff,#252c31);--ink:light-dark(#2b3135,#eef1f3);--soft:light-dark(#5f686e,#a7b0b6);--line:light-dark(#d9dfe3,#3a444b);--fill:light-dark(#f4f6f7,#2e363c);--gold:light-dark(#c4560a,#ffa15e);--goldbg:light-dark(#dff2fa,#1d3a48)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Assistant,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Secular One",Assistant,sans-serif;font-weight:400;line-height:1.1;margin:0}
+a{color:var(--gold);font-weight:600}
+.band{padding:clamp(30px,4.5vw,64px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+.hero{background:#2b3135;color:#eef1f3}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(32px,4.4vw,52px);margin:8px 0 16px}
+.hero p{color:#c9d1d6;margin:0 0 12px;max-width:56ch}
+.cta{display:inline-flex;align-items:center;background:#ff7a1f;color:#fff;text-decoration:none;border-radius:999px;padding:12px 22px;min-height:44px;margin-top:8px}
+.chat{background:#dff2fa;border-radius:28px;padding:16px;display:flex;flex-direction:column;gap:8px;color:#2b3135;box-shadow:0 30px 60px -30px #000}
+.chat .m{max-width:85%;padding:9px 13px;border-radius:18px;font-size:15.5px;line-height:1.45}
+.chat .b{background:#fff;align-self:flex-start}
+.chat .u{background:#1f86b5;color:#fff;align-self:flex-end}
+.chat .t{align-self:center;font-size:13px;color:#5f686e}
+.chat .ok{background:#ff7a1f;color:#fff;align-self:flex-start;font-weight:700}
+h2{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
+.lede{color:var(--soft);max-width:68ch;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{margin:0;color:var(--soft);font-size:16px}
+.weeks div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.weeks b{font-family:"Secular One",Assistant,sans-serif;color:var(--gold)}
+.weeks p{margin:0}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.plan.rec{background:#2b3135;color:#eef1f3;border-color:#2b3135}
+.plan.rec .s{color:#c9d1d6}
+.plan .num{font-size:40px;margin:10px 0 2px}.plan .num small{font:600 15px Assistant}
+.plan .s{color:var(--soft);font-size:15px}
+.plan ul{padding-inline-start:18px;margin:12px 0 0;font-size:16px}
+.launch{background:var(--goldbg);border-radius:18px;padding:18px 20px;margin-top:16px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 26px;counter-reset:f}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative}
+.flow b{display:block;font-family:"Secular One",Assistant,sans-serif;font-size:16.5px;margin-bottom:4px}
+.flow b::before{counter-increment:f;content:counter(f);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--goldbg);color:var(--gold);margin-inline-end:8px;font-size:14px}
+.flow p{margin:0;color:var(--soft);font-size:15px}
+.cmp{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--card);border-radius:16px;overflow:hidden}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.cmp th{font-family:"Secular One",Assistant,sans-serif;font-weight:600}
+.cmp td.y{color:var(--gold);font-weight:700}
+.tw{overflow-x:auto;margin:18px 0}
+.fit{font-size:15px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.plan.rec .fit{border-color:#46515a}
+.foot{background:#2b3135;color:#c9d1d6;font-size:15px}
+.foot b{color:#eef1f3}
+.sh{font-family:Assistant,sans-serif;font-weight:700}
+</style>
+</head>
+<body>
+<section class="band hero"><div class="wrap">
+  <div>
+    <p>הצעה למרפאה · Segev Marketing</p>
+    <h1>כל פנייה מהפרסום שלכם מקבלת תשובה בוואטסאפ, מיד, בשיחה טבעית</h1>
+    <p>מישהו ראה את המודעה שלכם ופנה. במקום שהפנייה תחכה עד שמישהו במרפאה יתפנה, בוט חכם עונה לו בוואטסאפ מיד, בשם המרפאה, בדיוק כמו שמדברים עם ChatGPT: מבין מה הוא שואל, עונה בטבעיות ומוביל לקביעת ייעוץ. אתם לא צריכים להתעסק בזה.</p>
+    <a class="cta" href="/bot">לנסות את הבוט כמו מטופל</a>
+  </div>
+  <div class="chat" aria-label="דוגמה לשיחה בוואטסאפ">
+    <div class="t">וואטסאפ · פנייה מהמודעה</div>
+    <div class="m u">היי, ראיתי את המודעה. כמה עולה שתל?</div>
+    <div class="m b">היי! המחיר תלוי במצב בפה, ולכן לא נותנים מחיר בלי בדיקה. בפגישת ייעוץ מקבלים תוכנית והצעת מחיר מסודרת. רוצה שאציע לך מועדים?</div>
+    <div class="m u">כן, אבל אני קצת מפחד מטיפולים</div>
+    <div class="m b">זה ממש מובן, הרבה מרגישים ככה. הרופא מסביר כל שלב לפני שמתחילים. מתי נוח לך?</div>
+    <div class="m u">ראשון אחה״צ</div>
+    <div class="m ok">קבענו! שלחנו לך אישור.</div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>מה המרפאה מקבלת</h2>
+  <p class="lede">שירות שאנחנו מקימים, מחברים ומתחזקים. אתם לא צריכים לנהל תוכנה.</p>
+  <div class="grid">
+    <div class="card"><h3>תשובה בוואטסאפ לכל פנייה</h3><p>מכל פרסום שהוא: פייסבוק, אינסטגרם, גוגל או האתר. כל מי שפונה מקבל תשובה בוואטסאפ, בלי שאף פנייה תתפספס.</p></div>
+    <div class="card"><h3>שיחה טבעית, לא תפריט</h3><p>הבוט מדבר כמו בן אדם, כמו ChatGPT: מבין שאלות חופשיות, עונה על מחיר, פחד מטיפול וביטוחים, בשם המרפאה ובסגנון שלכם.</p></div>
+    <div class="card"><h3>קביעת ייעוץ ביומן</h3><p>הבוט מציע מועדים פנויים, והפגישה נכנסת ישר ליומן שלכם.</p></div>
+    <div class="card"><h3>חיבור ל-CRM</h3><p>כל פנייה נכנסת ל-CRM עם השם, הטלפון, הטיפול שמעניין והשיחה המלאה, כך שתמיד רואים מה קורה עם כל ליד.</p></div>
+    <div class="card"><h3>מקרים דחופים קודם</h3><p>כאב ונפיחות מסומנים כדחופים. בסימני סכנה הבוט מפנה מיד למד״א.</p></div>
+    <div class="card"><h3>גם בלילה ובשבת</h3><p>הבוט עונה בכל שעה, והפגישה כבר מחכה לכם ביומן בבוקר.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap">
+  <h2>איך זה מתחבר אצלכם</h2>
+  <p class="lede">מכל פרסום שהמטופל מגיע ממנו, השיחה עוברת לוואטסאפ, והכול מגיע ליומן ול-CRM שלכם.</p>
+  <div class="flow">
+    <div><b>הפרסום שלכם</b><p>מודעה בפייסבוק, באינסטגרם, בגוגל, או האתר.</p></div>
+    <div><b>פנייה בוואטסאפ</b><p>המטופל כותב, והבוט עונה מיד בשם המרפאה.</p></div>
+    <div><b>שיחה טבעית</b><p>מבין מה מעניין אותו, עונה על שאלות ומציע ייעוץ.</p></div>
+    <div><b>ייעוץ ביומן</b><p>המטופל בוחר מועד, והפגישה נכנסת ליומן שלכם.</p></div>
+    <div><b>הכול ב-CRM</b><p>כל ליד, השיחה המלאה והסטטוס, במקום אחד.</p></div>
+  </div>
+  <div class="card" style="margin-top:18px"><h3>איך הבוט מתחבר לוואטסאפ של המרפאה</h3><p>הבוט עובד על מספר הוואטסאפ העסקי הקיים של המרפאה. המרפאה ממשיכה להשתמש בוואטסאפ בטלפון כרגיל ורואה שם כל שיחה שהבוט מנהל. בכל רגע מישהו מהצוות יכול להיכנס לשיחה ולהמשיך בעצמו. החיבור נעשה פעם אחת בהטמעה, דרך האישור הרשמי של מטא (החברה של וואטסאפ). אם מעדיפים, אפשר גם מספר נפרד רק לבוט.</p></div>
+  <p style="color:var(--soft);font-size:15px;margin-top:14px">הבוט לא מאבחן, לא נותן מחיר מחייב ולא מבטיח תוצאות. מידע המטופלים נשמר לפי חוק הגנת הפרטיות.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>התוכנית</h2>
+  <div class="plans" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+    <div class="plan rec"><h3>תשלום חודשי</h3><div class="num">490 <span class="sh">₪</span> <small>לחודש</small></div><div class="s">לא כולל מע״מ</div>
+      <ul>
+        <li><b>בוט שעונה בוואטסאפ</b> לכל פנייה מכל פרסום</li>
+        <li><b>שיחה טבעית</b> כמו ChatGPT, בשם המרפאה ובסגנון שלכם</li>
+        <li><b>קביעת ייעוץ</b> ישר ביומן שלכם</li>
+        <li><b>חיבור ל-CRM</b> עם כל הלידים והשיחות</li>
+        <li><b>תחזוקה ושיפור</b> של התשובות לאורך הזמן</li>
+      </ul></div>
+    <div class="plan"><h3>הטמעה</h3><div class="s">עלות חד-פעמית, לפי המורכבות אצלכם</div>
+      <ul>
+        <li>היכרות עם המרפאה: טיפולים, שעות וסגנון דיבור</li>
+        <li>כתיבת הידע של הבוט לפי המרפאה</li>
+        <li>חיבור הוואטסאפ, היומן וה-CRM</li>
+        <li>בדיקה ועלייה לאוויר</li>
+      </ul>
+      <p class="fit"><b>רוצים עוד?</b> אפשר להתאים דברים נוספים לפי מה שהמרפאה צריכה.</p></div>
+  </div>
+</div></section>
+
+<section class="band foot"><div class="wrap">
+  <p><b>Segev Marketing · קטי שגב</b></p>
+  <p>טלפון: <a href="tel:0542306016" style="color:inherit">054-230-60-16</a></p>
+</div></section>
+</body>
+</html>
