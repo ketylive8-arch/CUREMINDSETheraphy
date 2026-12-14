@@ -301,7 +301,7 @@ select,input.f,textarea{border:1px solid var(--line);background:var(--fill);bord
         <li>מזהה כאב, נפיחות ושבר, מסמן "דחוף" ומציע את התור הקרוב</li>
         <li>בסימנים מסוכנים (קושי לנשום, נפיחות שמתפשטת לעין או לצוואר) מפנה מיד למד״א 101</li>
         <li>מרגיע מטופלים חרדים, ועונה על קופות חולים וביטוחים</li>
-        <li>קובע ייעוץ ביומן, שולח אישור וקישור ליומן Google, ובגרסת הייצור גם תזכורת יום לפני</li>
+        <li>קובע ייעוץ ביומן ושולח אישור וקישור ליומן Google</li>
         <li>לא נותן אבחנה רפואית ולא מבטיח תוצאות</li>
       </ul>
     </div>
@@ -514,7 +514,7 @@ function handle(raw){
   if(has(t,DANGER)){cur.urgent=1;cur.interest=cur.interest||'כאב / דחוף';save();renderLive();
     return bot(`מה שתיארת עלול להיות מצב חירום. נא לפנות עכשיו לחדר מיון או למד״א בטלפון 101.\nהעברתי את הפנייה לצוות כדחופה, ונחזור אליך בהקדם.`)}
   if(t.startsWith('slot:')&&C.step==='slot'){const ts=+t.slice(5);C.pick=ts;C.step='phone';
-    return bot(`מעולה, שמרתי לך את ${fmtSlot(ts)}. לאיזה מספר טלפון לשלוח אישור ותזכורת?`)}
+    return bot(`מעולה, שמרתי לך את ${fmtSlot(ts)}. לאיזה מספר טלפון לשלוח את האישור?`)}
   if(t==='none'&&C.step==='slot'){C.step='done';cur.status='chat';save();renderLive();
     return bot(`אין בעיה. כתבו לי באיזה יום ושעה נוח לכם, והצוות יחזור אליכם לתאם. אפשר גם להתקשר ל-${S.phone}.`)}
   const topic=topicOf(t),faq=FAQ.find(f=>has(t,f.keys));
@@ -562,7 +562,7 @@ function handle(raw){
     const ph=raw.replace(/[^\d+]/g,'');
     if(!/^(\+?972|0)\d{8,9}$/.test(ph))return bot('נראה שחסרה ספרה. אפשר לכתוב שוב את מספר הנייד? (למשל 050-1234567)');
     cur.phone=raw.trim();cur.appt=C.pick;cur.status='booked';C.step='done';save();renderLive();
-    return bot(`קבענו! פגישת ייעוץ עם ${S.doc}: ${fmtSlot(C.pick)}.\n${S.addr}\nשלחנו אישור ל-${cur.phone}, ונזכיר יום לפני.\n<a href="${esc(gcalUrl(cur))}" target="_blank" rel="noopener">הוספה ליומן Google</a>`,[],true);
+    return bot(`קבענו! פגישת ייעוץ עם ${S.doc}: ${fmtSlot(C.pick)}.\n${S.addr}\nשלחנו אישור ל-${cur.phone}.\n<a href="${esc(gcalUrl(cur))}" target="_blank" rel="noopener">הוספה ליומן Google</a>`,[],true);
   }
   if(topic&&C.step==='done'){C.topic=topic;C.step='detail';return bot(T[topic].say(C.name),T[topic].q)}
   if(C.step==='done')return bot(`שמחתי לעזור${C.name?', '+C.name:''}. אם יש עוד שאלה, אני כאן. לשינוי או ביטול תור אפשר פשוט לכתוב לי.`);
