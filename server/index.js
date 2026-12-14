@@ -1560,6 +1560,7 @@ admin.delete("/materials/:id", (req, res) => {
   res.json({ ok: true });
 });
 
+app.use("/api/dental", require("./dentalBot")); // smiledesk dental lead bot
 app.use("/api/admin", admin);
 app.use("/api", api);
 

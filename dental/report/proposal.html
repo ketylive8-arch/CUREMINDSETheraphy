@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>הצעה למרפאה · סמייל דסק</title>
+<meta name="claude:search" content="הצעת שירות למרפאת שיניים: בוט שעונה לכל ליד מהמודעות הממומנות תוך שניות וקובע פגישת ייעוץ ביומן. כולל תרשים חיבור, תוכנית הטמעה, פירוט של שלוש חבילות וטבלת השוואה ומה המרפאה מקבלת. עמוד הצעה בעברית בגוון כהה וזהב.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f3,#1b2024);--card:light-dark(#fff,#252c31);--ink:light-dark(#2b3135,#eef1f3);--soft:light-dark(#5f686e,#a7b0b6);--line:light-dark(#d9dfe3,#3a444b);--fill:light-dark(#f4f6f7,#2e363c);--gold:light-dark(#c4560a,#ffa15e);--goldbg:light-dark(#dff2fa,#1d3a48)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Assistant,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Secular One",Assistant,sans-serif;font-weight:400;line-height:1.1;margin:0}
+a{color:var(--gold);font-weight:600}
+.band{padding:clamp(30px,4.5vw,64px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+.hero{background:#2b3135;color:#eef1f3}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(32px,4.4vw,52px);margin:8px 0 16px}
+.hero p{color:#c9d1d6;margin:0 0 12px;max-width:56ch}
+.cta{display:inline-flex;align-items:center;background:#ff7a1f;color:#fff;text-decoration:none;border-radius:999px;padding:12px 22px;min-height:44px;margin-top:8px}
+.chat{background:#dff2fa;border-radius:28px;padding:16px;display:flex;flex-direction:column;gap:8px;color:#2b3135;box-shadow:0 30px 60px -30px #000}
+.chat .m{max-width:85%;padding:9px 13px;border-radius:18px;font-size:15.5px;line-height:1.45}
+.chat .b{background:#fff;align-self:flex-start}
+.chat .u{background:#1f86b5;color:#fff;align-self:flex-end}
+.chat .t{align-self:center;font-size:13px;color:#5f686e}
+.chat .ok{background:#ff7a1f;color:#fff;align-self:flex-start;font-weight:700}
+h2{font-size:clamp(26px,3vw,36px);margin-bottom:10px}
+.lede{color:var(--soft);max-width:68ch;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{margin:0;color:var(--soft);font-size:16px}
+.weeks div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.weeks b{font-family:"Secular One",Assistant,sans-serif;color:var(--gold)}
+.weeks p{margin:0}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.plan.rec{background:#2b3135;color:#eef1f3;border-color:#2b3135}
+.plan.rec .s{color:#c9d1d6}
+.plan .num{font-size:40px;margin:10px 0 2px}.plan .num small{font:600 15px Assistant}
+.plan .s{color:var(--soft);font-size:15px}
+.plan ul{padding-inline-start:18px;margin:12px 0 0;font-size:16px}
+.launch{background:var(--goldbg);border-radius:18px;padding:18px 20px;margin-top:16px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 26px;counter-reset:f}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative}
+.flow b{display:block;font-family:"Secular One",Assistant,sans-serif;font-size:16.5px;margin-bottom:4px}
+.flow b::before{counter-increment:f;content:counter(f);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--goldbg);color:var(--gold);margin-inline-end:8px;font-size:14px}
+.flow p{margin:0;color:var(--soft);font-size:15px}
+.cmp{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--card);border-radius:16px;overflow:hidden}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.cmp th{font-family:"Secular One",Assistant,sans-serif;font-weight:600}
+.cmp td.y{color:var(--gold);font-weight:700}
+.tw{overflow-x:auto;margin:18px 0}
+.fit{font-size:15px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.plan.rec .fit{border-color:#46515a}
+.foot{background:#2b3135;color:#c9d1d6;font-size:15px}
+.foot b{color:#eef1f3}
+.sh{font-family:Assistant,sans-serif;font-weight:700}
+</style>
+</head>
+<body>
+<section class="band hero"><div class="wrap">
+  <div>
+    <p>הצעה למרפאה · Segev Marketing</p>
+    <h1>כל ליד מהמודעות שלכם מקבל מענה תוך שניות, וקובע ייעוץ ביומן</h1>
+    <p>אתם משלמים על כל פנייה מהמודעות. כשהתשובה מגיעה אחרי שעה, בערב או אחרי שבת, הרבה מהמטופלים כבר קבעו במרפאה אחרת. סמייל דסק עונה בשם המרפאה מיד, 24/7, עונה על שאלות, מזהה מקרים דחופים, וקובע פגישת ייעוץ ישר ביומן שלכם.</p>
+    <a class="cta" href="https://claude.ai/artifact/TTrBpzDArmDbLaTq2dcpvu">לנסות את הבוט כמו מטופל</a>
+  </div>
+  <div class="chat" aria-label="דוגמה לשיחה">
+    <div class="t">שבת, 22:47 · מהמודעה בפייסבוק</div>
+    <div class="m u">כמה עולה שתל?</div>
+    <div class="m b">המחיר תלוי במצב בפה, ולכן לא נותנים מחיר בלי בדיקה. בפגישת ייעוץ חינם מקבלים תוכנית והצעת מחיר מסודרת. להציע לך מועדים?</div>
+    <div class="m u">כן</div>
+    <div class="m b">יום ראשון 09:30 · יום ראשון 16:30 · יום שני 11:00</div>
+    <div class="m u">ראשון 16:30</div>
+    <div class="m ok">קבענו! שלחנו אישור ונזכיר יום לפני.</div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>מה המרפאה מקבלת</h2>
+  <p class="lede">שירות מלא שאנחנו מקימים, מחברים ומתחזקים. אתם לא צריכים לנהל תוכנה.</p>
+  <div class="grid">
+    <div class="card"><h3>מענה מיידי בכל הערוצים</h3><p>פייסבוק, אינסטגרם, וואטסאפ והאתר. בעברית, בשם המרפאה ובסגנון שלכם.</p></div>
+    <div class="card"><h3>שיחה שמובילה לייעוץ</h3><p>מזהה את הטיפול שמעניין את המטופל, עונה על מחיר, פחד וביטוחים, ומציע מועד.</p></div>
+    <div class="card"><h3>תור ישר ביומן שלכם</h3><p>מסונכרן עם Google Calendar או עם יומן הזמנות. אישור ותזכורת יום לפני מפחיתים אי-הגעות.</p></div>
+    <div class="card"><h3>מקרים דחופים קודם</h3><p>כאב ונפיחות מסומנים "דחוף" ומקבלים את התור הקרוב. בסימני סכנה הבוט מפנה מיד למד״א 101.</p></div>
+    <div class="card"><h3>לוח מרפאה</h3><p>כל ליד, כל שיחה, סטטוס ויומן ייעוצים במקום אחד. מהלוח אפשר להמשיך כל שיחה בוואטסאפ.</p></div>
+    <div class="card"><h3>מעקב שלא מוותר</h3><p>מי שלא קבע מקבל תזכורת עדינה אחרי 24 ו-72 שעות, ובכל חודש תקבלו דוח: לידים, ייעוצים והגעות.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap">
+  <h2>תוכנית ההטמעה: באוויר תוך שבועיים</h2>
+  <div class="weeks">
+    <div><b>ימים 1–3</b><p>שיחת היכרות של 30 דקות: טיפולים, שעות, מחיר הייעוץ, טון הדיבור ושאלות נפוצות. אנחנו כותבים את הידע של הבוט.</p></div>
+    <div><b>ימים 4–7</b><p>חיבור לדף הפייסבוק, לאינסטגרם, לוואטסאפ וליומן. הבוט רץ במצב בדיקה, ואתם מקבלים קישור לנסות.</p></div>
+    <div><b>ימים 8–14</b><p>עלייה לאוויר על המודעות הקיימות. אנחנו עוברים על כל שיחה ומשפרים תשובות.</p></div>
+    <div><b>חודש 1 ואילך</b><p>דוח חודשי ושיחת שיפור: אילו מודעות מביאות ייעוצים, איפה מטופלים נתקעים, מה לשנות.</p></div>
+  </div>
+  <p style="color:var(--soft);font-size:15px;margin-top:14px">הבוט לא מאבחן, לא נותן מחיר מחייב ולא מבטיח תוצאות. מידע המטופלים נשמר לפי חוק הגנת הפרטיות, ואנחנו חותמים איתכם על הסכם עיבוד מידע.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>איך זה מתחבר אצלכם</h2>
+  <p class="lede">אותו מסלול בכל החבילות. ההבדל בין החבילות הוא כמה ערוצים מחוברים, ומה קורה אחרי השיחה הראשונה.</p>
+  <div class="flow">
+    <div><b>המודעה שלכם</b><p>פייסבוק או אינסטגרם. בחבילה "מרפאה מלאה" גם טופס לידים של פייסבוק, וגם וואטסאפ מהאתר.</p></div>
+    <div><b>הבוט עונה</b><p>תוך שניות, בשם המרפאה. מזהה את הטיפול, עונה על שאלות ומסנן.</p></div>
+    <div><b>ייעוץ נקבע</b><p>המטופל בוחר מועד פנוי מתוך השיחה. התור נכנס ליומן שלכם.</p></div>
+    <div><b>אישור ותזכורת</b><p>המטופל מקבל אישור. בחבילה "מרפאה מלאה" נשלחת גם תזכורת בוואטסאפ יום לפני.</p></div>
+    <div><b>אתם רואים הכול</b><p>כל ליד, השיחה המלאה, הסטטוס והתור, בלוח המרפאה.</p></div>
+  </div>
+
+  <h2>שלושה מסלולים, ומה כל אחד נותן</h2>
+  <p class="lede">מחירים לחודש, לא כולל מע״מ. ההקמה משולמת פעם אחת. אחרי 3 החודשים הראשונים אין התחייבות.</p>
+  <div class="plans">
+    <div class="plan"><h3>מענה</h3><div class="num">790 <span class="sh">₪</span> <small>לחודש</small></div><div class="s">הקמה חד-פעמית 1,900 ₪</div>
+      <ul>
+        <li><b>ערוצים:</b> הודעות בפייסבוק ובאינסטגרם (Messenger ו-Direct)</li>
+        <li><b>בוט AI:</b> מאומן על הטיפולים, השעות, הכתובת ומחיר הייעוץ שלכם</li>
+        <li><b>קביעת ייעוץ:</b> יומן מובנה, או קישור לדף הזמנת התורים שלכם ב-Google</li>
+        <li><b>דחוף ומסוכן:</b> מסמן כאב ונפיחות, ומפנה ל-101 בסימני סכנה</li>
+        <li><b>לוח מרפאה:</b> לידים, שיחות וסטטוסים</li>
+        <li><b>היקף:</b> עד 300 שיחות בחודש</li>
+      </ul>
+      <p class="fit"><b>מתאים ל:</b> מרפאה עם רופא/ה אחד/ת, שמפרסמת בעיקר בהודעות ורוצה להפסיק לפספס פניות בערב ובסוף השבוע.</p></div>
+    <div class="plan rec"><h3>מרפאה מלאה</h3><div class="num">1,490 <span class="sh">₪</span> <small>לחודש</small></div><div class="s">הקמה חד-פעמית 2,900 ₪ · הכי מבוקש</div>
+      <ul>
+        <li><b>כל מה שב"מענה"</b></li>
+        <li><b>וואטסאפ:</b> הבוט עונה גם בוואטסאפ העסקי של המרפאה</li>
+        <li><b>טופס לידים של פייסבוק:</b> כל מי שממלא טופס מקבל הודעת וואטסאפ תוך דקה, והבוט ממשיך משם</li>
+        <li><b>יומן מסונכרן:</b> הבוט רואה את המועדים הפנויים ב-Google Calendar שלכם וקובע ישר לתוכו</li>
+        <li><b>תזכורות:</b> יום לפני הייעוץ. המטופל יכול לאשר, לבטל או לשנות מועד</li>
+        <li><b>מעקב:</b> מי שלא קבע מקבל הודעה עדינה אחרי 24 ו-72 שעות</li>
+        <li><b>דוח חודשי:</b> לידים, ייעוצים שנקבעו, הגעות, ואיזו מודעה הביאה ייעוצים</li>
+        <li><b>היקף:</b> עד 800 שיחות בחודש</li>
+      </ul>
+      <p class="fit"><b>מתאים ל:</b> מרפאה שמשקיעה בקמפיינים כל חודש, ורוצה שכל ליד יגיע עד לכיסא.</p></div>
+    <div class="plan"><h3>צמיחה</h3><div class="num">2,490 <span class="sh">₪</span> <small>לחודש</small></div><div class="s">הקמה חד-פעמית 3,900 ₪</div>
+      <ul>
+        <li><b>כל מה שב"מרפאה מלאה"</b></li>
+        <li><b>כמה רופאים או סניפים:</b> הבוט מפנה לרופא ולסניף הנכונים, וכל אחד מהם עם יומן משלו</li>
+        <li><b>החזרת מטופלים:</b> פנייה למטופלים ישנים מהמאגר לבדיקה תקופתית או להמשך טיפול</li>
+        <li><b>שיחת שיפור חודשית:</b> עוברים יחד על השיחות ומשפרים מודעות ותשובות</li>
+        <li><b>תמיכה מועדפת:</b> מענה באותו יום</li>
+        <li><b>היקף:</b> שיחות ללא הגבלה</li>
+      </ul>
+      <p class="fit"><b>מתאים ל:</b> רשת מרפאות, או מרפאה עם כמה רופאים ותקציב פרסום גדול.</p></div>
+  </div>
+
+  <div class="tw"><table class="cmp">
+    <thead><tr><th>מה כלול</th><th>מענה</th><th>מרפאה מלאה</th><th>צמיחה</th></tr></thead>
+    <tbody>
+      <tr><td>בוט AI בפייסבוק ובאינסטגרם</td><td class="y">כן</td><td class="y">כן</td><td class="y">כן</td></tr>
+      <tr><td>קביעת ייעוץ מתוך השיחה</td><td class="y">כן</td><td class="y">כן</td><td class="y">כן</td></tr>
+      <tr><td>לוח מרפאה</td><td class="y">כן</td><td class="y">כן</td><td class="y">כן</td></tr>
+      <tr><td>וואטסאפ</td><td>—</td><td class="y">כן</td><td class="y">כן</td></tr>
+      <tr><td>טופס לידים של פייסבוק</td><td>—</td><td class="y">כן</td><td class="y">כן</td></tr>
+      <tr><td>סנכרון ל-Google Calendar</td><td>קישור בלבד</td><td class="y">מלא</td><td class="y">מלא, לכל רופא</td></tr>
+      <tr><td>תזכורות ומעקב אחרי לידים</td><td>—</td><td class="y">כן</td><td class="y">כן</td></tr>
+      <tr><td>דוח חודשי</td><td>—</td><td class="y">כן</td><td class="y">כן, ושיחת שיפור</td></tr>
+      <tr><td>החזרת מטופלים ישנים</td><td>—</td><td>—</td><td class="y">כן</td></tr>
+      <tr><td>שיחות בחודש</td><td>עד 300</td><td>עד 800</td><td>ללא הגבלה</td></tr>
+    </tbody></table></div>
+  <p style="color:var(--soft);font-size:15px">מה ההקמה כוללת: שיחת היכרות, כתיבת הידע של הבוט, חיבור הערוצים והיומן, שבוע בדיקה ועלייה לאוויר. אפשר לעבור מסלול בכל חודש.</p>
+  <div class="launch"><b>מחיר השקה לשלוש המרפאות הראשונות:</b> "מרפאה מלאה" ב-990 ₪ לחודש לשנה הראשונה, בתמורה לחוות דעת אחרי 60 יום אם אתם מרוצים.</div>
+</div></section>
+
+<section class="band foot"><div class="wrap">
+  <p><b>Segev Marketing · קטי שגב</b></p>
+  <p>טלפון: ________ · מייל: ________</p>
+  <p>ההצעה בתוקף ל-30 יום.</p>
+</div></section>
+</body>
+</html>

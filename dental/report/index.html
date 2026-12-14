@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>סמייל דסק · דוח השקה</title>
+<meta name="claude:search" content="דוח פנימי להשקת בוט למרפאות שיניים: איך המערכת עובדת, אפשרויות לקביעת תור ביומן, רשימת מרפאות שמפרסמות עם קישורי בדיקה לספריית המודעות של Meta, והמלצת תמחור עם חבילות. עמוד מסמך בעברית עם טבלאות ופסי השוואה.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f3,#1b2024);--card:light-dark(#fff,#252c31);--ink:light-dark(#2b3135,#eef1f3);--soft:light-dark(#5f686e,#a7b0b6);--line:light-dark(#d9dfe3,#3a444b);--fill:light-dark(#f4f6f7,#2e363c);--gold:light-dark(#c4560a,#ffa15e);--goldbg:light-dark(#dff2fa,#1d3a48);--rose:light-dark(#c03a4b,#f08a97);--rosebg:light-dark(#fdeef0,#3a1f24);--amber:light-dark(#9a6a10,#f2c25b);--amberbg:light-dark(#fdf6e6,#3a3018);--sage:light-dark(#4b6b45,#9cc092);--sagebg:light-dark(#eef4ec,#22301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Assistant,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Secular One",Assistant,sans-serif;font-weight:400;line-height:1.12;margin:0}
+a{color:var(--gold);font-weight:600}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:#2b3135;color:#eef1f3}
+.hero h1{font-size:clamp(30px,4vw,48px);max-width:22ch;margin:6px 0 14px}
+.hero p{color:#c9d1d6;max-width:68ch;margin:0 0 10px}
+.hero a{color:#ff7a1f}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.links a{background:#ff7a1f;color:#fff;text-decoration:none;border-radius:999px;padding:11px 20px;min-height:44px;display:inline-flex;align-items:center}
+.links a.o{background:transparent;color:#eef1f3;border:1px solid #5f686e}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:26px}
+.fig{border:1px solid #46515a;border-radius:16px;padding:14px 16px}
+.fig .num{font-size:34px;color:#8fd3ef}
+.fig span{color:#c9d1d6;font-size:15px}
+.scroll{overflow-x:auto;display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:2}
+.scroll a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;background:var(--fill);font-size:15px}
+@media(max-width:900px){.scroll{position:static}}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:8px}
+.lede{color:var(--soft);max-width:72ch;margin:0 0 20px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.step b{font-family:"Secular One",Assistant,sans-serif;display:block;font-size:17px;margin-bottom:4px}
+.step b::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--goldbg);color:var(--gold);margin-inline-end:8px;font-size:15px}
+.step p{margin:0;color:var(--soft);font-size:15.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{text-align:start;color:var(--soft);font-weight:600;font-size:14px;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.p-red{background:var(--rosebg);color:var(--rose)}.p-amber{background:var(--amberbg);color:var(--amber)}.p-gray{background:var(--fill);color:var(--soft)}.p-green{background:var(--sagebg);color:var(--sage)}
+.note{background:var(--goldbg);border-radius:14px;padding:12px 16px;font-size:15.5px;margin:0 0 16px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:18px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column}
+.plan.rec{background:#2b3135;color:#eef1f3;border-color:#2b3135}
+.plan.rec .s{color:#c9d1d6}
+.plan h3{font-size:20px}
+.plan .num{font-size:38px;margin:8px 0 2px}
+.plan .num small{font:600 15px Assistant}
+.plan .s{color:var(--soft);font-size:15px}
+.plan ul{padding-inline-start:18px;margin:10px 0 0;font-size:15.5px}
+.bars div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 6.5em;gap:10px;align-items:center;margin:9px 0;font-size:15.5px}
+.bars i{display:block;height:14px;border-radius:7px;background:var(--gold)}
+.bars i.r{background:var(--rose)}
+.bars b{font-family:"Secular One",Assistant,sans-serif;text-align:end}
+pre{background:var(--fill);border-radius:14px;padding:14px;white-space:pre-wrap;font:15.5px/1.6 Assistant;margin:8px 0 0}
+.copy{background:#2b3135;color:#eef1f3;border:0;border-radius:999px;padding:8px 16px;font:700 15px Assistant;min-height:44px;cursor:pointer}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft)}.bars div{grid-template-columns:minmax(0,1fr) 5.5em}.bars i{grid-column:1/-1;order:3}}
+.sh{font-family:Assistant,sans-serif;font-weight:700}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band hero"><div class="wrap">
+  <p>סמייל דסק · דוח השקה · 14.12.2026 · פנימי</p>
+  <h1>המוצר עובד. אפשר לפנות כבר השבוע ל-21 מרפאות שמפרסמות</h1>
+  <p>העתקתי מהפרוטוטייפ של CureMindset את מבנה הניהול (CRM, תגיות דחיפות וסטטוסים, פיד שיחות) ואת העיצוב, והתאמתי אותם למרפאת שיניים. הבוט עונה לכל ליד מהמודעה תוך שניות, מסנן, עונה על מחיר ועל פחד, מזהה מקרים דחופים וקובע פגישת ייעוץ ישר ביומן.</p>
+  <p>ההמלצה: חבילת "מרפאה מלאה" ב-1,490 ₪ לחודש ועוד הקמה של 2,900 ₪. לשלוש המרפאות הראשונות: 990 ₪ לחודש, בתמורה להמלצה ולסיפור הצלחה.</p>
+  <div class="links">
+    <a href="https://claude.ai/artifact/TTrBpzDArmDbLaTq2dcpvu">פתיחת הבוט החי</a>
+    <a class="o" href="#leads">רשימת המרפאות</a>
+    <a class="o" href="#price">תמחור</a>
+    <a class="o" href="https://claude.ai/artifact/3rE5UZf1QQNCxQsFdvCRK8">ההצעה למרפאות</a>
+  </div>
+  <div class="figs">
+    <div class="fig"><div class="num">21</div><span>מרפאות עם סימנים לפרסום ממומן</span></div>
+    <div class="fig"><div class="num">8</div><span>בעדיפות גבוהה לפנייה</span></div>
+    <div class="fig"><div class="num">3 מסלולים</div><span>לקביעת תור: מובנה, Google, Cal.com</span></div>
+    <div class="fig"><div class="num">~85%</div><span>רווח גולמי משוער לכל מרפאה</span></div>
+  </div>
+</div></section>
+
+<nav class="scroll" aria-label="ניווט במסמך"><a href="#how">איך זה עובד</a><a href="#cal">יומן ותורים</a><a href="#leads">מרפאות</a><a href="#price">תמחור</a><a href="#out">פנייה ושליחה</a><a href="#risk">חשוב לדעת</a></nav>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>הבוט סוגר את הפער שבו לידים נשרפים: הזמן עד התגובה הראשונה</h2>
+  <p class="lede">מרפאה משלמת על כל ליד, ואז עונה אחרי שעות או למחרת. עד אז המטופל כבר פנה למרפאה אחרת. הבוט עונה מיד, 24/7, ומעביר למרפאה ליד מסונן עם תור ביומן.</p>
+  <div class="steps">
+    <div class="step"><b>המטופל לוחץ על המודעה</b><p>פייסבוק, אינסטגרם, וואטסאפ או האתר. הבוט יודע מאיזו מודעה הוא הגיע.</p></div>
+    <div class="step"><b>מענה אישי תוך שניות</b><p>פונה בשם, מזהה טיפול (שתלים, יישור, ציפויים, ילדים, בדיקה) ושואל שאלת סינון אחת.</p></div>
+    <div class="step"><b>מטפל בהתנגדויות</b><p>מחיר בלי להתחייב למחיר, פחד מטיפול, קופות וביטוחים, כתובת ושעות.</p></div>
+    <div class="step"><b>מזהה דחוף ומסוכן</b><p>כאב ונפיחות מקבלים "דחוף" ואת התור הקרוב. בסימני סכנה הבוט מפנה למד״א 101.</p></div>
+    <div class="step"><b>קובע ייעוץ ביומן</b><p>מציע מועדים פנויים, לוקח טלפון, שולח אישור וקישור "הוספה ליומן Google".</p></div>
+    <div class="step"><b>המרפאה רואה הכול</b><p>לוח עם כל הלידים, השיחות, הסטטוסים, יומן הייעוצים ומקורות הלידים.</p></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3 style="font-size:19px;margin-bottom:6px">מה יש באב-הטיפוס, ומה נוסף בגרסה למרפאה אמיתית</h3>
+    <table class="stack"><thead><tr><th>רכיב</th><th>באב-הטיפוס עכשיו</th><th>בגרסת הייצור</th></tr></thead><tbody>
+      <tr><td>המוח של הבוט</td><td>מנוע מקומי בעברית (כמו guidedReply ב-CureMindset), עונה תמיד</td><td>GPT או Claude עם ידע של המרפאה (RAG), והמנוע המקומי כגיבוי</td></tr>
+      <tr><td>ערוצים</td><td>הדמיה של צ'אט</td><td>Messenger, אינסטגרם ו-WhatsApp דרך ה-API הרשמי של Meta. ב-curebot כבר יש ענפים של cloud-api ו-whatsapp-ai-agent לשימוש חוזר</td></tr>
+      <tr><td>לידים מטופס Lead Ads</td><td>—</td><td>כל ליד מטופס הפייסבוק מקבל הודעת וואטסאפ תוך דקה, והבוט ממשיך משם</td></tr>
+      <tr><td>יומן</td><td>יומן מובנה עם מועדים פנויים + קישור Google Calendar</td><td>סנכרון דו-כיווני עם Google Calendar של המרפאה (או Cal.com)</td></tr>
+      <tr><td>תזכורות ומעקב</td><td>מוצג בהודעה</td><td>תזכורת יום לפני, ופנייה חוזרת אחרי 24 ו-72 שעות ללידים שלא קבעו</td></tr>
+      <tr><td>ניהול</td><td>לוח מרפאה, נשמר בדפדפן</td><td>שרת Express ו-SQLite (כמו CureMindset), כניסה עם סיסמה, דוח חודשי</td></tr>
+    </tbody></table>
+  </div>
+</div></section>
+
+<section class="band" id="cal" style="background:var(--card)"><div class="wrap">
+  <h2>התור נכנס ליומן בלי שהמטופל יוצא מהשיחה: ההמלצה היא Cal.com מסונכרן ל-Google</h2>
+  <p class="lede">בדקתי ארבע דרכים. כולן קיימות היום. ההבדל הוא אם הבוט קובע את התור בעצמו או רק שולח קישור.</p>
+  <table class="stack"><thead><tr><th>מסלול</th><th>איך זה עובד</th><th>הבוט קובע לבד?</th><th>עלות למרפאה</th><th>מתי לבחור</th></tr></thead><tbody>
+    <tr><td><b>Cal.com</b> <span class="pill p-green">מומלץ</span></td><td>מתחבר ל-Google Calendar או Outlook של המרפאה. ל-API יש קריאה למועדים פנויים וקריאה לקביעת תור</td><td>כן, בתוך הצ'אט</td><td>יש מסלול חינמי</td><td>ברירת המחדל לכל מרפאה</td></tr>
+    <tr><td><b>Google Calendar API ישירות</b></td><td>הבוט בודק מתי היומן תפוס (free/busy) ויוצר אירוע ביומן של הרופא</td><td>כן</td><td>חינם</td><td>מרפאה שכל היומן שלה ב-Google</td></tr>
+    <tr><td><b>דף הזמנת תורים של Google</b></td><td>"Appointment schedule" בתוך Google Calendar נותן קישור הזמנה</td><td>לא, שולח קישור</td><td>חינם. חלק מהיכולות דורשות Workspace או Google One</td><td>התחלה מהירה ביום אחד</td></tr>
+    <tr><td><b>יומן מובנה בסמייל דסק</b></td><td>היומן שבאב-הטיפוס: מועדים לפי שעות הפעילות</td><td>כן</td><td>כלול</td><td>מרפאה בלי יומן דיגיטלי</td></tr>
+  </tbody></table>
+  <p class="note" style="margin-top:14px">מרפאות רבות עובדות עם תוכנת ניהול מרפאה משלהן. בפגישת המכירה שאלו באיזו תוכנה הן עובדות. אם אין לתוכנה חיבור חיצוני, Cal.com יושב ביניהן כיומן ייעוצים נפרד שהמזכירה רואה.</p>
+</div></section>
+
+<section class="band" id="leads"><div class="wrap">
+  <h2>21 מרפאות שמראות סימנים ברורים לפרסום ממומן</h2>
+  <p class="lede">איך בחרתי: דף נחיתה לפי טיפול ועיר, הצעת "ייעוץ חינם", קביעה בוואטסאפ, מספר 077 למעקב וטיפולים יקרים (ליד ששווה הרבה). עדיפות גבוהה היא למרפאה שמשקיעה בלידים ולכן מפסידה הכי הרבה כשהם לא מקבלים מענה.</p>
+  <p class="note">חשוב: מהסביבה שלי ספריית המודעות של Meta חסומה, וגם כלי הסריקה (Firecrawl) נגמר במכסה היומית. לכן לא אימתתי לכל מרפאה מודעה פעילה. ליד כל מרפאה יש קישור שפותח אותה ישר בספריית המודעות בישראל, ולחיצה אחת מראה אם יש לה מודעות פעילות. כשמכסת Firecrawl תתחדש (בעוד כ-3.5 שעות) אוכל לעבור על כולן בעצמי ולסמן.</p>
+  <div class="card" style="padding:8px 12px">
+  <table class="stack"><thead><tr><th>מרפאה</th><th>עיר</th><th>מתמקדת ב</th><th>סימן לפרסום</th><th>עדיפות</th><th>מודעות פעילות</th></tr></thead><tbody>
+<tr><td><b>ד״ר קדמאני</b><br><a href="https://dr-kadmani.co.il" target="_blank" rel="noopener">dr-kadmani.co.il</a></td><td>ירושלים</td><td>השתלות ביום אחד</td><td>ייעוץ חינם + מספר 077 (מספר מעקב, אופייני לקמפיינים)</td><td><span class="pill p-red">גבוהה</span></td><td><a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IL&q=%D7%93%D7%B4%D7%A8%20%D7%A7%D7%93%D7%9E%D7%90%D7%A0%D7%99&search_type=keyword_unordered&media_type=all" target="_blank" rel="noopener">בדיקה בספריית המודעות</a></td></tr>
+<tr><td><b>Place2Smile · מקום לחיוך</b><br><a href="https://place2smile.co.il" target="_blank" rel="noopener">place2smile.co.il</a></td><td>נתניה</td><td>השתלות, שיקום, יישור</td><td>ייעוץ חינם שנקבע בוואטסאפ</td><td><span class="pill p-red">גבוהה</span></td><td><a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IL&q=Place2Smile&search_type=keyword_unordered&media_type=all" target="_blank" rel="noopener">בדיקה בספריית המודעות</a></td></tr>
+<tr><td><b>Happy · יישור שיניים</b><br><a href="https://happy-smile.co.il" target="_blank" rel="noopener">happy-smile.co.il</a></td><td>רמת גן, פתח תקווה, נתניה</td><td>יישור שקוף</td><td>ייעוץ חינם דרך וואטסאפ, כמה סניפים</td><td><span class="pill p-red">גבוהה</span></td><td><a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IL&q=Happy&search_type=keyword_unordered&media_type=all" target="_blank" rel="noopener">בדיקה בספריית המודעות</a></td></tr>
+<tr><td><b>Happy · imhappy</b><br><a href="https://imhappy.co.il" target="_blank" rel="noopener">imhappy.co.il</a></td><td>תל אביב</td><td>יישור שקוף</td><td>דף נחיתה עם הבטחת תוצאה (4–8 חודשים) ובדיקה חינם</td><td><span class="pill p-red">גבוהה</span></td><td><a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IL&q=Happy&search_type=keyword_unordered&media_type=all" target="_blank" rel="noopener">בדיקה בספריית המודעות</a></td></tr>
+<tr><td><b>K-Smile · קיי סמייל</b><br><a href="https://ksmile.co.il" target="_blank" rel="noopener">ksmile.co.il</a></td><td>ראשון לציון</td><td>שתלים זיגומטיים</td><td>ייעוץ חינם, טיפול יקר (ערך ליד גבוה)</td><td><span class="pill p-red">גבוהה</span></td><td><a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IL&q=K-Smile&search_type=keyword_unordered&media_type=all" target="_blank" rel="noopener">בדיקה בספריית המודעות</a></td></tr>
+<tr><td><b>Dentor · דנטור</b><br><a href="https://dentor.co.il" target="_blank" rel="noopener">dentor.co.il</a></td><td>ראשון לציון</td><td>השתלות</td><td>ייעוץ חינם כולל CT וסריקה</td><td><span class="pill p-red">גבוהה</span></td><td><a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IL&q=Dentor&search_type=keyword_unordered&media_type=all" target="_blank" rel="noopener">בדיקה בספריית המודעות</a></td></tr>
+<tr><td><b>ד״ר אלי לוי</b><br><a href="https://rofeshinaim.co.il" target="_blank" rel="noopener">rofeshinaim.co.il</a></td><td>נתניה</td><td>השתלות ביום אחד</td><td>דף נחיתה + ייעוץ חינם</td><td><span class="pill p-red">גבוהה</span></td><td><a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IL&q=%D7%93%D7%B4%D7%A8%20%D7%90%D7%9C%D7%99%20%D7%9C%D7%95%D7%99&search_type=keyword_unordered&media_type=all" target="_blank" rel="noopener">בדיקה בספריית המודעות</a></td></tr>
+<tr><td><b>ד״ר אלבז</b><br><a href="https://drelbazclinic.co.il" target="_blank" rel="noopener">drelbazclinic.co.il</a></td><td>באר שבע</td><td>השתלות</td><td>ייעוץ חינם, הצעת מחיר רק אחרי ייעוץ</td><td><span class="pill p-red">גבוהה</span></td><td><a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IL&q=%D7%93%D7%B4%D7%A8%20%D7%90%D7%9C%D7%91%D7%96&search_type=keyword_unordered&media_type=all" target="_blank" rel="noopener">בדיקה בספריית המודעות</a></td></tr>
+<tr><td><b>ד״ר מיכאל רודניצקי</b><br><a href="https://dent.co.il" target="_blank" rel="noopener">dent.co.il</a></td><td>תל אביב</td><td>השתלות</td><td>ייעוץ חינם וללא התחייבות</td><td><span class="pill p-amber">בינונית</span></td><td><a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IL&q=%D7%93%D7%B4%D7%A8%20%D7%9E%D7%99%D7%9B%D7%90%D7%9C%20%D7%A8%D7%95%D7%93%D7%A0%D7%99%D7%A6%D7%A7%D7%99&search_type=keyword_unordered&media_type=all" target="_blank" rel="noopener">בדיקה בספריית המודעות</a></td></tr>
+<tr><td><b>Clinic Smile</b><br><a href="https://clinic-smile.co.il" target="_blank" rel="noopener">clinic-smile.co.il</a></td><td>חיפה</td><td>השתלות, אסתטיקה, יישור</td><td>פגישה ראשונה חינם</td><td><span class="pill p-amber">בינונית</span></td><td><a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IL&q=Clinic%20Smile&search_type=keyword_unordered&media_type=all" target="_blank" rel="noopener">בדיקה בספריית המודעות</a></td></tr>
+<tr><td><b>רוי דנט</b><br><a href="https://roy-dent.ussl.co.il" target="_blank" rel="noopener">roy-dent.ussl.co.il</a></td><td>קריית אתא</td><td>השתלות</td><td>ייעוץ חינם</td><td><span class="pill p-amber">בינונית</span></td><td><a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IL&q=%D7%A8%D7%95%D7%99%20%D7%93%D7%A0%D7%98&search_type=keyword_unordered&media_type=all" target="_blank" rel="noopener">בדיקה בספריית המודעות</a></td></tr>
+<tr><td><b>קראוס קליניק</b><br><a href="https://kraussclinic.co.il" target="_blank" rel="noopener">kraussclinic.co.il</a></td><td>תל אביב</td><td>יישור שקוף</td><td>ייעוץ ללא עלות</td><td><span class="pill p-amber">בינונית</span></td><td><a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IL&q=%D7%A7%D7%A8%D7%90%D7%95%D7%A1%20%D7%A7%D7%9C%D7%99%D7%A0%D7%99%D7%A7&search_type=keyword_unordered&media_type=all" target="_blank" rel="noopener">בדיקה בספריית המודעות</a></td></tr>
+<tr><td><b>ד״ר עומר פליסיג</b><br><a href="https://dr-omer.com" target="_blank" rel="noopener">dr-omer.com</a></td><td>תל אביב ועוד</td><td>יישור שקוף</td><td>בדיקת התאמה חינם</td><td><span class="pill p-amber">בינונית</span></td><td><a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IL&q=%D7%93%D7%B4%D7%A8%20%D7%A2%D7%95%D7%9E%D7%A8%20%D7%A4%D7%9C%D7%99%D7%A1%D7%99%D7%92&search_type=keyword_unordered&media_type=all" target="_blank" rel="noopener">בדיקה בספריית המודעות</a></td></tr>
+<tr><td><b>דיסקין 9</b><br><a href="https://diskin-dental.co.il" target="_blank" rel="noopener">diskin-dental.co.il</a></td><td>ירושלים</td><td>השתלות ביום אחד</td><td>ייעוץ חינם</td><td><span class="pill p-amber">בינונית</span></td><td><a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IL&q=%D7%93%D7%99%D7%A1%D7%A7%D7%99%D7%9F%209&search_type=keyword_unordered&media_type=all" target="_blank" rel="noopener">בדיקה בספריית המודעות</a></td></tr>
+<tr><td><b>ד״ר יפית פרשקובסקי</b><br><a href="https://drprashkovsky.co.il" target="_blank" rel="noopener">drprashkovsky.co.il</a></td><td>תל אביב</td><td>יישור שקוף</td><td>דפי שירות לפי עיר (SEO ופרסום)</td><td><span class="pill p-amber">בינונית</span></td><td><a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IL&q=%D7%93%D7%B4%D7%A8%20%D7%99%D7%A4%D7%99%D7%AA%20%D7%A4%D7%A8%D7%A9%D7%A7%D7%95%D7%91%D7%A1%D7%A7%D7%99&search_type=keyword_unordered&media_type=all" target="_blank" rel="noopener">בדיקה בספריית המודעות</a></td></tr>
+<tr><td><b>ד״ר אבירם</b><br><a href="https://draviram.co.il" target="_blank" rel="noopener">draviram.co.il</a></td><td>גבעתיים</td><td>שיקום וחיוך</td><td>דפי נחיתה לפי עיר</td><td><span class="pill p-amber">בינונית</span></td><td><a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IL&q=%D7%93%D7%B4%D7%A8%20%D7%90%D7%91%D7%99%D7%A8%D7%9D&search_type=keyword_unordered&media_type=all" target="_blank" rel="noopener">בדיקה בספריית המודעות</a></td></tr>
+<tr><td><b>פרפקשן</b><br><a href="https://perfecshen.co.il" target="_blank" rel="noopener">perfecshen.co.il</a></td><td>אשדוד</td><td>השתלות, ציפויים, יישור</td><td>דפי שירות לפי עיר</td><td><span class="pill p-amber">בינונית</span></td><td><a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IL&q=%D7%A4%D7%A8%D7%A4%D7%A7%D7%A9%D7%9F&search_type=keyword_unordered&media_type=all" target="_blank" rel="noopener">בדיקה בספריית המודעות</a></td></tr>
+<tr><td><b>מרפאת שן</b><br><a href="https://s-clinic.co.il" target="_blank" rel="noopener">s-clinic.co.il</a></td><td>אשקלון</td><td>ציפויים, חירום</td><td>מרפאה בקניון, ציפויים</td><td><span class="pill p-amber">בינונית</span></td><td><a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IL&q=%D7%9E%D7%A8%D7%A4%D7%90%D7%AA%20%D7%A9%D7%9F&search_type=keyword_unordered&media_type=all" target="_blank" rel="noopener">בדיקה בספריית המודעות</a></td></tr>
+<tr><td><b>Dent Clinics</b><br><a href="https://dentclinics.co.il" target="_blank" rel="noopener">dentclinics.co.il</a></td><td>ירושלים</td><td>השתלות</td><td>דף שירות לפי עיר</td><td><span class="pill p-gray">נמוכה</span></td><td><a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IL&q=Dent%20Clinics&search_type=keyword_unordered&media_type=all" target="_blank" rel="noopener">בדיקה בספריית המודעות</a></td></tr>
+<tr><td><b>ד״ר הלל ברוך</b><br><a href="https://dentalcare.co.il" target="_blank" rel="noopener">dentalcare.co.il</a></td><td>ירושלים</td><td>שיקום הפה</td><td>דף שירות</td><td><span class="pill p-gray">נמוכה</span></td><td><a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IL&q=%D7%93%D7%B4%D7%A8%20%D7%94%D7%9C%D7%9C%20%D7%91%D7%A8%D7%95%D7%9A&search_type=keyword_unordered&media_type=all" target="_blank" rel="noopener">בדיקה בספריית המודעות</a></td></tr>
+<tr><td><b>דנטל קליניק</b><br><a href="https://dentalclinicptk.com" target="_blank" rel="noopener">dentalclinicptk.com</a></td><td>פתח תקווה</td><td>כללי, אינויזליין</td><td>מרפאה כללית</td><td><span class="pill p-gray">נמוכה</span></td><td><a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IL&q=%D7%93%D7%A0%D7%98%D7%9C%20%D7%A7%D7%9C%D7%99%D7%A0%D7%99%D7%A7&search_type=keyword_unordered&media_type=all" target="_blank" rel="noopener">בדיקה בספריית המודעות</a></td></tr>
+  </tbody></table></div>
+  <p style="color:var(--soft);font-size:15px">מקורות: אתרי המרפאות ומאגרי הרופאים שהופיעו בחיפוש (MedReviews, Infomed, B144). פרטי המרפאות הם כפי שפורסמו באתריהן.</p>
+</div></section>
+
+<section class="band" id="price" style="background:var(--card)"><div class="wrap">
+  <h2>תמחור: מחיר חודשי שמחזיר את עצמו בטיפול אחד</h2>
+  <p class="lede">מרפאה לא קונה בוט. היא קונה "אף ליד לא הולך לאיבוד". לכן משווים את המחיר לערך של מטופל אחד, לא למחיר של תוכנה. שתל אחד בשוק הפרטי עולה כמה אלפי שקלים, ושיקום של לסת שלמה עשרות אלפים (הערכה, משתנה בין מרפאות). מכאן שגם ייעוץ נוסף אחד בחודש שהופך לטיפול מכסה את החבילה.</p>
+  <div class="plans">
+    <div class="plan"><h3>מענה</h3><div class="num">790 <span class="sh">₪</span> <small>לחודש</small></div><div class="s">הקמה 1,900 ₪ · כולל עד 300 שיחות</div>
+      <ul><li>בוט בפייסבוק ובאינסטגרם</li><li>יומן מובנה או קישור Google</li><li>לוח לידים ושיחות</li><li>זיהוי דחוף ומסוכן</li></ul></div>
+    <div class="plan rec"><h3>מרפאה מלאה · מומלץ</h3><div class="num">1,490 <span class="sh">₪</span> <small>לחודש</small></div><div class="s">הקמה 2,900 ₪ · כולל עד 800 שיחות</div>
+      <ul><li>כל מה שב"מענה", וגם וואטסאפ</li><li>סנכרון ל-Google Calendar או Cal.com</li><li>הודעה מיידית לכל ליד מטופס הפייסבוק</li><li>תזכורות לפני תור ומעקב אחרי לידים שלא קבעו</li><li>דוח חודשי: לידים, ייעוצים, הגעה</li></ul></div>
+    <div class="plan"><h3>צמיחה</h3><div class="num">2,490 <span class="sh">₪</span> <small>לחודש</small></div><div class="s">הקמה 3,900 ₪ · ללא הגבלת שיחות</div>
+      <ul><li>כמה רופאים או סניפים</li><li>החזרת מטופלים ישנים מהמאגר</li><li>שיחת שיפור חודשית</li><li>ערוץ תמיכה מועדף</li></ul></div>
+  </div>
+  <div class="card">
+    <h3 style="font-size:19px;margin-bottom:4px">למרפאה ספקנית: מסלול לפי תוצאה</h3>
+    <p style="margin:0">בסיס של 490 ₪ לחודש, ועוד 120 ₪ על כל ייעוץ שנקבע דרך הבוט והמטופל הגיע אליו. ככה הסיכון עלינו, ואחרי 2–3 חודשים מעבירים לחבילה קבועה.</p>
+  </div>
+  <h3 style="font-size:20px;margin:22px 0 4px">חודש לדוגמה במרפאה של "מרפאה מלאה" (₪, הערכה)</h3>
+  <p style="color:var(--soft);margin:0 0 6px;font-size:15px">הנחות: 150 לידים בחודש, 30% מהם היו הולכים לאיבוד בלי מענה מהיר, הבוט מציל שליש מהם (15 ייעוצים), ו-3 מהם הופכים לטיפול בממוצע 6,000 ₪.</p>
+  <div class="bars">
+    <div><span>הכנסה נוספת למרפאה</span><i style="width:100%"></i><b>18,000</b></div>
+    <div><span>מחיר החבילה</span><i class="r" style="width:8.3%"></i><b>1,490</b></div>
+    <div><span>העלות שלנו (AI, וואטסאפ, שרת)</span><i class="r" style="width:1.4%"></i><b>~250</b></div>
+  </div>
+  <p class="note" style="margin-top:14px">העלויות שלנו לכל מרפאה: AI בערך 30–100 ₪ בחודש, שרת 20–50 ₪, הודעות וואטסאפ יזומות (תזכורות) לפי התעריף של Meta. מענה למטופל שפנה ראשון, בתוך 24 שעות, לא מחויב. זה מה שנותן רווח גולמי של כ-85%. הקמה ב-2,900 ₪ מכסה את כ-6 שעות העבודה שלך באימון הבוט על המרפאה ובחיבורים.</p>
+</div></section>
+
+<section class="band" id="out"><div class="wrap">
+  <h2>שליחת ההצעה: קודם הודעה קצרה שמבקשת אישור, ההצעה המלאה רק אחרי "כן"</h2>
+  <p class="lede">חוק התקשורת ("חוק הספאם", סעיף 30א) אוסר לשלוח פרסום בוואטסאפ, SMS או מייל בלי הסכמה מראש. מותר לפנות פעם אחת לבית עסק ולבקש הסכמה. לכן ההודעה הראשונה רק שואלת אם אפשר לשלוח, ואחרי "כן" שולחים את ההצעה המלאה. שיחת טלפון או הודעה בדף הפייסבוק של המרפאה הן גם דרכים טובות להתחיל.</p>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="font-size:19px">הודעה ראשונה (וואטסאפ או מסנג'ר של המרפאה)</h3><button class="copy" type="button" data-t="m1">העתקה</button></div>
+<pre id="m1">שלום, כאן קטי שגב מ-Segev Marketing.
+ראיתי שאתם מפרסמים ייעוץ ב[טיפול], ושאלה קצרה: כמה מהלידים מהמודעות מקבלים מענה תוך 5 דקות, גם בערב ובשבת?
+בנינו בוט שעונה לכל ליד מיד, בשם המרפאה, וקובע פגישת ייעוץ ישר ביומן שלכם.
+אפשר לשלוח לכם הדגמה של 2 דקות והצעה מסודרת?</pre>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="font-size:19px">אחרי "כן": ההודעה עם ההצעה</h3><button class="copy" type="button" data-t="m2">העתקה</button></div>
+<pre id="m2">תודה! הנה ההדגמה: אפשר לכתוב לבוט כמו מטופל ("כמה עולה שתל?", "כואבת לי השן") ולראות איך הוא קובע ייעוץ ביומן:
+https://claude.ai/artifact/TTrBpzDArmDbLaTq2dcpvu
+ומצורפת ההצעה המלאה עם החבילות:
+https://claude.ai/artifact/3rE5UZf1QQNCxQsFdvCRK8 (זמין למרפאה אחרי שיתוף)
+לשלוש המרפאות הראשונות יש מחיר השקה של 990 ₪ לחודש לשנה הראשונה. נקבע 15 דקות השבוע?</pre>
+  </div>
+  <p>ההצעה המסודרת למרפאות מוכנה כעמוד נפרד, בלי התמחור הפנימי ובלי הנתונים מהדוח הזה. אני לא שולח לאף מרפאה בלי אישור שלך.</p>
+</div></section>
+
+<section class="band" id="risk" style="background:var(--card)"><div class="wrap">
+  <h2>שלושה דברים שחייבים להיות בכל מרפאה לפני העלייה לאוויר</h2>
+  <div class="steps">
+    <div class="step"><b>פרטיות</b><p>מידע רפואי הוא "מידע בעל רגישות מיוחדת" לפי חוק הגנת הפרטיות (תיקון 13). צריך הסכמה בתחילת השיחה, לשמור רק מה שנדרש לתור, ולחתום עם המרפאה על הסכם עיבוד מידע.</p></div>
+    <div class="step"><b>בלי אבחנות</b><p>הבוט לא מאבחן, לא נותן מחיר מחייב ולא מבטיח תוצאה. במצבי סכנה הוא מפנה ל-101. ככה כבר בנוי אב-הטיפוס.</p></div>
+    <div class="step"><b>אישור של Meta</b><p>חיבור Messenger, אינסטגרם ו-WhatsApp דורש אפליקציה מאומתת ב-Meta והרשאות מדף העסק של המרפאה. ההקמה הראשונה לוקחת כמה ימים, ואחריה כל מרפאה חדשה מתחברת מהר.</p></div>
+  </div>
+</div></section>
+
+<script>
+{document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.t).textContent);b.textContent='הועתק'}catch{b.textContent='סמנו והעתיקו ידנית'}setTimeout(()=>b.textContent='העתקה',1800)}))}
+</script>
+</body>
+</html>
