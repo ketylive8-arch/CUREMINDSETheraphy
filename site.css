@@ -276,3 +276,25 @@ h1,h2{letter-spacing:-.02em}
 .try>.wrap{background:var(--band);border:1.5px solid var(--gold);box-shadow:var(--sh-btn)}
 .story{margin:1em 0;padding:1em 1.2em;border-inline-start:3px solid var(--gold);background:var(--bg);border-radius:12px}
 ul.reads.big.programs li .tagpill{justify-self:start}
+
+/* יומן שינוי אינטראקטיבי */
+.jrn-intro{max-width:60ch;color:var(--ink-2,#4a443a);margin:0 0 20px}
+.jrn{background:#fff;border:1px solid var(--line,#E7DFCF);border-radius:30px;padding:22px 24px}
+.jrn-tabs{display:flex;gap:8px;list-style:none;margin:0 0 18px;padding:0;overflow-x:auto}
+.jrn-tab{display:flex;align-items:center;gap:8px;border:1px solid var(--line,#E7DFCF);background:var(--bg,#FAF7F1);color:var(--ink,#26221D);border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer;white-space:nowrap;transition:background .2s cubic-bezier(.23,1,.32,1),border-color .2s,transform .16s cubic-bezier(.23,1,.32,1)}
+.jrn-tab:active,.jrn-btn:active{transform:scale(.97)}
+.jrn-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--band,#F2EBDD);font-size:13px}
+.jrn-tab[aria-selected=true]{background:var(--gold,#C29A4B);border-color:var(--gold,#C29A4B);color:#26221D}
+.jrn-tab[aria-selected=true] .jrn-n{background:rgba(255,255,255,.55)}
+.jrn-tab.done .jrn-n{background:var(--gold,#C29A4B)}
+.jrn-p{min-height:96px}
+.jrn-q{font-size:clamp(20px,3.2vw,26px);line-height:1.55;margin:0;max-width:34em;animation:jrnin .35s cubic-bezier(.23,1,.32,1)}
+.jrn-q:before{content:"\201C"}.jrn-q:after{content:"\201D"}
+@keyframes jrnin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.jrn-ctl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.jrn-count{font-size:14px;color:var(--ink-2,#6b6459)}
+.jrn-btn{border:1px solid var(--line,#E7DFCF);background:transparent;border-radius:999px;padding:8px 18px;font:inherit;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.jrn-btn:disabled{opacity:.4;cursor:default}
+.jrn:not(.on) .jrn-p[hidden]{display:block}.jrn:not(.on) .jrn-tabs,.jrn:not(.on) .jrn-ctl{display:none}
+.jrn-full{margin-top:16px}.jrn-full summary{cursor:pointer;color:var(--gold-deep,#6F5320)}
+@media (prefers-reduced-motion:reduce){.jrn-q{animation:none}.jrn-tab,.jrn-btn{transition:none}}

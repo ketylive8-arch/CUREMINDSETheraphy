@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.ketysegev.com"
 CAL = "https://calendly.com/ketysegev/meet-with-me"
 WA = "https://wa.me/972543032349"
-CSSV = "20261124a"
+CSSV = "20261214a"
 
 DISCLAIMER = ('התכנים באתר הם אימון ותמיכה רגשית בשיטת NLP ו-CureMindset. הם אינם טיפול פסיכולוגי או פסיכיאטרי, '
               'אבחון או תחליף לייעוץ רפואי. הליווי משלים טיפול מקצועי ואינו מחליף אותו, ומי שמטופל כבר מוזמן לעדכן את המטפל/ת. '
@@ -279,17 +279,19 @@ def build():
 <h3>Empower, העצמה</h3>
 <p>הופכים את הכלים לחלק מהחיים: גבולות, ערך, שגרה. כדי שהשינוי יישאר גם אחרי שהתהליך מסתיים.</p>''')
     body += sec("מה קורה במפגש", "<p>פתיחה קצרה, עבודה ממוקדת, עיבוד גופני וכלי אחד לתרגול בשבוע.</p>")
-    body += sec("חזרתי לחיות: סיפור של שינוי אמיתי", '''<p>הודעה שקיבלתי בוואטסאפ מלקוח אחרי תהליך של כמעט שנה, פגישה בשבוע:</p>
-<div class="story">
-<p><b>אני מרגיש שהשגתי כל כך הרבה דברים, ובעיקר: חזרתי להיות מי שהייתי פעם.</b></p>
+    body += '''<section class="sec"><div class="wrap"><h2>חזרתי לחיות</h2><p class="jrn-intro">מה עובר אדם בתהליך של שינוי, בדברי לקוח אחרי כמעט שנה של פגישה בשבוע. ההודעה התקבלה אצלי בוואטסאפ.</p>
+<div class="jrn" data-jrn><ol class="jrn-tabs" role="tablist" aria-label="שלבי השינוי"><li><button type="button" class="jrn-tab" role="tab" id="jt0" aria-controls="jp0" aria-selected="true"><span class="jrn-n">1</span><span class="jrn-l">איפה התחלנו</span></button></li><li><button type="button" class="jrn-tab" role="tab" id="jt1" aria-controls="jp1" aria-selected="false"><span class="jrn-n">2</span><span class="jrn-l">להבין ולהגיד</span></button></li><li><button type="button" class="jrn-tab" role="tab" id="jt2" aria-controls="jp2" aria-selected="false"><span class="jrn-n">3</span><span class="jrn-l">ערך עצמי</span></button></li><li><button type="button" class="jrn-tab" role="tab" id="jt3" aria-controls="jp3" aria-selected="false"><span class="jrn-n">4</span><span class="jrn-l">מי סביבי</span></button></li><li><button type="button" class="jrn-tab" role="tab" id="jt4" aria-controls="jp4" aria-selected="false"><span class="jrn-n">5</span><span class="jrn-l">הדרך</span></button></li><li><button type="button" class="jrn-tab" role="tab" id="jt5" aria-controls="jp5" aria-selected="false"><span class="jrn-n">6</span><span class="jrn-l">היום</span></button></li></ol>
+<div class="jrn-panels"><div class="jrn-p" role="tabpanel" id="jp0" aria-labelledby="jt0"><p class="jrn-q">הרגשתי שהכול מת מבפנים. הראש לא הפסיק לייצר מחשבות, חששות ופחדים, והדחיינות וההימנעות רק פגעו בי.</p></div><div class="jrn-p" role="tabpanel" id="jp1" aria-labelledby="jt1" hidden><p class="jrn-q">למדתי לומר מה מפריע לי, ולעמוד מאחורי העקרונות שלי.</p></div><div class="jrn-p" role="tabpanel" id="jp2" aria-labelledby="jt2" hidden><p class="jrn-q">ברגע שאתה מכיר בערך העצמי שלך, אתה מפסיק לפחד כל כך. אתה מבין שלא צריך להתפשר על מי שאתה, ושאף אדם אחר לא צריך לקבוע את הערך שלך.</p></div><div class="jrn-p" role="tabpanel" id="jp3" aria-labelledby="jt3" hidden><p class="jrn-q">למדתי לבחור נכון יותר את האנשים שסביבי, ולהקיף את עצמי באנשים שבאמת רוצים בטובתי.</p></div><div class="jrn-p" role="tabpanel" id="jp4" aria-labelledby="jt4" hidden><p class="jrn-q">זה לא קרה ביום אחד. היו הרבה עליות וירידות ורגעים מאתגרים, אבל גם המון התקדמות.</p></div><div class="jrn-p" role="tabpanel" id="jp5" aria-labelledby="jt5" hidden><p class="jrn-q">אני קם בכל בוקר מוקדם, רענן, עם אנרגיות. הראש כבר לא טוחן מחשבות בלי הפסקה. אני מרגיש חופשי יותר, בטוח בעצמי, ובעיקר: חזרתי לחיות.</p></div></div>
+<div class="jrn-ctl"><button type="button" class="jrn-btn" data-prev>הקודם</button><span class="jrn-count" aria-live="polite">1 מתוך 6</span><button type="button" class="jrn-btn" data-next>הבא</button></div></div>
+<details class="jrn-full"><summary>לקרוא את ההודעה המלאה</summary><div class="story">
+<p>אני מרגיש שהשגתי כל כך הרבה דברים, ובעיקר: חזרתי להיות מי שהייתי פעם.</p>
 <p>עברתי ממצב שבו הרגשתי שהכול מת מבפנים, שהראש לא מפסיק לייצר מחשבות, חששות ופחדים, ושדחיינות והימנעות רק פוגעות בי, למקום אחר לגמרי.</p>
 <p>היום אני אדם שונה לחלוטין. אני יודע לומר מה מפריע לי, עומד מאחורי העקרונות שלי, ובעיקר מבין מי אני ומה אני שווה.</p>
 <p>וזו בעיניי הנקודה החשובה ביותר: ברגע שאתה מכיר בערך העצמי שלך, אתה מפסיק לפחד כל כך. אתה מבין שלא צריך להתפשר על מי שאתה, שמגיע לך להיות מאושר, ושאף אדם אחר לא צריך לקבוע את הערך שלך או לגרום לך לאבד את עצמך.</p>
 <p>למדתי גם לבחור נכון יותר את האנשים שסביבי, ולהקיף את עצמי באנשים שבאמת רוצים בטובתי.</p>
 <p>כל זה לא קרה ביום אחד. היו הרבה עליות וירידות ורגעים מאתגרים, אבל גם המון התקדמות. רק עכשיו, כשאני מסתכל לאחור, אני מבין כמה נמוך הייתי וכמה רחוק הגעתי.</p>
-<p>היום אני קם בכל בוקר מוקדם, באופן טבעי, רענן, עם אנרגיות. הראש שלי כבר לא טוחן מחשבות בלי הפסקה. אני מרגיש חופשי יותר, בטוח בעצמי, ובעיקר: <b>חזרתי לחיות.</b></p>
-</div>
-<p class="pg-small"><i>מלקוח, בשיתוף ובהסכמה. החוויה אישית, והתהליך שונה מאדם לאדם.</i></p>''')
+<p>היום אני קם בכל בוקר מוקדם, באופן טבעי, רענן, עם אנרגיות. הראש שלי כבר לא טוחן מחשבות בלי הפסקה. אני מרגיש חופשי יותר, בטוח בעצמי, ובעיקר: חזרתי לחיות.</p></div></details><p class="pg-small">התהליך שונה מאדם לאדם.</p></div></section>
+<script>(function(){var r=document.querySelector("[data-jrn]");if(!r)return;r.classList.add("on");var t=[].slice.call(r.querySelectorAll(".jrn-tab")),p=[].slice.call(r.querySelectorAll(".jrn-p")),c=r.querySelector(".jrn-count"),i=0;function g(n){i=Math.max(0,Math.min(t.length-1,n));t.forEach(function(b,k){b.setAttribute("aria-selected",k===i?"true":"false");b.tabIndex=k===i?0:-1;b.classList.toggle("done",k<i)});p.forEach(function(e,k){e.hidden=k!==i});c.textContent=(i+1)+" מתוך "+t.length;r.querySelector("[data-prev]").disabled=i===0;r.querySelector("[data-next]").disabled=i===t.length-1}t.forEach(function(b,k){b.addEventListener("click",function(){g(k)});b.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"){g(i+1);t[i].focus()}if(e.key==="ArrowRight"){g(i-1);t[i].focus()}})});r.querySelector("[data-prev]").onclick=function(){g(i-1)};r.querySelector("[data-next]").onclick=function(){g(i+1)};g(0)})();</script>'''
     body += sec("חשוב לדעת", "<p>השיטה היא כלי אימון והעשרה. היא אינה מחליפה אבחון או טיפול פסיכולוגי או פסיכיאטרי. היא משלימה אותו.</p>")
     body += cta("רוצים להבין איך זה נראה אצלכם?")
     body += note() + related([("/about", "על קטי"), ("/anxiety", "חרדה"), ("/emotional-resilience", "חוסן רגשי"), ("/faq", "שאלות נפוצות")])
