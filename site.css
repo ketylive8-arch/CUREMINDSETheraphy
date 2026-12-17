@@ -378,3 +378,19 @@ body{background:#fff}
 .phone{border-color:#E6C679;box-shadow:0 20px 44px rgba(194,154,75,.35)}
 .listen a{background:#E6C679;color:#26221D;font-weight:600}
 .listen svg{fill:#26221D}
+
+.hdr .wrap{max-width:1280px}
+.nav{gap:0}.nav a{white-space:nowrap;padding:12px 9px;font-size:.92rem}
+.hdr .btn{white-space:nowrap}
+.hdr .brand{margin-inline-end:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,72px)}
+.two>div+div{border-inline-start:1px solid rgba(111,83,32,.3);padding-inline-start:clamp(28px,6vw,72px)}
+.two h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}.two p{line-height:1.85;font-size:1.08rem}
+.topics{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,5vw,56px)}
+.topics li{padding:16px 0 16px 0;border-bottom:1px solid var(--line);font-size:1.1rem;position:relative;padding-inline-start:26px}
+.topics li:before{content:"";position:absolute;inset-inline-start:0;top:1.35em;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.btn.ghost{background:transparent;color:var(--gold-deep);border:2px solid var(--gold-deep)}
+.cine .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.cine .btn.ghost,.band .btn.ghost{background:transparent;color:#E6C679;border-color:#E6C679}
+.band .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+@media (max-width:860px){.two,.topics{grid-template-columns:1fr}.two>div+div{border-inline-start:0;padding-inline-start:0;border-top:1px solid rgba(111,83,32,.3);padding-top:28px}}

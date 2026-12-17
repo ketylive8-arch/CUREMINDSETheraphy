@@ -114,16 +114,6 @@
       "permanent": true
     },
     {
-      "source": "/parents",
-      "destination": "/teens",
-      "permanent": true
-    },
-    {
-      "source": "/parents.html",
-      "destination": "/teens",
-      "permanent": true
-    },
-    {
       "source": "/schools",
       "destination": "/teens",
       "permanent": true
@@ -389,6 +379,14 @@
     {
       "source": "/articles",
       "destination": "/articles.html"
+    },
+    {
+      "source": "/who",
+      "destination": "/who.html"
+    },
+    {
+      "source": "/parents",
+      "destination": "/parents.html"
     },
     {
       "source": "/articles/teen-social-anxiety-parent-guide",
