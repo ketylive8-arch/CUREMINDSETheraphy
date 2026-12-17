@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.ketysegev.com"
 CAL = "https://calendly.com/ketysegev/meet-with-me"
 WA = "https://wa.me/972543032349"
-CSSV = "20261217a"
+CSSV = "20261217b"
 
 DISCLAIMER = ('התכנים באתר הם אימון ותמיכה רגשית בשיטת NLP ו-CureMindset. הם אינם טיפול פסיכולוגי או פסיכיאטרי, '
               'אבחון או תחליף לייעוץ רפואי. הליווי משלים טיפול מקצועי ואינו מחליף אותו, ומי שמטופל כבר מוזמן לעדכן את המטפל/ת. '
@@ -228,18 +228,29 @@ FAQ = [
 ]
 
 
+def listen_row():
+    ic = {n: pth for n, u, pth in SOCIAL}
+    links = [("יוטיוב", SOCIAL[0][1]), ("ספוטיפיי", SOCIAL[3][1]), ("אינסטגרם", SOCIAL[1][1])]
+    return '<div class="listen">' + "".join(f'<a href="{u}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">{ic[n]}</svg>{n}</a>' for n, u in links) + "</div>"
+
+
 def build():
     # ---------- בית ----------
-    body = hero(
-        "ריפוי רגשי שמגיע לשורש. חוסן רגשי שנשאר.",
-        "אני קטי שגב, מטפלת רגשית ומאמנת NLP. אני עוזרת לבני נוער, לצעירים ולמבוגרים להשתחרר מחרדה, מפחדים ומביקורת פנימית, ולבנות חוסן שמחזיק גם ביום קשה.",
-        photo="/images/kety-920.jpg", alt="קטי שגב, מטפלת רגשית ומאמנת NLP",
-        paras=("לא עוד הבנה בראש. שינוי בתגובה עצמה, במקום שבו הדפוס נלמד. בקריית מוצקין, בקריית חיים ובזום לכל הארץ.",),
-        extra_btns=btns())
-    body += sec("מה אני עושה", '''<div class="three"><div><h3>ריפוי רגשי</h3><p>עובדים על מה שמחזיק את הפחד, את הכעס או את הביקורת במקום. לא נלחמים בתחושה, מבינים אותה ומשחררים אותה.</p></div>
+    body = f'''<section class="cine"><div class="cine-in"><div>
+<h1>ריפוי רגשי שמגיע לשורש. <em>חוסן רגשי שנשאר.</em></h1>
+<p>אני קטי שגב, מטפלת רגשית ומאמנת NLP. אני עוזרת לבני נוער, לצעירים ולמבוגרים להשתחרר מחרדה, מפחדים ומביקורת פנימית, ולבנות חוסן שמחזיק גם ביום קשה.</p>
+<p>לא עוד הבנה בראש. שינוי בתגובה עצמה, במקום שבו הדפוס נלמד.</p>
+{btns()}<small>מקבלת בקריות ובזום, לכל הארץ.</small></div>
+<figure><img src="/images/kety-920.jpg" alt="קטי שגב, מטפלת רגשית ומאמנת NLP" width="640" height="800" fetchpriority="high"></figure></div></section>'''
+    body += '''<section class="cb cream"><div class="in"><h2>מה אני עושה</h2><p class="sub">שלושה דברים שמשנים את הדרך שבה אתם חיים את היום.</p>
+<div class="manif"><div><h3>ריפוי רגשי</h3><p>עובדים על מה שמחזיק את הפחד, את הכעס או את הביקורת במקום. לא נלחמים בתחושה, מבינים אותה ומשחררים אותה.</p></div>
 <div><h3>חוסן רגשי</h3><p>בונים את היכולת לחזור לעצמך אחרי מתח: להירגע כשצריך, לשמור על ערך עצמי, ולפעול מתוך בחירה ולא מתוך פחד.</p></div>
-<div><h3>כלים שנשארים</h3><p>כל מפגש מסתיים בתרגול אחד. בין המפגשים יש ליווי דיגיטלי וקבצי שמע בקולי, לרגעים שבהם צריך אותם.</p></div></div>
-<p><a href="/teens">להורים לנוער ←</a> &nbsp; <a href="/young-adults">לצעירים ←</a> &nbsp; <a href="/adults">למבוגרים ←</a></p>''')
+<div><h3>כלים שנשארים</h3><p>כל מפגש מסתיים בתרגול אחד. בין המפגשים יש ליווי דיגיטלי וקבצי שמע בקולי, לרגעים שבהם צריך אותם.</p></div></div></div></section>'''
+    body += '''<section class="cb"><div class="in"><h2>למי זה מתאים</h2><p class="sub">ליווי אישי בגובה העיניים, לכל גיל.</p>
+<div class="pgrid"><a class="pcard" href="/teens"><img src="/images/brand-transformation.jpg" alt="" loading="lazy"><div><h3>נוער</h3><p>כלים לנער או לנערה, ותמיכה להורים.</p><span>לתוכנית ←</span></div></a>
+<a class="pcard" href="/young-adults"><img src="/images/kety-personal-candid.jpg" alt="" loading="lazy"><div><h3>צעירים</h3><p>בהירות ביטחון וכיוון, אחרי צבא ובתחילת הדרך.</p><span>לתוכנית ←</span></div></a>
+<a class="pcard" href="/adults"><img src="/images/kety-about.jpg" alt="" loading="lazy"><div><h3>מבוגרים</h3><p>ליווי אישי לשינוי תגובות שחוזרות על עצמן.</p><span>לתוכנית ←</span></div></a></div>
+<div class="chips"><a href="/programs/anxiety">חרדה</a><a href="/programs/self-confidence">ביטחון עצמי</a><a href="/programs/fears">פחדים</a><a href="/programs">כל התוכניות</a></div></div></section>'''
     inside = [("הרגע שלי", "כפתור לרגעי מתח וכאב: נשימה והתבוננות בתחושה, צעד אחרי צעד."), ("תהליך להרגעת כאב", "תהליך מודרך שמלווה אותך בשיחה, בקצב שלך."),
               ("Somatic Tracking", "תרגול קצר של התבוננות בתחושה בגוף, בלי להילחם בה."), ("בדיקה מהירה", "חמש מדידות קצרות שמראות איך זה משתנה."),
               ("מדד חוסן והתקדמות", "מסך אישי שמשקף את ההצלחות והצעד הבא."), ("קיורטי", "העוזרת הדיגיטלית של CureMindset, זמינה בכל שעה.")]
@@ -247,15 +258,22 @@ def build():
     tools_html = f'''<section class="sec"><div class="wrap wide inside"><div><h2>הכלים בליווי הדיגיטלי</h2><p class="lead">ליווי דיגיטלי שמלווה את הליווי האישי, ולא מחליף אותו.</p><ul class="six">{items}</ul>
 <p><a href="/practice">לנסות עכשיו ←</a> &nbsp; <a href="/today">עוד על הליווי הדיגיטלי ←</a></p></div>
 <div class="phone" aria-label="הדגמה חיה של כלי התרגול"><iframe src="/practice?embed=1" title="הדגמה חיה של כלי התרגול המודרך" loading="lazy"></iframe></div></div></section>'''
-    body += sec("בין המפגשים", '<p>בין המפגשים יש לך ליווי דיגיטלי, עם תרגולים וקבצי שמע בקולי.</p><p><a href="/today">עוד על הליווי הדיגיטלי ←</a></p>')
-    body += sec("איך זה עובד", ul(["<b>בהירות.</b> ממפים את הדפוס: מתי הוא מופיע, מה מפעיל אותו ומה קורה רגע לפניו.", "<b>שחרור.</b> נוגעים במה שמחזיק אותו במקום, כולל עבודה עם הגוף, בלי להילחם בתחושה.", "<b>חיווט מחדש והעצמה.</b> בונים תגובה חדשה, מתרגלים, ומחזיקים את השינוי בחיים עצמם."]) + '<p><a href="/method">להכיר את השיטה ←</a></p>')
-    body += quote("השינוי לא קורה כשמבינים.<br>הוא קורה כשהגוף לומד תגובה חדשה.")
-    body += sec("להאזין", '<p>תרגול מוקלט של שבע דקות בקולה של קטי, לרגעי מתח.</p><p><a href="/first-aid">עזרה ראשונה לחרדה ←</a></p>')
-    body += f'''<section class="sec"><div class="wrap wide who"><figure><img src="/images/kety-about.jpg" alt="קטי שגב, בעבודה" width="480" height="600" loading="lazy"></figure><div><h2>מי אני</h2><div class="txt"><p>שמי קטי שגב. אני מטפלת רגשית, מאמנת מנטלית (NLP Master) ומפתחת שיטת CureMindset.</p>
-<p>במשך שנים חיפשתי פתרון. הבנתי הכול בראש, והגוף המשיך להגיב באותה דרך. הפתרון היה במקום שלא חיפשתי: בשכבה שבה הדפוסים נרשמים. מכאן נולדה השיטה, ומכאן אני מלווה היום נוער, צעירים ומבוגרים.</p>
-<p><a href="/about">הסיפור שלי ←</a></p></div></div></div></section>'''
-    body += '<section class="sec"><div class="wrap"><h2>שאלות נפוצות</h2><div class="faq">' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQ[:6]) + '</div><p><a href="/faq">לכל השאלות ←</a></p></div></section>'
-    body += cta("רוצים להתחיל?", "שיחת היכרות של 20 דקות, בטלפון או בזום. מבינים מה קורה ומה נכון לעשות עכשיו.")
+    body += '''<section class="cb dark"><div class="in"><h2>איך זה עובד</h2><p class="sub">השינוי לא קורה כשמבינים. הוא קורה כשהגוף לומד תגובה חדשה.</p>
+<ul class="cure4"><li><b>C</b><h3>בהירות</h3><p>ממפים את הדפוס: מתי הוא מופיע, מה מפעיל אותו ומה קורה רגע לפניו.</p></li>
+<li><b>U</b><h3>שחרור</h3><p>נוגעים במה שמחזיק אותו במקום, כולל עבודה עם הגוף.</p></li>
+<li><b>R</b><h3>חיווט מחדש</h3><p>בונים תגובה חדשה בגוף ובנשימה, ומתרגלים.</p></li>
+<li><b>E</b><h3>העצמה</h3><p>הכלים הופכים לחלק מהחיים, גם אחרי המפגשים.</p></li></ul>
+<p style="margin-top:28px"><a href="/method" style="color:#E6C679">להכיר את השיטה ←</a></p></div></section>'''
+    body += '''<section class="cb gold"><div class="tbig"><blockquote>ברגע שאתה מכיר בערך העצמי שלך, אתה מפסיק לפחד כל כך.</blockquote>
+<p>אתה מבין שלא צריך להתפשר על מי שאתה, ושאף אדם אחר לא צריך לקבוע את הערך שלך. קטי שגב, את אדם מדהים. תודה שהאמנת בי ועזרת לי למצוא מחדש את עצמי. החזרת לי את האוויר.</p>
+<cite>"חזרתי לחיות", לקוח אחרי כמעט שנה של ליווי</cite></div></section>'''
+    body += f'''<section class="cb cream"><div class="in"><div class="inside" style="display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,56px);align-items:center"><div><h2>הכלים בין המפגשים</h2><p class="sub">ליווי דיגיטלי שמלווה את הליווי האישי, ולא מחליף אותו.</p><ul class="six">{items}</ul>
+<p><a href="/practice">לנסות עכשיו ←</a> &nbsp; <a href="/today">עוד על הליווי הדיגיטלי ←</a></p></div>
+<div class="phone" aria-label="הדגמה חיה של כלי התרגול"><iframe src="/practice?embed=1" title="הדגמה חיה של כלי התרגול המודרך" loading="lazy"></iframe></div></div></div></section>'''
+    body += '<section class="cb"><div class="in"><h2>שמעו אותי מדברת</h2><p class="sub">תרגול מוקלט של שבע דקות בקולי, לרגעי מתח, ועוד תכנים.</p>' + listen_row() + '<p style="margin-top:18px"><a href="/first-aid">עזרה ראשונה לחרדה ←</a></p></div></section>'
+    body += '''<section class="cb cream"><div class="in about2"><img src="/images/kety-digital.jpg" alt="קטי שגב" loading="lazy" width="480" height="600"><div><h2>מי אני</h2><p style="font-size:1.15rem;line-height:1.85">שמי קטי שגב. אני מטפלת רגשית, מאמנת מנטלית (NLP Master) ומפתחת שיטת CureMindset.</p><p style="font-size:1.15rem;line-height:1.85">במשך שנים חיפשתי פתרון. הבנתי הכול בראש, והגוף המשיך להגיב באותה דרך. הפתרון היה במקום שלא חיפשתי: בשכבה שבה הדפוסים נרשמים. מכאן נולדה השיטה, ומכאן אני מלווה היום נוער, צעירים ומבוגרים.</p><p><a href="/about">הסיפור שלי ←</a></p></div></div></section>'''
+    body += '<section class="cb"><div class="in"><h2>שאלות נפוצות</h2><div class="faq">' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQ[:6]) + '</div><p><a href="/faq">לכל השאלות ←</a></p></div></section>'
+    body += cta("מוכנים להתחיל?", "פגישת זום חינם, בלי התחייבות. מבינים מה קורה ומה נכון לעשות עכשיו.")
     body += note() + related([("/programs", "תוכניות"), ("/articles", "מאמרים"), ("/contact", "צור קשר")])
     sc = ld({"@context": "https://schema.org", "@type": "ProfessionalService", "name": "קטי שגב · CureMindset", "url": SITE + "/",
              "telephone": "+972543032349", "areaServed": ["קריית מוצקין", "קריית חיים", "קריית ביאליק", "קריית ים", "קריית אתא", "חיפה"],
