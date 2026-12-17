@@ -286,3 +286,7 @@ ul.reads.big.programs li .tagpill{justify-self:start}
 .rec-q p{margin:0;font-size:clamp(20px,3vw,28px);line-height:1.55;color:var(--ink,#26221D)}
 .rec-end{margin:0;padding-top:20px;border-top:1px solid rgba(111,83,32,.25);max-width:38em;font-size:clamp(16px,2vw,19px);line-height:1.65;color:var(--gold-deep,#6F5320)}
 .rec-by{margin-top:16px;font-size:14px;color:var(--ink-2,#6b6459)}
+
+.zoomBtn{display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:12px 20px;min-height:48px;border-radius:999px;background:var(--gold,#C29A4B);color:#26221D!important;font-weight:600;text-decoration:none;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.zoomBtn:active{transform:scale(.97)}.zoomBtn svg{width:22px;height:22px;fill:#26221D}
+.zoomNote{margin:8px 0 0;font-size:.92rem}
