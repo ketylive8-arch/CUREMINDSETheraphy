@@ -287,16 +287,6 @@
       "source": "/dashboard",
       "destination": "/",
       "permanent": true
-    },
-    {
-      "source": "/young-adults",
-      "destination": "/teens",
-      "permanent": true
-    },
-    {
-      "source": "/young-adults.html",
-      "destination": "/teens",
-      "permanent": true
     }
   ],
   "rewrites": [
@@ -357,6 +347,10 @@
       "destination": "/adults.html"
     },
     {
+      "source": "/young-adults",
+      "destination": "/young-adults.html"
+    },
+    {
       "source": "/emotional-resilience",
       "destination": "/emotional-resilience.html"
     },
@@ -395,14 +389,6 @@
     {
       "source": "/articles",
       "destination": "/articles.html"
-    },
-    {
-      "source": "/vision",
-      "destination": "/vision.html"
-    },
-    {
-      "source": "/start",
-      "destination": "/start.html"
     },
     {
       "source": "/articles/teen-social-anxiety-parent-guide",

@@ -135,7 +135,7 @@ A.append(dict(slug="teen-emotional-resilience", topic="נוער",
 <p>בתוכנית הנוער עובדים בקבוצה קטנה או בליווי אישי, עם כלים לתרגול בין המפגשים. ליווי של קטינים נעשה בהסכמת הורה או אפוטרופוס.</p>
 <h2 id="b4">מתי פונים לעזרה</h2>
 <p>כשיש הימנעות מתמשכת מבית הספר או מחברים, שינוי חד בהתנהגות, או דיבור על פגיעה עצמית, פונים לגורם מקצועי בתחום בריאות הנפש.</p>''',
-    faq=[("מגיל כמה זה מתאים?", "הליווי מיועד לצעירים ולנוער מגיל 11 ומעלה ולמבוגרים. לקטינים בהסכמת הורה או אפוטרופוס."),
+    faq=[("מגיל כמה זה מתאים?", "ליווי נוער מיועד לגילאי 12 עד 17, בהסכמת הורה או אפוטרופוס."),
          ("אפשר בזום?", "כן. הליווי מתקיים גם בזום, לכל הארץ."),
          ("האם זה טיפול פסיכולוגי?", "לא. זה אימון רגשי שאינו מחליף אבחון או טיפול מקצועי.")],
     program=("/teens", "תוכנית הנוער")))
@@ -201,7 +201,7 @@ A.append(dict(slug="young-adults-after-army", topic="צעירים",
     faq=[("אני אחרי צבא, זה מתאים לי?", "כן, זה אחד הקהלים המרכזיים. המעבר לחיים עצמאיים מייצר עומס רגשי שלרוב אין לו מענה."),
          ("אפשר בזום?", "כן, גם ליווי אישי וגם קבוצות."),
          ("זה טיפול נפשי?", "לא. זה אימון רגשי שאינו מחליף טיפול או אבחון.")],
-    program=("/teens", "תוכנית לצעירים ולנוער")))
+    program=("/young-adults", "תוכנית לצעירים")))
 
 A.append(dict(slug="what-is-nlp-coaching", topic="השיטה",
     title="מהו אימון NLP ומה ההבדל בינו לטיפול פסיכולוגי | CureMindset",
@@ -336,7 +336,7 @@ A.append(dict(slug="procrastination-is-protection", topic="ביטחון עצמי
     faq=[("האם דחיינות היא עצלות?", "לרוב לא. היא הגנה מפני רגש לא נעים כמו פחד מכישלון או מביקורת."),
          ("למה שתי דקות?", "כי צעד קטן מוריד את המתח, והתחלה היא החלק הקשה. לרוב אחריה התנועה ממשיכה."),
          ("מתי דחיינות היא סימן לפנות לעזרה?", "כשהיא פוגעת בתפקוד, בשינה או בקשרים, או כשהיא מלווה בתחושת חוסר ערך חוזרת.")],
-    program=("/teens", "תוכנית לצעירים ולנוער")))
+    program=("/young-adults", "תוכנית לצעירים")))
 
 A.append(dict(slug="teen-exam-anxiety", topic="נוער",
     title="פחד מבחינות: איך עוזרים לנער להירגע לפני מבחן | קטי שגב",
@@ -481,7 +481,7 @@ A.append(dict(slug="intro-call", topic="השיטה",
 BY = {a["slug"]: a for a in A}
 # אילו מאמרים מוצגים בכל עמוד תוכנית ("לקרוא עוד על הנושא")
 READMORE = {
-    "/teens": ["teen-emotional-resilience", "teen-exam-anxiety", "self-confidence-inner-critic"],
+    "/teens": ["teen-social-anxiety-parent-guide", "teen-emotional-resilience", "anxiety-body-and-mind"],
     "/young-adults": ["young-adults-after-army", "self-confidence-inner-critic", "what-is-emotional-resilience"],
     "/adults": ["self-confidence-inner-critic", "anxiety-body-and-mind", "what-is-emotional-resilience"],
     "/anxiety": ["anxiety-body-and-mind", "teen-social-anxiety-parent-guide", "what-is-nlp-coaching", "anxiety-at-night"],
@@ -490,7 +490,7 @@ READMORE = {
 }
 
 # הוספת המאמרים החדשים בסוף רשימות 'לקרוא עוד'
-for _k, _v in {'/teens': ['limiting-beliefs', 'emotional-anchor'], '/young-adults': ['procrastination-is-protection', 'limiting-beliefs'], '/adults': ['limiting-beliefs'], '/anxiety': ['teen-exam-anxiety'], '/emotional-resilience': ['emotional-anchor'], '/method': ['intro-call', 'emotional-anchor'], '/emotional-therapist-krayot': ['emotional-therapist-teens-krayot'], '/contact': ['intro-call'], '/today': ['emotional-anchor']}.items():
+for _k, _v in {'/teens': ['teen-closed-door', 'teen-exam-anxiety', 'teen-anger-outbursts', 'emotional-therapist-teens-krayot'], '/young-adults': ['procrastination-is-protection', 'limiting-beliefs'], '/adults': ['limiting-beliefs'], '/anxiety': ['teen-exam-anxiety'], '/emotional-resilience': ['emotional-anchor'], '/method': ['intro-call', 'emotional-anchor'], '/emotional-therapist-krayot': ['emotional-therapist-teens-krayot'], '/contact': ['intro-call'], '/today': ['emotional-anchor']}.items():
     READMORE.setdefault(_k, [])
     for _s in _v:
         if _s not in READMORE[_k]:
