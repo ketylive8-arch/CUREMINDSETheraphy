@@ -825,6 +825,84 @@
     </div></div>`;
   }
 
+  // ---------- WhatsApp link: status + QR, inside the system ----------
+  function WhatsAppLink() {
+    const [st, setSt] = useState(null);
+    useEffect(() => {
+      let live = true;
+      const tick = async () => {
+        try { const r = await api("/wa/status"); if (live) setSt(r); }
+        catch (e) { if (live) setSt({ status: "לא הצלחתי לבדוק", qr: null, lastEvent: e.message }); }
+      };
+      tick();
+      const id = setInterval(tick, 3000);
+      return () => { live = false; clearInterval(id); };
+    }, []);
+    const connected = !!st && st.status === "מחובר";
+    return html`<div class=${"wa-link" + (connected ? " ok" : "")}>
+      <div class="wa-text">
+        <div class="wa-title">${connected ? "וואטסאפ מחובר ✓" : "חיבור הוואטסאפ"}</div>
+        ${!st ? html`<div class="wa-sub">בודק…</div>`
+          : connected ? html`<div class="wa-sub">מחובר למספר ${st.me || ""}. עכשיו מצטרפים לקבוצות בטלפון, והמערכת מתחילה לקרוא אותן.</div>`
+          : st.qr ? html`<ol class="wa-steps">
+              <li>בטלפון: פתחי את וואטסאפ</li>
+              <li>הקישי על ⋮ (או "הגדרות") ← <b>מכשירים מקושרים</b></li>
+              <li>הקישי <b>קישור מכשיר</b> וסרקי את הקוד שמימין</li></ol>`
+          : html`<div class="wa-sub">${st.lastEvent || st.status}. הקוד יופיע כאן תוך כמה שניות.</div>`}
+      </div>
+      ${!connected && st && st.qr && html`<img class="wa-qr" src=${st.qr} alt="קוד לסריקה" />`}
+    </div>`;
+  }
+
+  // ---------- Progress by the audit stages ----------
+  const PROGRESS_DATE = "20.12.2026";
+  const STAGES = [
+    ["1", "מיפוי המערכת הקיימת (אודיט)", "done", "מה עובד, מה חסר ומה מסוכן."],
+    ["2", "אפיון מוצר ומפת מסכים", "wait", "מסע הלקוח, המסכים והחבילות. ממתין לאישור שלך על 10 החלטות."],
+    ["3", "אבטחה, פרטיות והפרדת לקוחות", "next", "לוודא שלקוח לא רואה מידע של לקוח אחר, הסכמות מתועדות, מחיקה וייצוא."],
+    ["4", "חשבונות ואזור אישי", "todo", "הרשמה, אשף הגדרה, מסך בית, חיפוש ותוצאות, דוח פעילות ביומן, עיצוב חדש."],
+    ["5", "קרדיטים וחבילות", "todo", "ארנק קרדיטים, מדידת עלויות, שלוש חבילות."],
+    ["6", "תשלומים ומנויים", "todo", "תשלום מאובטח, חידוש וביטול. בלי חיוב אמיתי לפני אישורך."],
+    ["7", "ממשק ניהול", "todo", "הכנסות, לקוחות, עלויות ותקלות במקום אחד."],
+    ["8", "תפעול וניטור", "todo", "גיבויים, התראות על תקלות, ייצוב איסוף הלידים."],
+    ["9", "בדיקות והשקה", "todo", "בדיקה מלאה לפני שפותחים ללקוחות."],
+  ];
+  const STAGE_LABEL = { done: ["הושלם", "sent"], wait: ["ממתין לך", "no_reply"], next: ["הבא בתור", "queued"], todo: ["עוד לא התחיל", "new"] };
+  const TODAY = [
+    ["איסוף לידים אוטומטי", "עובד", "sent", "בערך 7 לידים ביום. היעד 25 עד 30 עוד לא הושג."],
+    ["מרכז לידים וייצוא לרשימה", "עובד", "sent", "מסננים ומורידים קובץ."],
+    ["כרטיס ליד", "עובד", "sent", "לחיצה על שורה פותחת את הפרטים."],
+    ["חיבור וואטסאפ וקבוצות", "בתיקון", "no_reply", "הסריקה עכשיו בתוך המסך 'קבוצות וואטסאפ'."],
+    ["שליחת מיילים", "כבויה", "bounced", "תיבת segevmkg לא מחוברת. שום דבר לא נשלח."],
+    ["סוכנים חיצוניים", "כרטיס חיבור בלבד", "new", "הסוכן עצמו רץ בפלטפורמה החיצונית."],
+    ["טלגרם", "לא נבנה", "new", "אפשרי דרך בוט. ממתין להחלטה."],
+  ];
+  function Progress() {
+    const pill = (map, k) => html`<span class=${"badge " + map[k][1]}><span class="dot"></span>${map[k][0]}</span>`;
+    return html`<div>
+      <div class="card">
+        <div class="head"><h2>התקדמות לפי שלבי האודיט</h2><span class="muted">עודכן ${PROGRESS_DATE}</span></div>
+        <div class="scroll"><table>
+          <thead><tr><th>שלב</th><th>מה זה</th><th>מצב</th></tr></thead>
+          <tbody>${STAGES.map(([n, t, st, d]) => html`<tr key=${n}>
+            <td><div class="company">${n}. ${t}</div></td>
+            <td class="muted-cell">${d}</td>
+            <td>${pill(STAGE_LABEL, st)}</td></tr>`)}</tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <div class="head"><h2>מה עובד היום</h2><span class="muted">מצב אמיתי, לא תכנון</span></div>
+        <div class="scroll"><table>
+          <thead><tr><th>יכולת</th><th>מצב</th><th>הערה</th></tr></thead>
+          <tbody>${TODAY.map(([n, label, cls, note]) => html`<tr key=${n}>
+            <td><div class="company">${n}</div></td>
+            <td><span class=${"badge " + cls}><span class="dot"></span>${label}</span></td>
+            <td class="muted-cell">${note}</td></tr>`)}</tbody>
+        </table></div>
+      </div>
+    </div>`;
+  }
+
   // ---------- WhatsApp groups ----------
   function Groups() {
     const [groups, setGroups] = useState(null);
@@ -858,10 +936,11 @@
         <div class="head"><h2>קבוצות וואטסאפ — איתור לידים</h2>
           <span class="muted">המערכת מאזינה לקבוצות שאת כבר חברה בהן, ואוספת רק פניות של מי שמבקש שירות</span></div>
         <div class="m-body">
+          <${WhatsAppLink} />
           <div class="notice" style=${{ lineHeight: 1.7 }}>
             <b>איך זה עובד — 3 צעדים:</b>
             <ol style=${{ margin: "8px 0", paddingInlineStart: "22px" }}>
-              <li><b>מחברים את הוואטסאפ שלך</b> בסריקת QR (פעם אחת): <a href="https://segev-whatsapp.onrender.com" target="_blank" rel="noopener">לחיבור</a></li>
+              <li><b>מחברים את הוואטסאפ שלך</b> בסריקת הקוד בכרטיס שלמעלה (פעם אחת).</li>
               <li><b>מצטרפים לקבוצות בטלפון</b>, כרגיל. המערכת <u>לא</u> מצטרפת לקבוצות בעצמה. היא קוראת רק קבוצות שהטלפון המחובר כבר חבר בהן.</li>
               <li><b>הרשימה למטה היא למעקב בלבד:</b> שם הקבוצה וכמה לידים יצאו ממנה. קבוצה הופכת ל"פעילה" כשמגיעה ממנה הודעה ראשונה.</li>
             </ol>
@@ -922,7 +1001,7 @@
     const [navOpen, setNavOpen] = useState(false);
     const tabs = isClient
       ? [["dashboard", "לוח בקרה", "◧"]]
-      : [["dashboard", "לוח בקרה", "◧"], ["agents", "חיבורי סוכנים", "⚡"], ["groups", "קבוצות וואטסאפ", "💬"], ["bounces", "חזרו", "↩"], ["activity", "דוחות", "▤"], ["users", "משתמשים", "👥"]];
+      : [["dashboard", "לוח בקרה", "◧"], ["progress", "התקדמות", "✔"], ["agents", "חיבורי סוכנים", "⚡"], ["groups", "קבוצות וואטסאפ", "💬"], ["bounces", "חזרו", "↩"], ["activity", "דוחות", "▤"], ["users", "משתמשים", "👥"]];
     const cur = tabs.find((t) => t[0] === tab) || tabs[0];
 
     return html`
@@ -956,6 +1035,7 @@
               <${Stats} stats=${stats} />
               <${LeadsTable} onAction=${onAction} />
             <//>`}
+            ${tab === "progress" && html`<${Progress} />`}
             ${tab === "bounces" && html`<${Bounces} onAction=${onAction} />`}
             ${tab === "activity" && html`<${Activity} />`}
             ${tab === "agents" && html`<${AgentsHub} />`}

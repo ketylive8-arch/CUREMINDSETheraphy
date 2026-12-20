@@ -247,6 +247,36 @@ function wa_touch_group(string $jid, string $name, bool $gotLead): void
         ->execute([date('Y-m-d H:i:s'), $val]);
 }
 
+/* ------------------- מצב החיבור לוואטסאפ, להצגה בתוך המערכת ------------------- */
+
+/**
+ * שירות הוואטסאפ מציג קוד QR בכתובת משלו. כדי שהסריקה תהיה בתוך המערכת, השרת שואל את
+ * השירות מה מצבו ומעביר למסך (מנהלת בלבד). מה שמוחזר: סטטוס, קוד QR (תמונה) אם ממתין לסריקה, והמספר המחובר.
+ */
+function handle_wa_status(): void
+{
+    require_admin();
+    $base = rtrim((string) (env('WHATSAPP_URL', '') ?: 'https://segev-whatsapp.onrender.com'), '/');
+    $ch = curl_init($base . '/status');
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8, CURLOPT_CONNECTTIMEOUT => 4, CURLOPT_FOLLOWLOCATION => false]);
+    $body = curl_exec($ch);
+    $code = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    curl_close($ch);
+    $j = $code === 200 ? json_decode((string) $body, true) : null;
+    if (!is_array($j)) {
+        json_out(['reachable' => false, 'status' => 'השירות לא עונה', 'qr' => null, 'me' => null,
+                  'lastEvent' => 'שירות הוואטסאפ מתעורר או כבוי. נסי שוב בעוד דקה']);
+    }
+    $qr = (string) ($j['qr'] ?? '');
+    json_out([
+        'reachable' => true,
+        'status'    => (string) ($j['status'] ?? ''),
+        'qr'        => str_starts_with($qr, 'data:image/png;base64,') ? $qr : null, // רק תמונה, לא כתובת חיצונית
+        'me'        => $j['me'] ?? null,
+        'lastEvent' => (string) ($j['lastEvent'] ?? ''),
+    ]);
+}
+
 /* ----------------------- זיכרון חיבור הוואטסאפ (worker בלבד) ----------------------- */
 
 /** טעינת בלוב החיבור ששמור במסד הקבוע. מאובטח בסוד. */

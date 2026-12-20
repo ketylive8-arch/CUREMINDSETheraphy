@@ -5,7 +5,7 @@
 //  survives restarts. Voice is transcribed with OpenAI Whisper.
 // ============================================================
 import express from "express";
-import baileys, { DisconnectReason, useMultiFileAuthState, downloadMediaMessage, initAuthCreds, BufferJSON, proto } from "@whiskeysockets/baileys";
+import baileys, { DisconnectReason, useMultiFileAuthState, downloadMediaMessage, initAuthCreds, BufferJSON, proto, fetchLatestWaWebVersion, fetchLatestBaileysVersion } from "@whiskeysockets/baileys";
 import { Boom } from "@hapi/boom";
 import pino from "pino";
 import QRCode from "qrcode";
@@ -178,11 +178,50 @@ async function useRemoteAuthState() {
 
 /* ---------------- WhatsApp connection ---------------- */
 let sock = null;
+let retries = 0;          // consecutive failed attempts (drives the back-off)
+let retryTimer = null;
+const say = (m) => console.log("[wa] " + new Date().toISOString().slice(11, 19) + " " + m);
+
+/** WhatsApp rejects clients that announce an old version (that is the 405). Ask for the current one each time. */
+async function currentWaVersion() {
+  for (const get of [fetchLatestWaWebVersion, fetchLatestBaileysVersion]) {
+    try {
+      const r = await Promise.race([get(), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 8000))]);
+      if (r && Array.isArray(r.version)) return r.version;
+    } catch { /* try the next source */ }
+  }
+  return undefined; // fall back to the version bundled in the library
+}
+
+/** Plain-Hebrew explanation for the status page. */
+function whyDown(code) {
+  switch (code) {
+    case 405: return "וואטסאפ דחתה את הגרסה של החיבור (405). מנסה שוב עם גרסה עדכנית";
+    case 401: return "החיבור הקודם הוסר מהטלפון. מכינה קוד חדש";
+    case 440: return "החשבון מחובר במקום אחר (440). ודאי שרק שירות אחד פעיל";
+    case 428: case 408: return "הקשר נקטע (" + code + "). מתחבר שוב";
+    case 515: return "הפעלה מחדש אחרי הסריקה";
+    default: return "נותק (" + (code || "?") + ")";
+  }
+}
+
+function scheduleReconnect(code) {
+  clearTimeout(retryTimer);
+  // after a successful scan WhatsApp asks for an immediate restart (515); otherwise back off 3s → 60s
+  const wait = code === DisconnectReason.restartRequired ? 500 : Math.min(60000, 3000 * 2 ** Math.min(retries, 5));
+  retries++;
+  say("reconnect in " + Math.round(wait / 1000) + "s (attempt " + retries + ", code " + (code || "?") + ")");
+  retryTimer = setTimeout(() => connect().catch((e) => { view.lastEvent = "שגיאת חיבור: " + e.message; scheduleReconnect(0); }), wait);
+}
+
 async function connect() {
+  try { sock?.ev?.removeAllListeners(); } catch { /* old socket already gone */ }
   const { state, saveCreds } = REMOTE_AUTH
     ? await useRemoteAuthState()
     : await useMultiFileAuthState(AUTH_PATH);
-  sock = makeWASocket({ auth: state, logger: log, printQRInTerminal: false, syncFullHistory: false });
+  const version = await currentWaVersion();
+  say("connecting · WA version " + (version ? version.join(".") : "library default"));
+  sock = makeWASocket({ auth: state, logger: log, version, syncFullHistory: false, browser: ["Segev MKG", "Chrome", "1.0"] });
 
   sock.ev.on("creds.update", saveCreds);
 
@@ -192,18 +231,28 @@ async function connect() {
       view.qr = await QRCode.toDataURL(qr).catch(() => null);
       view.status = "ממתין לסריקת QR";
       view.lastEvent = "קוד QR חדש — סרקי מהטלפון";
+      say("QR ready");
     }
     if (connection === "open") {
+      retries = 0;
       view.qr = null;
       view.status = "מחובר";
       view.me = sock.user?.id?.split(":")[0] || null;
       view.lastEvent = "התחברות הצליחה";
+      say("connected as " + view.me);
     }
     if (connection === "close") {
       const code = new Boom(lastDisconnect?.error)?.output?.statusCode;
+      view.qr = null;
       view.status = "מנותק";
-      view.lastEvent = "נותק (" + (code || "?") + ")";
-      if (code !== DisconnectReason.loggedOut) setTimeout(connect, 3000); // reconnect unless logged out
+      view.lastEvent = whyDown(code);
+      say("closed, code " + (code || "?") + (lastDisconnect?.error?.message ? " · " + lastDisconnect.error.message : ""));
+      if (code === DisconnectReason.loggedOut || code === DisconnectReason.badSession) {
+        // the saved link is no longer valid: start from clean credentials so a fresh QR appears
+        if (REMOTE_AUTH) await saveAuthBlob(JSON.stringify({ creds: initAuthCreds(), keys: {} }, BufferJSON.replacer));
+        else try { fs.rmSync(AUTH_PATH, { recursive: true, force: true }); fs.mkdirSync(AUTH_PATH, { recursive: true }); } catch { /* ignore */ }
+      }
+      scheduleReconnect(code);
     }
   });
 
@@ -218,9 +267,10 @@ async function connect() {
           if (GROUP_INGEST && HUNT_SECRET) await ingestGroupMessage(m);
           continue;
         }
-        const from = jid.replace(/@.*/, "").replace(/\D/g, "");
         // Direct messages: only the owner may operate the system by command.
-        if (OWNER && from !== OWNER) continue;
+        // In WhatsApp 7.x the chat id can be an opaque "@lid"; the real phone is in remoteJidAlt.
+        const pn = phoneOf(m.key.remoteJidAlt, m.key.remoteJid);
+        if (OWNER && pn !== OWNER) continue;
         const inner = m.message || {};
         let text = inner.conversation || inner.extendedTextMessage?.text || "";
         const audio = inner.audioMessage;
@@ -251,6 +301,13 @@ async function reply(jid, text) {
  * lead system, which classifies it and keeps ONLY genuine service requests
  * ("מחפשת…", "דרוש…", "ממליצים על…"). We never harvest members' numbers in bulk.
  */
+/** digits of the first id that is a real phone JID (…@s.whatsapp.net); "" if none (e.g. only an @lid) */
+function phoneOf(...jids) {
+  for (const j of jids) {
+    if (j && String(j).endsWith("@s.whatsapp.net")) return String(j).replace(/@.*/, "").replace(/:.*/, "").replace(/\D/g, "");
+  }
+  return "";
+}
 const groupNames = new Map(); // jid -> subject (cached)
 async function groupName(jid) {
   if (groupNames.has(jid)) return groupNames.get(jid);
@@ -265,7 +322,8 @@ async function ingestGroupMessage(m) {
   const inner = m.message || {};
   const text = inner.conversation || inner.extendedTextMessage?.text || "";
   if (!text || text.trim().length < 15) return;                 // skip media/system/short
-  const participant = (m.key.participant || "").replace(/@.*/, "").replace(/\D/g, "");
+  // only a real phone number is sent on; an opaque "@lid" id is NOT a phone and is left empty
+  const participant = phoneOf(m.key.participantAlt, m.key.participant);
   const payload = {
     group: await groupName(jid),
     group_jid: jid,
