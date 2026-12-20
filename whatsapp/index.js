@@ -205,11 +205,12 @@ function whyDown(code) {
   }
 }
 
-function scheduleReconnect(code) {
+function scheduleReconnect(code, qrExpired = false) {
   clearTimeout(retryTimer);
-  // after a successful scan WhatsApp asks for an immediate restart (515); otherwise back off 3s → 60s
-  const wait = code === DisconnectReason.restartRequired ? 500 : Math.min(60000, 3000 * 2 ** Math.min(retries, 5));
-  retries++;
+  // after a successful scan WhatsApp asks for an immediate restart (515); an unscanned QR simply
+  // expires after ~1 minute (not an error: show a fresh one within 2s); otherwise back off 3s → 60s
+  const wait = qrExpired ? 2000 : code === DisconnectReason.restartRequired ? 500 : Math.min(60000, 3000 * 2 ** Math.min(retries, 5));
+  if (!qrExpired) retries++;
   say("reconnect in " + Math.round(wait / 1000) + "s (attempt " + retries + ", code " + (code || "?") + ")");
   retryTimer = setTimeout(() => connect().catch((e) => { view.lastEvent = "שגיאת חיבור: " + e.message; scheduleReconnect(0); }), wait);
 }
@@ -245,14 +246,15 @@ async function connect() {
       const code = new Boom(lastDisconnect?.error)?.output?.statusCode;
       view.qr = null;
       view.status = "מנותק";
-      view.lastEvent = whyDown(code);
+      const qrExpired = code === 408 && /QR refs attempts ended/i.test(lastDisconnect?.error?.message || "");
+      view.lastEvent = qrExpired ? "הקוד פג תוקף. מציג קוד חדש" : whyDown(code);
       say("closed, code " + (code || "?") + (lastDisconnect?.error?.message ? " · " + lastDisconnect.error.message : ""));
       if (code === DisconnectReason.loggedOut || code === DisconnectReason.badSession) {
         // the saved link is no longer valid: start from clean credentials so a fresh QR appears
         if (REMOTE_AUTH) await saveAuthBlob(JSON.stringify({ creds: initAuthCreds(), keys: {} }, BufferJSON.replacer));
         else try { fs.rmSync(AUTH_PATH, { recursive: true, force: true }); fs.mkdirSync(AUTH_PATH, { recursive: true }); } catch { /* ignore */ }
       }
-      scheduleReconnect(code);
+      scheduleReconnect(code, qrExpired);
     }
   });
 
