@@ -56,6 +56,14 @@ function handle_login(): void
 /** Self-registration for a new client. Creates the account and logs them in. */
 function handle_register(): void
 {
+    $pdo = db(); // loads the settings (env) first
+    // Emergency brake on mass sign-ups (bots / abuse): at most N new customers per hour, platform-wide.
+    $max = max(1, (int) (env('REGISTER_MAX_PER_HOUR', '30') ?: 30));
+    $recent = $pdo->prepare("SELECT COUNT(*) FROM users WHERE role = 'client' AND created_at >= ?");
+    $recent->execute([gmdate('Y-m-d H:i:s', time() - 3600)]);
+    if ((int) $recent->fetchColumn() >= $max) {
+        json_err('יש כרגע יותר מדי הרשמות. נסי שוב בעוד שעה, או כתבי לנו.', 429);
+    }
     $in = body();
     $name = trim((string) ($in['name'] ?? ''));
     $email = strtolower(trim((string) ($in['email'] ?? '')));
@@ -64,8 +72,8 @@ function handle_register(): void
     if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         json_err('שם או אימייל לא תקינים');
     }
-    if (strlen($password) < 6) {
-        json_err('הסיסמה צריכה לפחות 6 תווים');
+    if (strlen($password) < 8) {
+        json_err('הסיסמה צריכה לפחות 8 תווים');
     }
     $hash = password_hash($password, PASSWORD_BCRYPT);
     try {

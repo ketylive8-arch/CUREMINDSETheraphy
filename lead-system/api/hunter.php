@@ -771,13 +771,17 @@ function hunt_report_key(): string
 
 function handle_hunt_report(): void
 {
+    db(); // loads the settings first (env() does not exist before this; without it the report always failed with 500)
     if ((string) env('HUNT_SECRET', '') === '' || !hash_equals(hunt_report_key(), (string) ($_GET['key'] ?? ''))) {
         json_err('forbidden', 403);
     }
     $pdo = db();
     $since = date('Y-m-d H:i:s', time() - 86400);
     $lines = ['דוח סוכני הלידים · ' . date('d.m.Y H:i'), ''];
-    foreach ($pdo->query("SELECT * FROM agents WHERE kind = 'hunter' ORDER BY id")->fetchAll() as $a) {
+    // only the platform owner's own agents: this report never lists a customer's agents or leads
+    $ownerAgents = $pdo->prepare("SELECT * FROM agents WHERE kind = 'hunter' AND owner_user_id = ? ORDER BY id");
+    $ownerAgents->execute([wa_owner_id()]);
+    foreach ($ownerAgents->fetchAll() as $a) {
         $st = $pdo->prepare('SELECT company, email, phone, sector, city, source_url FROM leads WHERE agent_id = ? AND created_at >= ? ORDER BY id DESC');
         $st->execute([(int) $a['id'], $since]);
         $rows = $st->fetchAll();

@@ -5,13 +5,17 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/helpers.php';
 
-/** A client sees only their own leads; an admin sees the whole pool. */
+/**
+ * Deny by default: ONLY an admin sees the whole pool. Every other role (client, agent, or any
+ * role added later) sees only records it owns. Previously only "client" was restricted, so any
+ * other role could read every customer's leads.
+ */
 function scope_where(array $u): array
 {
-    if (($u['role'] ?? '') === 'client') {
-        return [' AND owner_user_id = ?', [(int) $u['id']]];
+    if (($u['role'] ?? '') === 'admin') {
+        return ['', []];
     }
-    return ['', []];
+    return [' AND owner_user_id = ?', [(int) $u['id']]];
 }
 
 /** Dashboard counts by status. */
@@ -89,7 +93,8 @@ function handle_create_lead(): void
     if ($linkedin !== '' && !preg_match('#^https?://#i', $linkedin)) {
         $linkedin = 'https://' . $linkedin; // tolerate a pasted bare URL
     }
-    $ownerId = (($u['role'] ?? '') === 'client') ? (int) $u['id'] : null;
+    // a lead added by anyone except an admin belongs to that user; an admin's goes to the shared pool
+    $ownerId = (($u['role'] ?? '') === 'admin') ? null : (int) $u['id'];
     db()->prepare(
         'INSERT INTO leads (owner_user_id, company, contact, role, linkedin, email, phone, sector, city, notes, source_url, status)
          VALUES (?,?,?,?,?,?,?,?,?,?,?,?)'
@@ -282,8 +287,8 @@ function handle_followup(int $id): void
 function handle_activity(): void
 {
     $u = require_user();
-    // A client sees only their own activity; an admin sees the whole feed.
-    if (($u['role'] ?? '') === 'client') {
+    // Anyone except an admin sees only their own activity; an admin sees the whole feed.
+    if (($u['role'] ?? '') !== 'admin') {
         $st = db()->prepare(
             "SELECT a.*, l.company FROM activity a
              LEFT JOIN leads l ON l.id = a.lead_id
