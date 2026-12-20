@@ -203,3 +203,26 @@ foreach ($pdo->query("SELECT id, offer FROM agents WHERE kind = 'hunter'")->fetc
             ->execute([json_encode($newDefaults, JSON_UNESCAPED_UNICODE), $newDefaults[0]['subject'], (int) $ag['id']]);
     }
 }
+
+// ניקוי חד-פעמי (בקשת קטי, 20.12): מוחקים את כל הטיוטות של לידים שעוד לא נשלח אליהם.
+// לידים שכבר נשלחה אליהם הצעה (או שענו / חזרו) שומרים את הטיוטה כתיעוד של מה שנשלח.
+// לידים מקבוצות וואטסאפ לא נוגעים (שם שדה ה-subject מחזיק את תקציר הפנייה).
+// רץ פעם אחת בלבד — הסימון נשמר ב-mail_state, ומה שנמחק נרשם ביומן הפעילות.
+$pdo->exec('CREATE TABLE IF NOT EXISTS mail_state (k TEXT PRIMARY KEY, v TEXT)');
+$clearKey = 'drafts_cleared_20261220';
+$clearDone = $pdo->prepare('SELECT v FROM mail_state WHERE k = ?');
+$clearDone->execute([$clearKey]);
+if ($clearDone->fetchColumn() === false) {
+    $pdo->beginTransaction();
+    $cleared = (int) $pdo->exec(
+        "UPDATE leads SET draft = NULL, subject = NULL
+          WHERE status IN ('new','queued','refinding')
+            AND COALESCE(lead_kind,'business') <> 'request'
+            AND draft IS NOT NULL AND draft <> ''"
+    );
+    $pdo->prepare('INSERT INTO mail_state (k, v) VALUES (?, ?)')->execute([$clearKey, (string) $cleared]);
+    $pdo->prepare('INSERT INTO activity (lead_id, user_id, action, detail) VALUES (NULL, NULL, ?, ?)')
+        ->execute(['clear_drafts', "נמחקו $cleared טיוטות של לידים שלא נשלחו (בקשת קטי)"]);
+    $pdo->commit();
+    echo "one-time cleanup: cleared drafts on $cleared unsent leads\n";
+}

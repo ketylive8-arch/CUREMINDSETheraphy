@@ -331,6 +331,7 @@ function hunt_find_web(string $category, string $city): array
                 'email'   => $email ?: '',
                 'phone'   => $pm[0] ?? '',
                 'osm'     => $url,
+                'web'     => true, // הקטגוריה לא מאומתת — רק מילת החיפוש שלנו, לא המקור
                 'how'     => $email ? 'תוצאת חיפוש ברשת (' . $host . ')' : '',
             ];
         }
@@ -650,7 +651,10 @@ function hunt_run_agent(array $agent, float $deadline): string
             $lead = ['company' => $b['name'], 'sector' => $cat, 'city' => $city, 'website' => $b['website'],
                      'about' => $email && $b['website'] && microtime(true) < $deadline - 15 ? hunt_site_about((string) $b['website']) : ''];
             // ההצעה: הסוג שהכי מתאים לעסק, מותאם לתחום ולשם העסק (ולאתר שלו, אם יש מפתח Claude)
-            $offer = hunt_pick_offer(hunt_offers($agent), $cat);
+            // תוצאת חיפוש ברשת: התחום הוא רק מה שחיפשנו, לא מה שהעסק באמת — אז לא מכינים טיוטה
+            // (כך לא קורה שצימר מקבל הצעה של סוכן ביטוח). לידים מהמאגר הציבורי כן, כי התחום שלהם מאומת.
+            $fromWeb = !empty($b['web']);
+            $offer = $fromWeb ? null : hunt_pick_offer(hunt_offers($agent), $cat);
             $subject = $offer ? hunt_tidy(hunt_fill((string) ($offer['subject'] ?? ''), $lead)) : '';
             $draft = $offer ? hunt_tidy(hunt_fill((string) $offer['text'], $lead)) : '';
             if ($draft !== '' && $email && microtime(true) < $deadline - 20) {
@@ -660,6 +664,8 @@ function hunt_run_agent(array $agent, float $deadline): string
             $note = "נמצא ע\"י הסוכן «{$agent['name']}»" . ($email ? " · המייל מ{$how}" : ' · לא נמצא מייל מפורסם');
             if ($offer && !empty($offer['name'])) {
                 $note .= " · הצעה: {$offer['name']}";
+            } elseif ($fromWeb) {
+                $note .= ' · נמצא בחיפוש ברשת — התחום לא מאומת, בלי טיוטה';
             }
             $pdo->prepare(
                 'INSERT INTO leads (owner_user_id, agent_id, company, email, sector, city, website, source_url, phone, subject, draft, notes, status)

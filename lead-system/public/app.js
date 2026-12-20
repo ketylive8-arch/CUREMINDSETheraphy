@@ -61,6 +61,8 @@
     set_email: "עודכן מייל", queue_resend: "נכנס לתור שליחה",
     followup_draft: "הופק מייל אחרון", create_user: "נוצר משתמש",
     add_lead: "נוסף ליד", onboarding: "השלים אונבורדינג", register: "נרשם",
+    clear_drafts: "ניקוי טיוטות", agent_found: "סוכן מצא ליד", wa_lead: "ליד מקבוצת וואטסאפ",
+    sent: "נשלח מייל", send_failed: "שליחה נכשלה", replied: "ענו", callback_request: "ביקשו שיחזרו", bounced: "המייל חזר", removed: "הוסר מהרשימה",
   };
 
   // ---------- Login / Register ----------
@@ -534,7 +536,13 @@
   }
 
   // ---------- AI Agents Connection & Auth Hub ----------
-  const PLATFORMS = ["Make", "n8n", "Dify", "Zapier", "אחר"];
+  const PLATFORMS = ["Base44", "Make", "n8n", "Dify", "Zapier", "Claude", "אחר"];
+  // תבניות תפקיד: ממלאות את שדה ההוראות. אפשר לערוך הכל אחר כך.
+  const ROLE_PRESETS = [
+    ["מזכירה", "תפקיד: מזכירה דיגיטלית של העסק.\nמה היא עושה: עונה לפניות נכנסות בנימוס ובקצרה, קובעת פגישות לפי הזמינות ביומן, שולחת תזכורת לפני כל פגישה, ומסכמת בכל בוקר מה קרה ומה ממתין.\nמה היא לא עושה: לא מתחייבת על מחיר, לא שולחת הצעה ללקוח בלי אישור שלי, לא מוחקת מידע.\nמתי היא פונה אליי: כשהלקוח כועס, שואל על מחיר או חוזה, או מבקש משהו שלא הוגדר כאן."],
+    ["שירות לקוחות", "תפקיד: שירות לקוחות.\nמה עושה: עונה על שאלות נפוצות לפי המידע שאני נותנת, מתעדת כל פנייה, ומעבירה אליי מה שאין לו תשובה.\nמה לא עושה: לא ממציא תשובות. אם אין מידע, אומר שיחזרו ללקוח ומעביר אליי."],
+    ["מכירות ומעקב", "תפקיד: מעקב אחרי לידים.\nמה עושה: מזכיר לי לחזור לכל ליד שלא ענה אחרי 3 ימים, מכין טיוטת הודעת מעקב לאישורי, ומעדכן סטטוס.\nמה לא עושה: לא שולח שום הודעה בלי אישור שלי."],
+  ];
   function AgentsHub() {
     const [agents, setAgents] = useState(null);
     const [keys, setKeys] = useState(null);
@@ -638,6 +646,7 @@
                     <div>הרשאה: <b>${a.permissions === "read_write" ? "קריאה וכתיבה" : "קריאה בלבד"}</b></div>
                     <div>פעולה אחרונה: ${a.last_action_at ? a.last_action_at.replace("T", " ") : "—"}</div>
                     ${a.webhook_url && html`<div class="agent-wh">Webhook: <span dir="ltr">${a.webhook_url}</span></div>`}
+                    ${a.instructions ? html`<div class="agent-instr">${a.instructions}</div>` : html`<div class="agent-instr none">לא הוגדרו תפקיד והוראות</div>`}
                   </div>
                   <div class="row-actions">
                     <button class="btn sm ghost" onClick=${() => testAgent(a)}>בדיקת חיבור</button>
@@ -748,7 +757,7 @@
   }
 
   function AddAgentModal({ onClose, onSaved }) {
-    const [f, setF] = useState({ name: "", platform: "Make", permissions: "read", webhook_url: "" });
+    const [f, setF] = useState({ name: "", platform: "Make", permissions: "read", webhook_url: "", instructions: "" });
     const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
     const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
     async function save() {
@@ -761,7 +770,11 @@
       <div class="m-head"><h3>הוספת חיבור סוכן</h3><button class="btn sm ghost" onClick=${onClose}>סגירה</button></div>
       <div class="m-body">
         ${err && html`<div class="err">${err}</div>`}
-        <div class="field"><label>שם הסוכן *</label><input value=${f.name} onInput=${set("name")} placeholder="לדוגמה: סוכן שירות לקוחות" /></div>
+        <div class="notice">זה כרטיס <b>חיבור</b>: הסוכן עצמו רץ בפלטפורמה שבחרת (Base44, Make…) ומתחבר למערכת עם מפתח API. כאן מגדירים מה התפקיד שלו, כדי שההוראות יהיו מסודרות במקום אחד, ואפשר להעתיק אותן לפלטפורמה.</div>
+        <div class="field"><label>שם הסוכן *</label><input value=${f.name} onInput=${set("name")} placeholder="לדוגמה: מזכירה" /></div>
+        <div class="field"><label>תפקיד והוראות</label>
+          <div class="chips" style=${{ marginBottom: "8px" }}>${ROLE_PRESETS.map(([n, t]) => html`<button type="button" key=${n} class="chip" onClick=${() => setF({ ...f, name: f.name || n, instructions: t })}>תבנית: ${n}</button>`)}</div>
+          <textarea class="ta" id="a-instr" rows="7" value=${f.instructions} onInput=${set("instructions")} placeholder="מה הסוכן עושה, מה הוא לא עושה, ומתי הוא פונה אליך"></textarea></div>
         <div class="field"><label>פלטפורמה</label>
           <div class="chips">${PLATFORMS.map((p) => html`<button type="button" key=${p} class=${"chip" + (f.platform === p ? " on" : "")} onClick=${() => setF({ ...f, platform: p })}>${p}</button>`)}</div></div>
         <div class="field"><label>רמת הרשאה</label>
@@ -838,7 +851,7 @@
       if (!confirm("להסיר את הקבוצה «" + g.name + "» מהמעקב?")) return;
       await api("/groups/" + g.id + "/delete", { method: "POST" }); load();
     }
-    const statusLabel = { pending: "ממתינה לחיבור", active: "פעילה · אוספת", failed: "לא זמינה" };
+    const statusLabel = { pending: "ממתינה להודעה ראשונה", active: "פעילה · אוספת", failed: "לא זמינה" };
 
     return html`
       <div class="card">
@@ -846,19 +859,21 @@
           <span class="muted">המערכת מאזינה לקבוצות שאת כבר חברה בהן, ואוספת רק פניות של מי שמבקש שירות</span></div>
         <div class="m-body">
           <div class="notice" style=${{ lineHeight: 1.7 }}>
-            <b>איך זה עובד:</b> מחברים חשבון וואטסאפ אחד (שלך) בסריקת QR, מוסיפים כאן את הקבוצות,
-            והמערכת קוראת פוסטים שבהם מישהו <b>מחפש או ממליץ על</b> נותן שירות ("מחפשת מעצבת",
-            "דרוש אינסטלטור") — מסווגת ב-AI והופכת אותם ללידים. היא לא שולחת הודעות בקבוצות
-            ולא אוספת את המספרים של כל החברים.
-            <br/><a href="https://segev-whatsapp.onrender.com" target="_blank" rel="noopener">→ חיבור חשבון הוואטסאפ (סריקת QR)</a>
+            <b>איך זה עובד — 3 צעדים:</b>
+            <ol style=${{ margin: "8px 0", paddingInlineStart: "22px" }}>
+              <li><b>מחברים את הוואטסאפ שלך</b> בסריקת QR (פעם אחת): <a href="https://segev-whatsapp.onrender.com" target="_blank" rel="noopener">לחיבור</a></li>
+              <li><b>מצטרפים לקבוצות בטלפון</b>, כרגיל. המערכת <u>לא</u> מצטרפת לקבוצות בעצמה. היא קוראת רק קבוצות שהטלפון המחובר כבר חבר בהן.</li>
+              <li><b>הרשימה למטה היא למעקב בלבד:</b> שם הקבוצה וכמה לידים יצאו ממנה. קבוצה הופכת ל"פעילה" כשמגיעה ממנה הודעה ראשונה.</li>
+            </ol>
+            המערכת שומרת ליד רק כשמישהו <b>מבקש שירות</b> ("מחפשת מעצבת", "דרוש אינסטלטור"). היא לא שולחת הודעות בקבוצות ולא אוספת את המספרים של כל החברים.
           </div>
 
-          <h3 style=${{ marginBottom: "6px" }}>הוספת קבוצות (הדבקה או ייבוא מאקסל)</h3>
+          <h3 style=${{ marginBottom: "6px" }}>הקבוצות שלי (למעקב)</h3>
           <div class="muted" style=${{ fontSize: "13px", marginBottom: "6px" }}>
             שורה לכל קבוצה: שם הקבוצה, ואם יש — קישור הזמנה (chat.whatsapp.com/…). אפשר להדביק עמודה שלמה מאקסל.</div>
-          <textarea rows="5" dir="auto" value=${text} onInput=${(e) => setText(e.target.value)}
+          <textarea class="ta" id="g-text" rows="5" dir="auto" value=${text} onInput=${(e) => setText(e.target.value)}
             placeholder=${"ממליצים חיפה והקריות\nדרושים צפון https://chat.whatsapp.com/XXXX\nבעלי עסקים קריית אתא"}></textarea>
-          <button class="btn" disabled=${busy} onClick=${add}>${busy ? "מוסיף…" : "הוסף קבוצות"}</button>
+          <button class="btn" style=${{ marginTop: "10px" }} disabled=${busy} onClick=${add}>${busy ? "מוסיף…" : "הוסף קבוצות"}</button>
           ${msg && html`<span class="muted" style=${{ marginInlineStart: "10px" }}>${msg}</span>`}
 
           <h3 style=${{ margin: "18px 0 6px" }}>הקבוצות במעקב</h3>
