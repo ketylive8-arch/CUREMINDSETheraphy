@@ -164,13 +164,21 @@ def render_table(tb):
     return f'<div class="tbl"><table><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'
 
 
+# הכשרות שטרם אומתו (99: לא מתפרסמות עד אימות בתעודה ואישור קטי)
+UNVERIFIED = ("UPW", "בית הספר לאימון של טוני רובינס", "Robbins-Madanes", "Children Practitioner", "איגוד")
+
+
+def verified(items):
+    return [x for x in items if not any(u in x for u in UNVERIFIED)]
+
+
 def render_blocks(blocks, cta_html):
     out = []
     for k, d in blocks:
         if k == "h3": out.append(f"<h3>{inline(d)}</h3>")
         elif k == "p": out.append(f"<p>{inline(strip_price(d))}</p>")
-        elif k == "ul": out.append('<ul class="list">' + "".join(f"<li>{inline(strip_price(x))}</li>" for x in d) + "</ul>")
-        elif k == "ol": out.append("<ol>" + "".join(f"<li>{inline(strip_price(x))}</li>" for x in d) + "</ol>")
+        elif k == "ul": out.append('<ul class="list">' + "".join(f"<li>{inline(strip_price(x))}</li>" for x in verified(d)) + "</ul>")
+        elif k == "ol": out.append("<ol>" + "".join(f"<li>{inline(strip_price(x))}</li>" for x in verified(d)) + "</ol>")
         elif k == "quote": out.append(f'<blockquote class="pq">{inline(d)}</blockquote>')
         elif k == "table": out.append(render_table(d))
         elif k == "cta": out.append(cta_html(d))
