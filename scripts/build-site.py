@@ -25,7 +25,7 @@ import package_import as PI
 NOINDEX = set()
 CRUMB_NAME = {}
 PAGES = []
-TODAY = "2026-11-23"
+TODAY = "2026-12-23"
 
 def esc(s):
     return html.escape(s, quote=True)
