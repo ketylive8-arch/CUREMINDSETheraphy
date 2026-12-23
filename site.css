@@ -394,3 +394,19 @@ body{background:#fff}
 .cine .btn.ghost,.band .btn.ghost{background:transparent;color:#E6C679;border-color:#E6C679}
 .band .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 @media (max-width:860px){.two,.topics{grid-template-columns:1fr}.two>div+div{border-inline-start:0;padding-inline-start:0;border-top:1px solid rgba(111,83,32,.3);padding-top:28px}}
+
+/* ===== רקעים בהירים במקום שחור (הנחיית קטי 23.12): זהב בהיר וקרם ===== */
+:root{--ink-d:#F3E4B8}
+.hero,.cine,.band,.cb.dark,.ftr{background:linear-gradient(135deg,#F3E4B8,#FAF1D8);color:var(--ink)}
+.cine:before{background:radial-gradient(60% 80% at 80% 20%,rgba(255,255,255,.55),transparent 70%)}
+.hero h1,.cine h1,.band h2,.cb.dark h2,.ftr h4,.cure4 h3{color:var(--ink)}
+.cine h1 em{color:var(--gold-deep)}
+.hero .lead,.hero p,.cine p,.band p,.cb.dark .sub,.ftr p,.cure4 p{color:#4a4235}
+.hero a:not(.btn),.crumbs a,.ftr a,.cb.dark a{color:var(--gold-deep)}
+.hero img,.cine img{box-shadow:0 24px 50px rgba(111,83,32,.25)}
+.hero .btn,.cine .btn,.band .btn{background:#8A6420;color:#fff;border-color:#8A6420}
+.hero .btn.ghost,.cine .btn.ghost,.band .btn.ghost{background:transparent;color:#6F5320;border-color:#6F5320}
+.cure4 li{border-top-color:rgba(111,83,32,.35)}.cure4 b{color:var(--gold-deep)}
+.ftr{border-top:1px solid var(--line)}.ftr .social a{background:#fff}
+.ftr .zoomBtn{background:#8A6420;color:#fff!important}.ftr .zoomBtn svg{fill:#fff}
+.ftr .zoomNote,.ftr .legal{color:#4a4235}
