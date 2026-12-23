@@ -124,6 +124,22 @@ function require_admin(): array
     return $u;
 }
 
+/**
+ * Spreadsheet-safe CSV cell. A value that starts with = + - @ (or a tab/CR) is run as a formula when the
+ * file is opened in Excel; lead data comes from scraped sites, so it must not be trusted. A plain phone
+ * number such as +972-4-1234567 stays as it is.
+ */
+function csv_safe($v)
+{
+    if (!is_string($v) || $v === '') {
+        return $v;
+    }
+    if (preg_match('/^\+[0-9][0-9\s\-().]*$/', $v)) {
+        return $v;
+    }
+    return preg_match('/^[=+\-@\t\r]/', $v) ? "'" . $v : $v;
+}
+
 /** Random URL-safe token. */
 function random_token(int $bytes = 32): string
 {

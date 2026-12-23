@@ -13,6 +13,7 @@ require_once __DIR__ . '/leads.php';
 require_once __DIR__ . '/agents.php';
 require_once __DIR__ . '/hunter.php';
 require_once __DIR__ . '/wa.php';
+require_once __DIR__ . '/reports.php';
 
 $path   = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
 $method = $_SERVER['REQUEST_METHOD'];
@@ -102,6 +103,9 @@ try {
         'GET /api/groups'       => handle_list_groups(),
         'POST /api/groups'      => handle_add_groups(),
         'POST /api/wa/ingest'   => handle_wa_ingest(),
+        'GET /api/report'        => handle_report(),
+        'GET /api/report/export' => handle_report_export(),
+        'POST /api/account/password' => handle_change_password(),
         'GET /api/wa/status'    => handle_wa_status(),
         'GET /api/wa/auth'      => handle_wa_auth_get(),
         'POST /api/wa/auth'     => handle_wa_auth_set(),

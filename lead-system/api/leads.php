@@ -159,7 +159,7 @@ function handle_export(): void
     fwrite($out, "\xEF\xBB\xBF"); // UTF-8 BOM so Excel shows Hebrew correctly
     fputcsv($out, $headers);
     foreach ($st->fetchAll() as $r) {
-        fputcsv($out, array_values($r));
+        fputcsv($out, array_map('csv_safe', array_values($r)));
     }
     fclose($out);
     exit;

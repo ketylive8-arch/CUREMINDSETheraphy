@@ -61,7 +61,7 @@
     set_email: "עודכן מייל", queue_resend: "נכנס לתור שליחה",
     followup_draft: "הופק מייל אחרון", create_user: "נוצר משתמש",
     add_lead: "נוסף ליד", onboarding: "השלים אונבורדינג", register: "נרשם",
-    clear_drafts: "ניקוי טיוטות", agent_found: "סוכן מצא ליד", wa_lead: "ליד מקבוצת וואטסאפ",
+    change_password: "הוחלפה סיסמה", clear_drafts: "ניקוי טיוטות", agent_found: "סוכן מצא ליד", wa_lead: "ליד מקבוצת וואטסאפ",
     sent: "נשלח מייל", send_failed: "שליחה נכשלה", replied: "ענו", callback_request: "ביקשו שיחזרו", bounced: "המייל חזר", removed: "הוסר מהרשימה",
   };
 
@@ -904,6 +904,158 @@
     </div>`;
   }
 
+  // ---------- file download that carries the login token ----------
+  async function downloadFile(path) {
+    try {
+      const t = token.get();
+      const res = await fetch(path, { headers: t ? { Authorization: "Bearer " + t } : {} });
+      if (!res.ok) throw new Error("download failed");
+      const cd = res.headers.get("Content-Disposition") || "";
+      const m = /filename="([^"]+)"/.exec(cd);
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const el = document.createElement("a");
+      el.href = url; el.download = m ? m[1] : "segev.csv";
+      document.body.appendChild(el); el.click(); el.remove();
+      URL.revokeObjectURL(url);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  // ---------- Reports: pick a date range -> short summary -> export ----------
+  function Reports() {
+    const pad = (n) => String(n).padStart(2, "0");
+    const ymd = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    const ago = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return ymd(d); };
+    const [from, setFrom] = useState(ago(6));
+    const [to, setTo] = useState(ago(0));
+    const [data, setData] = useState(null);
+    const [err, setErr] = useState("");
+    const [note, setNote] = useState("");
+    const load = useCallback(async () => {
+      setErr("");
+      try { setData(await api("/report?from=" + from + "&to=" + to)); }
+      catch (e) { setData(null); setErr(e.message); }
+    }, [from, to]);
+    useEffect(() => { load(); }, [load]);
+    const monthStart = () => { const d = new Date(); d.setDate(1); return ymd(d); };
+    const ranges = [
+      ["היום", () => [ago(0), ago(0)]], ["אתמול", () => [ago(1), ago(1)]],
+      ["7 ימים", () => [ago(6), ago(0)]], ["30 ימים", () => [ago(29), ago(0)]], ["החודש", () => [monthStart(), ago(0)]],
+    ];
+    async function dl(kind, label) {
+      setNote("מכין את הקובץ…");
+      const ok = await downloadFile("/api/report/export?kind=" + kind + "&from=" + from + "&to=" + to);
+      setNote(ok ? "הקובץ ירד למחשב: " + label : "לא הצלחתי להוריד. נסי שוב");
+      setTimeout(() => setNote(""), 4500);
+    }
+    const tiles = data ? [
+      ["נמצאו", data.found, "#C9A96E"], ["עם מייל", data.with_email, STATUS.new.dot], ["נשלחו", data.sent, STATUS.sent.dot],
+      ["ענו", data.replied, STATUS.replied.dot], ["ביקשו שיחזרו", data.callback, STATUS.callback.dot],
+      ["חזרו", data.bounced, STATUS.bounced.dot], ["הוסרו", data.removed, "#888"],
+    ] : [];
+    const maxDay = data ? Math.max(1, ...data.by_day.map((d) => Math.max(d.found, d.sent))) : 1;
+    const h = (v) => (v > 0 ? Math.max(3, Math.round((v / maxDay) * 100)) : 0) + "%";
+    return html`<div>
+      <div class="card">
+        <div class="head"><h2>דוח פעילות</h2><span class="muted">בוחרים תאריכים, רואים סיכום ומורידים</span></div>
+        <div class="range-bar">
+          <div class="range-quick">${ranges.map(([l, f]) => html`<button key=${l} class="chip" onClick=${() => { const [a, b] = f(); setFrom(a); setTo(b); }}>${l}</button>`)}</div>
+          <div class="range-dates">
+            <label>מתאריך <input type="date" value=${from} max=${to} onInput=${(e) => setFrom(e.target.value)} /></label>
+            <label>עד תאריך <input type="date" value=${to} min=${from} onInput=${(e) => setTo(e.target.value)} /></label>
+          </div>
+        </div>
+        ${err && html`<div class="err" style=${{ margin: "14px 18px 0" }}>${err}</div>`}
+        ${!data && !err && html`<div class="loading">טוען…</div>`}
+        ${data && html`<div style=${{ padding: "16px 18px 6px" }}>
+          <div class="stats" style=${{ marginBottom: "14px", gridTemplateColumns: "repeat(auto-fit,minmax(108px,1fr))" }}>${tiles.map(([l, n, c]) => html`<div class="tile" key=${l}>
+            <div class="n">${n}</div><div class="l"><span class="dot" style=${{ background: c }}></span>${l}</div></div>`)}</div>
+          <div class="bars-wrap">
+            <div class="bars-title">מה קרה בכל יום <span class="bars-key"><i class="k found"></i>נמצאו <i class="k sent"></i>נשלחו</span></div>
+            <div class="bars">${data.by_day.map((d) => html`<div class="bar-col" key=${d.day} title=${d.day + ": נמצאו " + d.found + ", נשלחו " + d.sent}>
+              <div class="bar-stack"><div class="bar found" style=${{ height: h(d.found) }}></div><div class="bar sent" style=${{ height: h(d.sent) }}></div></div>
+              ${data.by_day.length <= 14 && html`<div class="bar-lab">${d.day.slice(8)}/${d.day.slice(5, 7)}</div>`}</div>`)}</div>
+          </div>
+        </div>`}
+        <div class="export-bar">
+          <b>ייצוא לקובץ (נפתח באקסל):</b>
+          <button class="btn sm" onClick=${() => dl("found", "לידים שנמצאו")}>⬇ לידים שנמצאו</button>
+          <button class="btn sm ghost" onClick=${() => dl("sent", "מה שנשלח")}>⬇ מה שנשלח</button>
+          <button class="btn sm ghost" onClick=${() => dl("replied", "מי שענה")}>⬇ מי שענה</button>
+          ${note && html`<span class="muted">${note}</span>`}
+        </div>
+      </div>
+      ${data && data.by_sector.length > 0 && html`<div class="card">
+        <div class="head"><h2>לפי תחום</h2><span class="muted">מה נמצא בטווח שבחרת</span></div>
+        <div class="scroll"><table><thead><tr><th>תחום</th><th>לידים</th></tr></thead>
+          <tbody>${data.by_sector.map((r) => html`<tr key=${r.sector}><td><div class="company">${r.sector}</div></td><td class="tnum">${r.count}</td></tr>`)}</tbody></table></div>
+      </div>`}
+      <details class="log-details"><summary>פירוט כל הפעולות (יומן, לבירור תקלות)</summary><${Activity} /></details>
+    </div>`;
+  }
+
+  // ---------- Design themes ----------
+  // preview colours: [page, card, button, text]
+  const THEMES = [
+    ["gold", "זהב חם", "בהיר, חם ורגוע. העיצוב הנוכחי.", ["#ECE7DF", "#FFFFFF", "#C7982F", "#201D18"]],
+    ["violet", "כהה וסגול", "כהה ויוקרתי, נעים לעבודה בערב.", ["#08090D", "#111421", "#8C49EA", "#DADDF2"]],
+    ["soft", "רך וידידותי", "בהיר ועגול, בגווני ירוק ואלמוגים.", ["#F4F7F3", "#FFFFFF", "#C8552B", "#24302B"]],
+  ];
+  const themeStore = {
+    get: () => { try { return localStorage.getItem("segev_theme") || "gold"; } catch (e) { return "gold"; } },
+    set: (t) => { try { localStorage.setItem("segev_theme", t); } catch (e) {} },
+  };
+  function applyTheme(t) {
+    const r = document.documentElement;
+    if (t === "gold") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", t);
+  }
+  applyTheme(themeStore.get());
+  function ThemeModal({ onClose }) {
+    const [cur, setCur] = useState(themeStore.get());
+    function pick(id) { themeStore.set(id); applyTheme(id); setCur(id); }
+    return html`<div class="modal-bg" onClick=${onClose}><div class="modal" onClick=${(e) => e.stopPropagation()}>
+      <div class="m-head"><h3>בחירת עיצוב</h3><button class="btn sm ghost" onClick=${onClose}>סגירה</button></div>
+      <div class="m-body">
+        <div class="muted" style=${{ marginBottom: "12px", fontSize: "13.5px" }}>לחצי על עיצוב והמערכת כולה משתנה מיד. אפשר לעבור ביניהם כמה שרוצים. הבחירה נשמרת במחשב הזה.</div>
+        <div class="theme-grid">${THEMES.map(([id, name, desc, c]) => html`<button key=${id} class=${"theme-card" + (cur === id ? " on" : "")} onClick=${() => pick(id)}>
+          <span class="theme-sw" style=${{ background: c[0] }}><i style=${{ background: c[1], color: c[3] }}>אבג</i><b style=${{ background: c[2] }}></b></span>
+          <span class="theme-name">${name}${cur === id ? " ✓" : ""}</span><span class="theme-desc">${desc}</span></button>`)}</div>
+      </div>
+    </div></div>`;
+  }
+
+  // ---------- My account: details + change password ----------
+  function AccountModal({ user, onClose }) {
+    const [f, setF] = useState({ current: "", next: "", again: "" });
+    const [msg, setMsg] = useState(null);
+    const [busy, setBusy] = useState(false);
+    const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+    async function save() {
+      if (f.next !== f.again) { setMsg({ ok: false, text: "הסיסמה החדשה והחזרה עליה לא זהות" }); return; }
+      setBusy(true); setMsg(null);
+      try {
+        await api("/account/password", { method: "POST", body: JSON.stringify({ current: f.current, new: f.next }) });
+        setMsg({ ok: true, text: "הסיסמה הוחלפה. מכשירים אחרים נותקו." });
+        setF({ current: "", next: "", again: "" });
+      } catch (e) { setMsg({ ok: false, text: e.message }); }
+      setBusy(false);
+    }
+    return html`<div class="modal-bg" onClick=${onClose}><div class="modal" onClick=${(e) => e.stopPropagation()}>
+      <div class="m-head"><h3>החשבון שלי</h3><button class="btn sm ghost" onClick=${onClose}>סגירה</button></div>
+      <div class="m-body">
+        <div class="kv">שם: <b>${user.name}</b></div>
+        <div class="kv">אימייל להתחברות: <b dir="ltr">${user.email}</b></div>
+        <h4 style=${{ margin: "18px 0 10px" }}>החלפת סיסמה</h4>
+        ${msg && html`<div class=${msg.ok ? "notice" : "err"}>${msg.text}</div>`}
+        <div class="field"><label>הסיסמה הנוכחית</label><input type="password" autocomplete="current-password" value=${f.current} onInput=${set("current")} /></div>
+        <div class="field"><label>סיסמה חדשה (לפחות 8 תווים)</label><input type="password" autocomplete="new-password" value=${f.next} onInput=${set("next")} /></div>
+        <div class="field"><label>סיסמה חדשה, פעם נוספת</label><input type="password" autocomplete="new-password" value=${f.again} onInput=${set("again")} /></div>
+      </div>
+      <div class="m-foot"><button class="btn" disabled=${busy || !f.current || !f.next} onClick=${save}>${busy ? "שומר…" : "החלפת סיסמה"}</button></div>
+    </div></div>`;
+  }
+
   // ---------- System map: what exists today and how it connects ----------
   // state: sent=עובד (ירוק) · no_reply=חלקי/ממתין (כתום) · bounced=כבוי (אדום) · new=לא נבנה (אפור)
   const MAP_LANES = [
@@ -1066,6 +1218,7 @@
     }, [loadStats]);
 
     const [navOpen, setNavOpen] = useState(false);
+    const [modal, setModal] = useState(null); // "theme" | "account"
     const tabs = isClient
       ? [["dashboard", "לוח בקרה", "◧"]]
       : [["dashboard", "לוח בקרה", "◧"], ["progress", "התקדמות", "✔"], ["map", "מפת המערכת", "▦"], ["agents", "חיבורי סוכנים", "⚡"], ["groups", "קבוצות וואטסאפ", "💬"], ["bounces", "חזרו", "↩"], ["activity", "דוחות", "▤"], ["users", "משתמשים", "👥"]];
@@ -1093,7 +1246,11 @@
               <button class="burger" onClick=${() => setNavOpen((v) => !v)} aria-label="תפריט">☰</button>
               <div><div class="title">${cur[1]}</div><div class="sub">שלום, ${user.name}</div></div>
             </div>
-            <div class="who"><button class="btn sm ghost" onClick=${onLogout}>יציאה</button></div>
+            <div class="who">
+              <button class="btn sm ghost" onClick=${() => setModal("theme")}>🎨 עיצוב</button>
+              <button class="btn sm ghost" onClick=${() => setModal("account")}>החשבון שלי</button>
+              <button class="btn sm ghost" onClick=${onLogout}>יציאה</button>
+            </div>
           </div>
           <div class="container">
             ${toast && html`<div class="notice">${toast}</div>`}
@@ -1105,13 +1262,15 @@
             ${tab === "progress" && html`<${Progress} />`}
             ${tab === "map" && html`<${SystemMap} />`}
             ${tab === "bounces" && html`<${Bounces} onAction=${onAction} />`}
-            ${tab === "activity" && html`<${Activity} />`}
+            ${tab === "activity" && html`<${Reports} />`}
             ${tab === "agents" && html`<${AgentsHub} />`}
             ${tab === "groups" && html`<${Groups} />`}
             ${tab === "users" && html`<${Users} />`}
           </div>
         </div>
         ${draft && html`<${FollowupModal} draft=${draft} onClose=${() => setDraft(null)} />`}
+        ${modal === "theme" && html`<${ThemeModal} onClose=${() => setModal(null)} />`}
+        ${modal === "account" && html`<${AccountModal} user=${user} onClose=${() => setModal(null)} />`}
       </div>`;
   }
 

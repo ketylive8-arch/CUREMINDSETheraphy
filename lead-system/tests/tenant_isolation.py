@@ -177,6 +177,57 @@ def main():
         s, names = companies(admin)
         check("המנהלת רואה לידים של שני הלקוחות ואת המאגר",
               {"CUST_A_מלון", "CUST_B_קליניקה", "POOL_מאגר_מנהלת"} <= names)
+
+        print("\nח. דוח פעילות לפי תאריכים וייצוא")
+        import datetime
+        now = datetime.datetime.now(datetime.timezone.utc)
+        d0 = (now - datetime.timedelta(days=1)).strftime("%Y-%m-%d")
+        d1 = (now + datetime.timedelta(days=1)).strftime("%Y-%m-%d")
+        q = f"?from={d0}&to={d1}"
+        s, b = call("GET", "/api/report" + q, A)
+        ra = jget(b)
+        check(f"הדוח של לקוח א' סופר רק את הלידים שלו ({ra.get('found')})", s == 200 and ra.get("found") == 2)
+        check("הפילוח היומי מסתכם לאותו מספר", sum(d["found"] for d in ra.get("by_day", [])) == ra.get("found"))
+        s, b = call("GET", "/api/report" + q, B)
+        check("הדוח של לקוח ב' סופר רק את שלו", jget(b).get("found") == 2)
+        s, b = call("GET", "/api/report" + q, staff)
+        check("הדוח של איש צוות לא סופר לידים של אחרים", jget(b).get("found") == 0)
+        s, b = call("GET", "/api/report" + q, admin)
+        check("הדוח של המנהלת סופר הכול", jget(b).get("found", 0) >= 5)
+        s, _ = call("GET", "/api/report" + q)
+        check(f"דוח בלי התחברות ({s})", s == 401)
+        for label, qq in [("תאריך לא קיים", "?from=2026-13-01&to=2026-12-01"), ("התחלה אחרי סיום", f"?from={d1}&to={d0}"), ("בלי תאריכים", "")]:
+            s, _ = call("GET", "/api/report" + qq, A)
+            check(f"דוח עם {label} נדחה ({s})", s == 400)
+        s, b = call("GET", "/api/report/export" + q + "&kind=found", A)
+        check("ייצוא הדוח של לקוח א' מכיל רק את שלו", s == 200 and "CUST_A_מלון" in b and "CUST_B_" not in b and "POOL_" not in b)
+        s, _ = call("GET", "/api/report/export" + q + "&kind=evil", A)
+        check(f"סוג ייצוא לא מוכר נדחה ({s})", s == 400)
+        s, _ = call("GET", "/api/report/export" + q + "&kind=found")
+        check(f"ייצוא בלי התחברות ({s})", s == 401)
+        s, b = call("POST", "/api/leads", A, {"company": '=HYPERLINK("http://evil.example","x")', "email": "inj@x.co", "phone": "+972-4-1234567"})
+        for path in ["/api/report/export" + q + "&kind=found", "/api/leads/export"]:
+            s, b = call("GET", path, A)
+            check(f"{path.split('?')[0]}: תא שמתחיל ב-= לא ירוץ כנוסחה באקסל",
+                  "'=HYPERLINK" in b and '\n=' not in b and '"=HYPERLINK' not in b and ',=' not in b)
+            check(f"{path.split('?')[0]}: מספר טלפון רגיל נשאר כמו שהוא", "+972-4-1234567" in b and "'+972" not in b)
+
+        print("\nט. החלפת סיסמה")
+        s, b = call("POST", "/api/account/password", A, {"current": "wrong-one", "new": "newpassword1"})
+        check(f"סיסמה נוכחית שגויה נחסמת ({s})", s == 403)
+        s, b = call("POST", "/api/account/password", A, {"current": "clientpass1", "new": "short"})
+        check(f"סיסמה חדשה קצרה נדחית ({s})", s == 400)
+        A2 = login("a@t.t", "clientpass1")
+        s, b = call("POST", "/api/account/password", A, {"current": "clientpass1", "new": "newpassword1"})
+        check(f"החלפה תקינה עוברת ({s})", s == 200)
+        check("הסיסמה הישנה כבר לא נכנסת", login("a@t.t", "clientpass1") is None)
+        check("הסיסמה החדשה נכנסת", login("a@t.t", "newpassword1") is not None)
+        s, _ = call("GET", "/api/me", A2)
+        check(f"מכשיר אחר שהיה מחובר נותק ({s})", s == 401)
+        s, _ = call("GET", "/api/me", A)
+        check(f"המכשיר שהחליף נשאר מחובר ({s})", s == 200)
+        s, _ = call("POST", "/api/account/password", None, {"current": "x", "new": "newpassword2"})
+        check(f"החלפת סיסמה בלי התחברות ({s})", s == 401)
     finally:
         server.terminate()
         try:

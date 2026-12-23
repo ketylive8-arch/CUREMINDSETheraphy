@@ -145,6 +145,40 @@ function handle_create_user(): void
     ], 201);
 }
 
+/** Change the signed-in user's own password. Other sessions are signed out. */
+function handle_change_password(): void
+{
+    $u = require_user();
+    if (($u['via'] ?? '') === 'api_key') {
+        json_err('אי אפשר להחליף סיסמה דרך מפתח API', 403);
+    }
+    $in = body();
+    $current = (string) ($in['current'] ?? '');
+    $new = (string) ($in['new'] ?? '');
+    $email = (string) $u['email'];
+    if (login_rate_limited($email)) {
+        json_err('יותר מדי ניסיונות. נסי שוב בעוד 15 דקות.', 429);
+    }
+    $st = db()->prepare('SELECT password_hash FROM users WHERE id = ?');
+    $st->execute([(int) $u['id']]);
+    if (!password_verify($current, (string) $st->fetchColumn())) {
+        record_attempt($email, false);
+        json_err('הסיסמה הנוכחית שגויה', 403);
+    }
+    if (strlen($new) < 8) {
+        json_err('הסיסמה החדשה צריכה לפחות 8 תווים');
+    }
+    if ($new === $current) {
+        json_err('הסיסמה החדשה זהה לנוכחית');
+    }
+    // the one-time access code (shown to the admin) is no longer the password: clear it
+    db()->prepare('UPDATE users SET password_hash = ?, access_code = NULL WHERE id = ?')
+        ->execute([password_hash($new, PASSWORD_BCRYPT), (int) $u['id']]);
+    db()->prepare('DELETE FROM sessions WHERE user_id = ? AND token <> ?')->execute([(int) $u['id'], (string) bearer_token()]);
+    log_activity(null, (int) $u['id'], 'change_password', $email);
+    json_out(['ok' => true]);
+}
+
 function public_user(array $u): array
 {
     return [
