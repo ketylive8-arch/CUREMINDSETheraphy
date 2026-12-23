@@ -15,7 +15,6 @@
 - [השיטה](https://www.ketysegev.com/method): ארבעת שלבי CURE: בהירות, שחרור, חיווט מחדש והעצמה
 - [תוכניות](https://www.ketysegev.com/programs): נוער 12-17, צעירים 18-25, מבוגרים, ליווי דיגיטלי
 - [נוער](https://www.ketysegev.com/teens): ליווי רגשי לנוער
-- [צעירים](https://www.ketysegev.com/young-adults): ליווי לצעירים 18-25
 - [מבוגרים](https://www.ketysegev.com/adults): ליווי אישי למבוגרים
 - [חרדה ועומס](https://www.ketysegev.com/anxiety): מה קורה בגוף ובמוח ואיך עובדים על השורש
 - [חוסן רגשי](https://www.ketysegev.com/emotional-resilience): בניית חוסן לאורך זמן
