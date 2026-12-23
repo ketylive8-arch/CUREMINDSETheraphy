@@ -21,6 +21,7 @@ APP_PATHS = {"/practice", "/progress", "/today", "/first-aid"}
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import articles_data as AD
 import programs_data as PD
+import package_import as PI
 NOINDEX = set()
 CRUMB_NAME = {}
 PAGES = []
@@ -195,6 +196,7 @@ def readmore(path):
 
 def page(path, file, title, desc, body, extra_ld=""):
     if path not in NOINDEX:
+        PAGES[:] = [x for x in PAGES if x[0] != path]
         PAGES.append((path, file))
     if path == "/":
         extra_ld += ld(ORG)
@@ -232,6 +234,97 @@ def listen_row():
     ic = {n: pth for n, u, pth in SOCIAL}
     links = [("יוטיוב", SOCIAL[0][1]), ("ספוטיפיי", SOCIAL[3][1]), ("אינסטגרם", SOCIAL[1][1])]
     return '<div class="listen">' + "".join(f'<a href="{u}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">{ic[n]}</svg>{n}</a>' for n, u in links) + "</div>"
+
+
+def _cta_btn(label):
+    label = label.strip("*[] ")
+    return f'<div class="btns"><a class="btn" href="{CAL}" target="_blank" rel="noopener">{esc(label)}</a></div>'
+
+
+def _old_section(file, needle):
+    """מחלץ מקטע <section> קיים (טופס, נגן וכו') מקובץ שנבנה קודם."""
+    try:
+        h = open(os.path.join(ROOT, file), encoding="utf-8").read()
+    except OSError:
+        return ""
+    for m in re.finditer(r'<section class="sec">.*?</section>', h, re.S):
+        if needle in m.group(0):
+            return m.group(0)
+    return ""
+
+
+PKG_PAGES = [
+    # (קובץ, נתיב, קובץ פלט, תמונה, alt)
+    ("01-דף-בית.md", "/", "index.html", "/images/kety-920.jpg", "קטי שגב, מנטורית לריפוי רגשי NLP ומפתחת שיטת CureMindset"),
+    ("02-אודות.md", "/about", "about.html", "/images/kety-about.jpg", "קטי שגב, מנטורית לריפוי רגשי NLP"),
+    ("03-שיטת-CureMindset.md", "/method", "method.html", "/images/brand-mind.jpg", "פנים רגועות מול איור של מוח זוהר"),
+    ("04-תוכניות.md", "/programs", "programs.html", None, ""),
+    ("05-מבוגרים.md", "/adults", "adults.html", "/images/kety-personal-candid.jpg", "קטי שגב בשיחת ליווי אישית"),
+    ("06-נוער-והורים.md", "/teens", "cure-teens.html", None, ""),
+    ("07-חרדה.md", "/programs/anxiety", "programs/anxiety.html", None, ""),
+    ("08-ביטחון-עצמי-ודימוי-עצמי.md", "/programs/self-confidence", "programs/self-confidence.html", None, ""),
+    ("09-פחדים.md", "/programs/fears", "programs/fears.html", None, ""),
+    ("10-דחיינות.md", "/procrastination", "procrastination.html", None, ""),
+    ("11-ליווי-דיגיטלי-וכלי-קול.md", "/today", "app-today.html", None, ""),
+    ("12-עזרה-ראשונה-לחרדה.md", "/first-aid", "first-aid.html", None, ""),
+    ("13-מאמרים.md", "/articles", "articles.html", None, ""),
+    ("15-שאלות-נפוצות.md", "/faq", "faq.html", None, ""),
+    ("16-יצירת-קשר-ושיחת-היכרות.md", "/contact", "contact.html", None, ""),
+]
+
+
+def import_package():
+    """מחליף את תוכן העמודים בתוכן חבילת קטי (content/package). מחזיר רשימת נתיבים חדשים לניתוב."""
+    new_paths = []
+    def put(path, file, seo, md, photo=None, alt="", extra_after_hero="", extra_end=""):
+        h1, body, faq = PI.build_body(md, _cta_btn, photo, alt)
+        if extra_after_hero:
+            i = body.index("</section>") + len("</section>")
+            body = body[:i] + extra_after_hero + body[i:]
+        body += extra_end + note()
+        title = PI.clean_words(seo["title"]) or h1
+        desc = PI.clean_words(seo["meta"])
+        ex = ""
+        if faq:
+            ex = ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
+        if path in ("/", "/about"):
+            pass
+        page(path, file, title, desc, body, ex)
+    for fname, path, out, photo, alt in PKG_PAGES:
+        text = PI.read(fname)
+        seo = PI.seo_from(text)
+        marker = None
+        for mk in ("## תוכן מלא להדבקה באתר", "## תוכן הדף"):
+            if mk in text:
+                marker = mk; break
+        md = PI.body_of(text, marker)
+        after = end = ""
+        if path == "/contact":
+            after = _old_section("contact.html", 'id="leadForm"')
+        if path == "/first-aid":
+            after = _old_section("first-aid.html", "<audio")
+        if path == "/articles":
+            after = _old_section("articles.html", "filter") or _old_section("articles.html", "articles-list")
+        if path == "/today":
+            end = '<section class="sec"><div class="wrap"><h2>לתרגל עכשיו</h2><div class="txt"><p><a href="/practice">תרגול מודרך</a> · <a href="/first-aid">עזרה ראשונה לחרדה</a></p></div></div></section>'
+        put(path, out, seo, md, photo, alt, after, end)
+    # קבצי 17: אונליין וקריות
+    t17 = PI.read("17-אונליין-קריות-וחיפה-מפת-מיזוג.md")
+    parts = re.split(r"^## תוכן מלא להדבקה — ", t17, flags=re.M)
+    seo_on = PI.seo_from(t17[t17.index("### טבלת SEO — עמוד אונליין"):t17.index("### טבלת SEO — עמוד קריות")])
+    seo_kr = PI.seo_from(t17[t17.index("### טבלת SEO — עמוד קריות"):])
+    for chunk, seo, path, out in ((parts[1], seo_on, "/online", "online.html"), (parts[2], seo_kr, "/emotional-therapist-krayot", "emotional-therapist-krayot.html")):
+        md = chunk[chunk.index("\n# "):]
+        put(path, out, seo, md)
+    # מאמר הדגל (14)
+    t14 = PI.read("14-מאמר-לדוגמה-מצליח-מבחוץ-רועש-מבפנים.md")
+    seo14 = PI.seo_from(t14)
+    slug = (seo14["slug"] or "/articles/successful-outside-noisy-inside").strip("/ ").split("/")[-1]
+    os.makedirs(os.path.join(ROOT, "articles"), exist_ok=True)
+    put("/articles/" + slug, "articles/" + slug + ".html", seo14, PI.body_of(t14, "## תוכן מלא להדבקה באתר"))
+    new_paths += ["/online", "/procrastination", "/articles/" + slug]
+    return new_paths
 
 
 def build():
@@ -704,6 +797,7 @@ cnt.textContent=f?('מוצגים '+n+' מאמרים בנושא '+f):'';});})();<
     page("/first-aid", "first-aid.html", "עזרה ראשונה לחרדה: תרגול מוקלט של שבע דקות | קטי שגב · CureMindset",
          "תרגול מודרך בעברית שמחזיר את הגוף לרגיעה: נשימה, עיגון בגוף ומשפטים מרגיעים. שבע דקות, באוזניות, בכל מקום.", body)
 
+    new_paths = import_package()
     # ---------- ניתוב המאמרים ב-vercel.json (כללים מפורשים לכל מאמר) ----------
     vp = os.path.join(ROOT, "vercel.json")
     vj = json.load(open(vp, encoding="utf-8"))
@@ -713,6 +807,14 @@ cnt.textContent=f?('מוצגים '+n+' מאמרים בנושא '+f):'';});})();<
     vj["rewrites"] = [r for r in vj["rewrites"] if not r["source"].startswith("/programs/")]
     for key in PD.PAGES_ORDER:
         vj["rewrites"].append({"source": "/programs/" + key, "destination": "/programs/" + key + ".html"})
+    vj["redirects"] = [r for r in vj["redirects"] if r["source"] not in ("/online", "/online.html", "/procrastination", "/procrastination.html")]
+    for src in ("/young-adults", "/young-adults.html"):
+        if not any(r["source"] == src for r in vj["redirects"]):
+            vj["redirects"].append({"source": src, "destination": "/adults", "permanent": True})
+    vj["rewrites"] = [r for r in vj["rewrites"] if r["source"] != "/young-adults"]
+    for pth in new_paths:
+        if not any(r["source"] == pth for r in vj["rewrites"]):
+            vj["rewrites"].append({"source": pth, "destination": pth + ".html"})
     json.dump(vj, open(vp, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
     # ---------- מפת אתר ----------

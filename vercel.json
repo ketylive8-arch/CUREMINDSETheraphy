@@ -164,16 +164,6 @@
       "permanent": true
     },
     {
-      "source": "/procrastination",
-      "destination": "/adults",
-      "permanent": true
-    },
-    {
-      "source": "/procrastination.html",
-      "destination": "/adults",
-      "permanent": true
-    },
-    {
       "source": "/personal",
       "destination": "/adults",
       "permanent": true
@@ -234,16 +224,6 @@
       "permanent": true
     },
     {
-      "source": "/online",
-      "destination": "/contact",
-      "permanent": true
-    },
-    {
-      "source": "/online.html",
-      "destination": "/contact",
-      "permanent": true
-    },
-    {
       "source": "/program",
       "destination": "/",
       "permanent": true
@@ -276,6 +256,16 @@
     {
       "source": "/dashboard",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/young-adults",
+      "destination": "/adults",
+      "permanent": true
+    },
+    {
+      "source": "/young-adults.html",
+      "destination": "/adults",
       "permanent": true
     }
   ],
@@ -337,10 +327,6 @@
       "destination": "/adults.html"
     },
     {
-      "source": "/young-adults",
-      "destination": "/young-adults.html"
-    },
-    {
       "source": "/emotional-resilience",
       "destination": "/emotional-resilience.html"
     },
@@ -387,6 +373,14 @@
     {
       "source": "/parents",
       "destination": "/parents.html"
+    },
+    {
+      "source": "/online",
+      "destination": "/online.html"
+    },
+    {
+      "source": "/procrastination",
+      "destination": "/procrastination.html"
     },
     {
       "source": "/articles/teen-social-anxiety-parent-guide",
@@ -471,6 +465,10 @@
     {
       "source": "/programs/habits",
       "destination": "/programs/habits.html"
+    },
+    {
+      "source": "/articles/successful-outside-noisy-inside",
+      "destination": "/articles/successful-outside-noisy-inside.html"
     }
   ]
 }
