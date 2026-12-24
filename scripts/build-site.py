@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.ketysegev.com"
 CAL = "https://calendly.com/ketysegev/meet-with-me"
 WA = "https://wa.me/972543032349"
-CSSV = "20261224d"
+CSSV = "20261224f"
 
 DISCLAIMER = ('התכנים באתר הם אימון ותמיכה רגשית בשיטת NLP ו-CureMindset. הם אינם טיפול פסיכולוגי או פסיכיאטרי, '
               'אבחון או תחליף לייעוץ רפואי. הליווי משלים טיפול מקצועי ואינו מחליף אותו, ומי שמטופל כבר מוזמן לעדכן את המטפל/ת. '
@@ -261,9 +261,9 @@ PKG_PAGES = [
     ("01-דף-בית.md", "/", "index.html", "/images/kety-920.jpg", "קטי שגב, מנטורית לריפוי רגשי NLP ומפתחת שיטת CureMindset"),
     ("02-אודות.md", "/about", "about.html", "/images/kety-about.jpg", "קטי שגב, מנטורית לריפוי רגשי NLP"),
     ("03-שיטת-CureMindset.md", "/method", "method.html", "/images/brand-mind.jpg", "פנים רגועות מול איור של מוח זוהר"),
-    ("04-תוכניות.md", "/programs", "programs.html", None, ""),
+    ("04-תוכניות.md", "/programs", "programs.html", "/images/kety-about.jpg", "קטי שגב ליד לוח, בונה תהליך"),
     ("05-מבוגרים.md", "/adults", "adults.html", "/images/kety-personal-candid.jpg", "קטי שגב בשיחת ליווי אישית"),
-    ("06-נוער-והורים.md", "/teens", "cure-teens.html", None, ""),
+    ("06-נוער-והורים.md", "/teens", "cure-teens.html", "/images/kety-personal-candid.jpg", "קטי שגב בשיחה עם נער או נערה"),
     ("07-חרדה.md", "/programs/anxiety", "programs/anxiety.html", None, ""),
     ("08-ביטחון-עצמי-ודימוי-עצמי.md", "/programs/self-confidence", "programs/self-confidence.html", None, ""),
     ("09-פחדים.md", "/programs/fears", "programs/fears.html", None, ""),
@@ -272,7 +272,7 @@ PKG_PAGES = [
     ("12-עזרה-ראשונה-לחרדה.md", "/first-aid", "first-aid.html", None, ""),
     ("13-מאמרים.md", "/articles", "articles.html", None, ""),
     ("15-שאלות-נפוצות.md", "/faq", "faq.html", None, ""),
-    ("16-יצירת-קשר-ושיחת-היכרות.md", "/contact", "contact.html", None, ""),
+    ("16-יצירת-קשר-ושיחת-היכרות.md", "/contact", "contact.html", "/images/kety-digital.jpg", "קטי שגב מקליטה תרגול קולי"),
 ]
 
 

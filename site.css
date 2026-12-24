@@ -490,3 +490,46 @@ main h3{margin:1.3em 0 .4em}
 @media(max-width:760px){:is(body:not(.app),body.pkg) main p,:is(body:not(.app),body.pkg) main li{max-width:none}}
 
 @media(max-width:860px){:is(body:not(.app),body.pkg) .hero.photo .hero-in{grid-template-columns:1fr}}
+
+/* ===== עיצוב ג: תמונה גדולה בפתיחה (נבחר על ידי קטי, 24.12.2026) ===== */
+:is(body:not(.app),body.pkg) .hero{position:relative;overflow:hidden;background:#fff;padding:0}
+:is(body:not(.app),body.pkg) .hero>.wrap{position:relative;z-index:2;max-width:1180px;margin-inline:auto;padding:72px 24px}
+:is(body:not(.app),body.pkg) .hero.photo{min-height:600px}
+:is(body:not(.app),body.pkg) .hero.photo>.wrap{padding:96px 24px}
+:is(body:not(.app),body.pkg) .hero-in{grid-template-columns:1fr}
+:is(body:not(.app),body.pkg) .hero-in>div{max-width:560px}
+:is(body:not(.app),body.pkg) .hero:not(.photo)>.wrap{max-width:var(--col)}
+:is(body:not(.app),body.pkg) .hero:not(.photo) .hero-in>div{max-width:none}
+:is(body:not(.app),body.pkg) .hero figure{position:absolute;inset-block:0;left:0;width:52%;margin:0;z-index:1}
+:is(body:not(.app),body.pkg) .hero figure img{width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover;border-radius:0;box-shadow:none;-webkit-mask-image:linear-gradient(to left,transparent 0,#000 38%);mask-image:linear-gradient(to left,transparent 0,#000 38%)}
+:is(body:not(.app),body.pkg) .hero h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+:is(body:not(.app),body.pkg) .sec{padding:56px 24px;background:#fff}
+:is(body:not(.app),body.pkg) .sec:nth-of-type(even){background:#FFF9EC}
+:is(body:not(.app),body.pkg) .sec .wrap h2{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:800;text-align:center;margin-bottom:.7em}
+:is(body:not(.app),body.pkg) .btn{border-radius:8px;min-height:56px;padding:0 34px;font-size:1.08rem;box-shadow:none}
+:is(body:not(.app),body.pkg) .hero .btn{background:#8A6420;color:#fff}
+:is(body:not(.app),body.pkg) .band{background:#C29A4B;border-top:0}
+:is(body:not(.app),body.pkg) .band h2,:is(body:not(.app),body.pkg) .band p{color:#26221D}
+:is(body:not(.app),body.pkg) .band .btn{background:#26221D;color:#fff}
+:is(body:not(.app),body.pkg) .ftr{background:#FFF1CC}
+:is(body:not(.app),body.pkg) .fold summary{font-size:1.2rem}
+@media(max-width:860px){
+ :is(body:not(.app),body.pkg) .hero.photo{min-height:0}
+ :is(body:not(.app),body.pkg) .hero figure{position:relative;width:100%;height:320px;inset:auto}
+ :is(body:not(.app),body.pkg) .hero figure img{-webkit-mask-image:linear-gradient(to top,transparent 0,#000 30%);mask-image:linear-gradient(to top,transparent 0,#000 30%)}
+ :is(body:not(.app),body.pkg) .hero.photo>.wrap,:is(body:not(.app),body.pkg) .hero>.wrap{padding:28px 20px 36px}
+ :is(body:not(.app),body.pkg) .hero.photo .hero-in{display:flex;flex-direction:column-reverse}
+}
+
+/* ===== רקע אבן: לבן בהיר חם בכל האתר, כפתורי הזהב על רקע אבן ===== */
+:root{--stone:#F5F2EB;--stone2:#FAF8F3;--stone3:#ECE7DB}
+body,.hdr,:is(body:not(.app),body.pkg) .hero,:is(body:not(.app),body.pkg) .sec,:is(body:not(.app),body.pkg) .cb,:is(body:not(.app),body.pkg) .band,:is(body:not(.app),body.pkg) .quote{background:var(--stone)}
+.hdr{background:rgba(245,242,235,.96)}
+:is(body:not(.app),body.pkg) .sec:nth-of-type(even){background:var(--stone2)}
+:is(body:not(.app),body.pkg) .band{background:var(--stone);border-top:1px solid #E3DCCB;border-bottom:1px solid #E3DCCB}
+:is(body:not(.app),body.pkg) .band h2,:is(body:not(.app),body.pkg) .band p{color:var(--ink)}
+:is(body:not(.app),body.pkg) .band .btn,:is(body:not(.app),body.pkg) .hero .btn,:is(body:not(.app),body.pkg) .btn{background:#C29A4B;color:#26221D}
+:is(body:not(.app),body.pkg) .btn.ghost{background:transparent;color:#6F5320;border:2px solid #C29A4B}
+:is(body:not(.app),body.pkg) .ftr{background:var(--stone3)}
+.sec+.sec,.hero+.sec,.ftr,.cb+.cb{border-top-color:#E3DCCB}
+.fold,.faq details{border-bottom-color:#E3DCCB}
