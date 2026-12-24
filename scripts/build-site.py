@@ -285,7 +285,7 @@ def import_package():
             i = body.index("</section>") + len("</section>")
             body = body[:i] + extra_after_hero + body[i:]
         body += extra_end + note()
-        title = PI.clean_words(seo["title"]) or h1
+        title = PI.deage(PI.clean_words(seo["title"])) or h1
         desc = PI.clean_words(seo["meta"])
         desc = re.sub(r"מחיר\s*350\s*ש[\"״']ח\s*מ[־-]?1\.1\.2027", "מחיר", desc)
         title = re.sub(r"350\s*ש[\"״']ח", "", title)

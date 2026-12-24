@@ -25,6 +25,16 @@ WORDS = [
 ]
 
 
+AGE = [(r",?\s*לקהל מגיל 11 ומעלה", ""), (r"ומעלה מגיל 11", "ומעלה"), (r"\s+מגיל 11 ומעלה", ""), (r"\s+מגיל 11", "")]
+
+
+def deage(t):
+    """כותרות ותתי-כותרות בלי גיל התחלה (הנחיית קטי 24.12)."""
+    for a, b in AGE:
+        t = re.sub(a, b, t)
+    return t
+
+
 def clean_words(t):
     for a, b in WORDS:
         t = re.sub(a, b, t)
@@ -224,6 +234,7 @@ def plain(s):
 def build_body(md, cta_html, photo=None, alt=""):
     """מחזיר (h1, body_html, faq_list)."""
     blocks = md_blocks(clean_words(md))
+    blocks = [(k, deage(d)) if k in ("h1", "h2", "h3") else (k, d) for k, d in blocks]
     # הסרת מקטעים פנימיים
     clean, skip = [], False
     for k, d in blocks:
@@ -239,7 +250,7 @@ def build_body(md, cta_html, photo=None, alt=""):
     intro, secs = rest[:idx], rest[idx:]
     lead = ""
     if intro and intro[0][0] == "p":
-        lead = inline(strip_price(intro[0][1])); intro = intro[1:]
+        lead = inline(deage(strip_price(intro[0][1]))); intro = intro[1:]
     elif intro and intro[0][0] == "cta":
         pass
     ctas = [d for k, d in intro if k == "cta"]
