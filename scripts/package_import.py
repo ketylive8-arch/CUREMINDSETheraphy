@@ -106,6 +106,7 @@ def is_note(line):
 
 
 def strip_price(par):
+    par = re.sub(r"\s*[—–-]\s*\d{1,2}:\d{2}(?=\D|$)", "", par)  # משכי הקלטות (דקות:שניות) לא מוצגים
     """משפטים עם מחיר מפורש מוחלפים בניסוח מאושר (99: מחיר רק באישור קטי)."""
     if "350" not in par and "₪" not in par:
         return par
