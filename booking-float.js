@@ -53,7 +53,11 @@
     + '<span class="lbl">' + LABEL + '</span>';
 
   function mount() {
-    if (!document.getElementById('cmBookBtn')) document.body.appendChild(a);
+    if (document.getElementById('cmBookBtn')) return;
+    var box = document.createElement('aside');
+    box.setAttribute('aria-label', 'קביעת שיחה');
+    box.appendChild(a);
+    document.body.appendChild(box);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
