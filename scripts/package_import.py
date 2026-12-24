@@ -199,7 +199,7 @@ def render_blocks(blocks, cta_html):
     return "".join(out)
 
 
-def render_folded(blocks, cta_html):
+def render_folded(blocks, cta_html, opened=False):
     """מקטע עם 3 כותרות-משנה ומעלה: כל כותרת-משנה נפתחת בלחיצה, כדי לקצר את הגלילה (התוכן המלא נשאר בדף)."""
     if sum(1 for k, _ in blocks if k == "h3") < 3:
         return render_blocks(blocks, cta_html)
@@ -212,7 +212,7 @@ def render_folded(blocks, cta_html):
         grp = []
         while i < len(blocks) and blocks[i][0] != "h3":
             grp.append(blocks[i]); i += 1
-        html_ += f'<details class="fold"><summary>{inline(title)}</summary><div class="fold-in">{render_blocks(grp, cta_html)}</div></details>'
+        html_ += f'<details class="fold"{" open" if opened else ""}><summary>{inline(title)}</summary><div class="fold-in">{render_blocks(grp, cta_html)}</div></details>'
     return html_
 
 
@@ -282,6 +282,6 @@ def build_body(md, cta_html, photo=None, alt=""):
             tail = render_blocks([x for x in inner if x[0] not in ("h3",) and not any(x is y for _, aa in pairs for y in aa)] if False else [], cta_html)
             body.append(f'<section class="sec"><div class="wrap"><h2>{inline(d)}</h2><div class="faq">{det}</div></div></section>')
         else:
-            body.append(f'<section class="sec"><div class="wrap"><h2>{inline(d)}</h2><div class="txt">{render_folded(inner, cta_html)}</div></div></section>')
+            body.append(f'<section class="sec"><div class="wrap"><h2>{inline(d)}</h2><div class="txt">{render_folded(inner, cta_html, "הקלטות" in d)}</div></div></section>')
         n = m
     return h1, "".join(body), faq_all

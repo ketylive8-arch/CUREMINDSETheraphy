@@ -469,3 +469,24 @@ main h3{margin:1.3em 0 .4em}
 .sec .txt p,.hero p:not(.lead){font-size:1.02rem;line-height:1.7}
 .ftr{padding-block:28px 22px}
 @media(max-width:760px){body{font-size:16px}.hero h1{font-size:1.75rem}.sec .wrap h2{font-size:1.35rem}.fold summary{min-height:52px;font-size:1.08rem}}
+
+/* ===== מערכת טיפוגרפיה אחת לכל הדפים: אותו אורך שורה בכל פסקה (הנחיית קטי 24.12) ===== */
+:root{--measure:62ch;--col:700px}
+:is(body:not(.app),body.pkg) main p,:is(body:not(.app),body.pkg) main li,:is(body:not(.app),body.pkg) main blockquote,:is(body:not(.app),body.pkg) .faq p,:is(body:not(.app),body.pkg) .fold-in p{max-width:var(--measure);text-wrap:pretty;hyphens:none}
+:is(body:not(.app),body.pkg) main h1,:is(body:not(.app),body.pkg) main h2,:is(body:not(.app),body.pkg) main h3,:is(body:not(.app),body.pkg) main summary{text-wrap:balance}
+/* עמודת קריאה אחת, ממורכזת, בכל המקטעים */
+:is(body:not(.app),body.pkg) .sec>.wrap,:is(body:not(.app),body.pkg) .cb>.in,:is(body:not(.app),body.pkg) .fl>.wrap{max-width:var(--col);margin-inline:auto}
+:is(body:not(.app),body.pkg) .band>.wrap{max-width:var(--col);margin-inline:auto;text-align:center}
+:is(body:not(.app),body.pkg) .band p{margin-inline:auto}
+:is(body:not(.app),body.pkg) .band .btns{justify-content:center}
+:is(body:not(.app),body.pkg) .note{max-width:var(--col);margin-inline:auto}
+/* פתיחה: טקסט באותו אורך שורה, תמונה לצידו */
+:is(body:not(.app),body.pkg) .hero>.wrap{max-width:1040px;margin-inline:auto}
+:is(body:not(.app),body.pkg) .hero.photo .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,.62fr)}
+:is(body:not(.app),body.pkg) .hero:not(.photo)>.wrap{max-width:var(--col)}
+:is(body:not(.app),body.pkg) .hero p,:is(body:not(.app),body.pkg) .hero .lead{max-width:var(--measure)}
+:is(body:not(.app),body.pkg) .sec .txt{max-width:none}
+:is(body:not(.app),body.pkg) .tbl{max-width:100%;overflow-x:auto}
+@media(max-width:760px){:is(body:not(.app),body.pkg) main p,:is(body:not(.app),body.pkg) main li{max-width:none}}
+
+@media(max-width:860px){:is(body:not(.app),body.pkg) .hero.photo .hero-in{grid-template-columns:1fr}}

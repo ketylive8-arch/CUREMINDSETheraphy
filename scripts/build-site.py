@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.ketysegev.com"
 CAL = "https://calendly.com/ketysegev/meet-with-me"
 WA = "https://wa.me/972543032349"
-CSSV = "20261224b"
+CSSV = "20261224d"
 
 DISCLAIMER = ('התכנים באתר הם אימון ותמיכה רגשית בשיטת NLP ו-CureMindset. הם אינם טיפול פסיכולוגי או פסיכיאטרי, '
               'אבחון או תחליף לייעוץ רפואי. הליווי משלים טיפול מקצועי ואינו מחליף אותו, ומי שמטופל כבר מוזמן לעדכן את המטפל/ת. '
@@ -75,7 +75,7 @@ def header(path):
     CUR["p"] = path
     cur = ' aria-current="page"'
     links = "".join('<a href="%s"%s>%s</a>' % (h, cur if h == path else "", tt) for h, tt in NAV)
-    cls = ' class="app"' if path in APP_PATHS else ""
+    cls = (' class="app pkg"' if path in ("/today", "/first-aid") else ' class="app"') if path in APP_PATHS else ""
     return f'''<body{cls}>
 <a class="skip" href="#main">דלגו לתוכן</a>
 <header class="hdr"><div class="wrap">
@@ -311,8 +311,13 @@ def import_package():
             after = _old_section("first-aid.html", "<audio")
         if path == "/articles":
             after = _old_section("articles.html", "filter") or _old_section("articles.html", "articles-list")
+        listen = '<section class="sec"><div class="wrap"><h2>להאזין לקטי</h2><div class="txt"><p>ההקלטות והתכנים בקולי נמצאים בערוצים שלי. אפשר להאזין ולצפות בכל רגע.</p></div>' + listen_row() + '</div></section>'
+        if path == "/":
+            end = listen
         if path == "/today":
-            end = '<section class="sec"><div class="wrap"><h2>לתרגל עכשיו</h2><div class="txt"><p><a href="/practice">תרגול מודרך</a> · <a href="/first-aid">עזרה ראשונה לחרדה</a></p></div></div></section>'
+            end = ('<section class="sec"><div class="wrap"><h2>דוגמה להשמעה</h2><div class="txt"><p>תרגול בוקר בקולי. אפשר ללחוץ ולהאזין עכשיו.</p></div>'
+                   '<audio controls preload="none" style="width:100%;max-width:520px;margin-top:8px"><source src="/audio/morning-meditation.m4a" type="audio/mp4"></audio></div></section>' + listen
+                   + '<section class="sec"><div class="wrap"><h2>לתרגל עכשיו</h2><div class="txt"><p><a href="/practice">תרגול מודרך</a> · <a href="/first-aid">עזרה ראשונה לחרדה</a></p></div></div></section>')
         put(path, out, seo, md, photo, alt, after, end)
     # קבצי 17: אונליין וקריות
     t17 = PI.read("17-אונליין-קריות-וחיפה-מפת-מיזוג.md")
