@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.ketysegev.com"
 CAL = "https://calendly.com/ketysegev/meet-with-me"
 WA = "https://wa.me/972543032349"
-CSSV = "20261223a"
+CSSV = "20261224a"
 
 DISCLAIMER = ('התכנים באתר הם אימון ותמיכה רגשית בשיטת NLP ו-CureMindset. הם אינם טיפול פסיכולוגי או פסיכיאטרי, '
               'אבחון או תחליף לייעוץ רפואי. הליווי משלים טיפול מקצועי ואינו מחליף אותו, ומי שמטופל כבר מוזמן לעדכן את המטפל/ת. '
@@ -112,10 +112,10 @@ def footer():
     return f'''</main>
 <footer class="ftr"><div class="wrap">
 <div class="cols">
-<div><h4>CureMindset · קטי שגב</h4><p>מטפלת רגשית ומאמנת מנטלית (NLP). שיטה שנבנתה מניסיון אישי.</p>
-<p><a style="display:inline;padding:0" href="tel:0543032349">054-3032349</a> · <a style="display:inline;padding:0" href="{WA}" target="_blank" rel="noopener">וואטסאפ</a></p><h4 style="margin-top:14px">ברשת</h4>{social_html()}</div>
-<div><h4>איפה פוגשים</h4><p>מקבלת בקריות ובזום, לכל הארץ.</p><a class="zoomBtn" href="{CAL}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h9a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2zm14 3l4-2.5v9L17 14z"/></svg>פגישת זום חינם</a><p class="zoomNote">ייעוץ ראשוני בזום, בלי התחייבות. בוחרים מועד ביומן.</p></div>
-<div><h4>מידע</h4><a href="/faq">שאלות נפוצות</a><a href="/contact">יצירת קשר</a><a href="/privacy">מדיניות פרטיות</a><a href="/terms">תנאי שימוש</a><a href="/accessibility">נגישות</a><a href="/responsibility">הבהרת אחריות</a></div>
+<div><h2>CureMindset · קטי שגב</h2><p>מטפלת רגשית ומאמנת מנטלית (NLP). שיטה שנבנתה מניסיון אישי.</p>
+<p><a style="display:inline;padding:0" href="tel:0543032349">054-3032349</a> · <a style="display:inline;padding:0" href="{WA}" target="_blank" rel="noopener">וואטסאפ</a></p><h2 style="margin-top:14px">ברשת</h2>{social_html()}</div>
+<div><h2>איפה פוגשים</h2><p>מקבלת בקריות ובזום, לכל הארץ.</p><a class="zoomBtn" href="{CAL}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h9a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2zm14 3l4-2.5v9L17 14z"/></svg>פגישת זום חינם</a><p class="zoomNote">ייעוץ ראשוני בזום, בלי התחייבות. בוחרים מועד ביומן.</p></div>
+<div><h2>מידע</h2><a href="/faq">שאלות נפוצות</a><a href="/contact">יצירת קשר</a><a href="/privacy">מדיניות פרטיות</a><a href="/terms">תנאי שימוש</a><a href="/accessibility">נגישות</a><a href="/responsibility">הבהרת אחריות</a></div>
 </div>
 <p class="legal">© 2026 CureMindset · קטי שגב.</p>
 </div></footer>
