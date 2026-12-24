@@ -149,6 +149,9 @@ def md_blocks(md):
         m = re.fullmatch(r"\*\*(.+?)\*\*", s)
         if m and ("שיחת" in m.group(1) or "כפתור" in m.group(1) or "לקבוע" in m.group(1)):
             label = re.sub(r"^\[?כפתור[^:]*:\s*", "", m.group(1)).strip("[] ")
+            lm = re.fullmatch(r"\[?(.+?)\]\((/[^)]*)\)", label)
+            if lm:
+                label = lm.group(1) + "||" + lm.group(2)
             out.append(("cta", label)); i += 1; continue
         out.append(("p", s)); i += 1
     return out
@@ -183,6 +186,23 @@ def render_blocks(blocks, cta_html):
         elif k == "table": out.append(render_table(d))
         elif k == "cta": out.append(cta_html(d))
     return "".join(out)
+
+
+def render_folded(blocks, cta_html):
+    """מקטע עם 3 כותרות-משנה ומעלה: כל כותרת-משנה נפתחת בלחיצה, כדי לקצר את הגלילה (התוכן המלא נשאר בדף)."""
+    if sum(1 for k, _ in blocks if k == "h3") < 3:
+        return render_blocks(blocks, cta_html)
+    out, i = [], 0
+    while i < len(blocks) and blocks[i][0] != "h3":
+        out.append(blocks[i]); i += 1
+    html_ = render_blocks(out, cta_html)
+    while i < len(blocks):
+        title = blocks[i][1]; i += 1
+        grp = []
+        while i < len(blocks) and blocks[i][0] != "h3":
+            grp.append(blocks[i]); i += 1
+        html_ += f'<details class="fold"><summary>{inline(title)}</summary><div class="fold-in">{render_blocks(grp, cta_html)}</div></details>'
+    return html_
 
 
 def faq_pairs(blocks):
@@ -250,6 +270,6 @@ def build_body(md, cta_html, photo=None, alt=""):
             tail = render_blocks([x for x in inner if x[0] not in ("h3",) and not any(x is y for _, aa in pairs for y in aa)] if False else [], cta_html)
             body.append(f'<section class="sec"><div class="wrap"><h2>{inline(d)}</h2><div class="faq">{det}</div></div></section>')
         else:
-            body.append(f'<section class="sec"><div class="wrap"><h2>{inline(d)}</h2><div class="txt">{render_blocks(inner, cta_html)}</div></div></section>')
+            body.append(f'<section class="sec"><div class="wrap"><h2>{inline(d)}</h2><div class="txt">{render_folded(inner, cta_html)}</div></div></section>')
         n = m
     return h1, "".join(body), faq_all

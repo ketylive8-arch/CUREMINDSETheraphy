@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.ketysegev.com"
 CAL = "https://calendly.com/ketysegev/meet-with-me"
 WA = "https://wa.me/972543032349"
-CSSV = "20261224a"
+CSSV = "20261224b"
 
 DISCLAIMER = ('התכנים באתר הם אימון ותמיכה רגשית בשיטת NLP ו-CureMindset. הם אינם טיפול פסיכולוגי או פסיכיאטרי, '
               'אבחון או תחליף לייעוץ רפואי. הליווי משלים טיפול מקצועי ואינו מחליף אותו, ומי שמטופל כבר מוזמן לעדכן את המטפל/ת. '
@@ -237,7 +237,10 @@ def listen_row():
 
 
 def _cta_btn(label):
-    label = label.strip("*[] ")
+    if "||" in label:
+        txt, url = label.split("||", 1)
+        return f'<div class="btns"><a class="btn" href="{url}">{esc(txt.strip())}</a></div>'
+    label = re.sub(r"^[\[\]\*\u200e\u200f\s]+|[\[\]\*\u200e\u200f\s]+$", "", label)
     return f'<div class="btns"><a class="btn" href="{CAL}" target="_blank" rel="noopener">{esc(label)}</a></div>'
 
 
