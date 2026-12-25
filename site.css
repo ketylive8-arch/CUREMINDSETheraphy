@@ -177,7 +177,8 @@ main li{max-width:64ch}
 .hero>.wrap{position:relative;z-index:2;padding-block:72px}
 .hero-in,.hero.photo .hero-in{display:block}
 .hero.photo{min-height:560px;display:flex;align-items:center}
-.hero.photo>.wrap{width:100%}
+.hero.photo>.wrap{width:100%;position:static}
+.hero.photo .hero-in>div{position:relative;z-index:2}
 .hero.photo .hero-in>div{max-width:480px}
 .hero figure{position:absolute;inset-block:0;left:0;width:58%;margin:0;z-index:1}
 .hero figure img{width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:center 25%;border-radius:0;-webkit-mask-image:linear-gradient(to right,#000 60%,transparent);mask-image:linear-gradient(to right,#000 60%,transparent)}
