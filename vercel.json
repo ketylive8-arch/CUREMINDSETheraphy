@@ -277,6 +277,16 @@
       "source": "/v3/index.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/articles/healing-anxiety-journey.html",
+      "destination": "/programs/anxiety",
+      "permanent": true
+    },
+    {
+      "source": "/articles/healing-anxiety-journey",
+      "destination": "/programs/anxiety",
+      "permanent": true
     }
   ],
   "rewrites": [

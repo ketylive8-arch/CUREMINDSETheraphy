@@ -13,7 +13,7 @@ PHOTOS = {  # דף: (תמונת פתיחה, תמונה לצד הטקסט הרא�
     "online.html": ("kety-digital", None), "app-today.html": ("kety-digital", None),
 }
 ALT = {"kety-920": "קטי שגב בשיחה", "kety-about": "קטי שגב כותבת על לוח", "kety-digital": "קטי שגב",
-       "brand-mind": "", "brand-transformation": ""}
+       "brand-mind": "פנים רגועות מול איור של מוח זוהר", "brand-transformation": ""}
 # הכותרות שקטי רוצה (25.12): אלה שהיו לפני חבילת התוכן. אין להחליף בלי בקשה שלה.
 H1 = {
     "index.html": "יש דרך להתחיל מחדש. צעד אחד, בקצב שלך.",

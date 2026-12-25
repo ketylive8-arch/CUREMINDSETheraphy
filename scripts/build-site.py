@@ -822,7 +822,7 @@ cnt.textContent=f?('מוצגים '+n+' מאמרים בנושא '+f):'';});})();<
     for key in PD.PAGES_ORDER:
         vj["rewrites"].append({"source": "/programs/" + key, "destination": "/programs/" + key + ".html"})
     vj["redirects"] = [r for r in vj["redirects"] if r["source"] not in ("/online", "/online.html", "/procrastination", "/procrastination.html")]
-    for src, dst in (("/young-adults", "/adults"), ("/young-adults.html", "/adults"), ("/v3", "/"), ("/v3/index.html", "/")):
+    for src, dst in (("/young-adults", "/adults"), ("/young-adults.html", "/adults"), ("/v3", "/"), ("/v3/index.html", "/"), ("/articles/healing-anxiety-journey.html", "/programs/anxiety"), ("/articles/healing-anxiety-journey", "/programs/anxiety")):
         if not any(r["source"] == src for r in vj["redirects"]):
             vj["redirects"].append({"source": src, "destination": dst, "permanent": True})
     vj["rewrites"] = [r for r in vj["rewrites"] if r["source"] != "/young-adults"]
