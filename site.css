@@ -185,6 +185,7 @@ main li{max-width:64ch}
 .hero.photo .hero-in>div{max-width:480px}
 .hero figure{position:absolute;inset-block:0;left:0;width:58%;margin:0;z-index:1}
 .hero figure img{width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:center 25%;border-radius:0;-webkit-mask-image:linear-gradient(to right,#000 60%,transparent);mask-image:linear-gradient(to right,#000 60%,transparent)}
+.hero figure.art img{object-fit:contain;object-position:center;-webkit-mask-image:none;mask-image:none}
 .hero .lead{font-size:1.15rem;color:var(--ink);line-height:1.65;max-width:52ch}
 .hero.plain>.wrap{padding-block:52px}
 .hero h1+p,.hero h1+.byline{margin-top:18px}
@@ -306,3 +307,4 @@ html.embed body::after{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 .rec,.story,.pg-sec,.try>.wrap{background:none;border:0;border-radius:0;box-shadow:none}
+.hero figure.art img{-webkit-mask-image:none;mask-image:none}
