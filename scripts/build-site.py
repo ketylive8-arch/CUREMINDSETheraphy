@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 # בונה את אתר CureMindset (דפים סטטיים) מהתוכן שבקובץ זה. להרצה: python3 scripts/build-site.py
 # התוכן נגזר מחבילת התוכן של קטי ומהמסמך "CureMindset_Content_Sections_1_and_2".
+import glob
 import re, json, os, html, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.ketysegev.com"
 CAL = "https://calendly.com/ketysegev/meet-with-me"
 WA = "https://wa.me/972543032349"
-CSSV = "20261224f"
+CSSV = "20261225a"
 
 DISCLAIMER = ('התכנים באתר הם אימון ותמיכה רגשית בשיטת NLP ו-CureMindset. הם אינם טיפול פסיכולוגי או פסיכיאטרי, '
               'אבחון או תחליף לייעוץ רפואי. הליווי משלים טיפול מקצועי ואינו מחליף אותו, ומי שמטופל כבר מוזמן לעדכן את המטפל/ת. '
@@ -848,6 +849,14 @@ cnt.textContent=f?('מוצגים '+n+' מאמרים בנושא '+f):'';});})();<
         f"- [{a['h1']}]({SITE}/articles/{a['slug']})\n" for a in AD.A) + "\n"
     lt = re.sub(r"## עמודים מרכזיים.*?(?=## הבהרה)", lambda m: pages_txt, lt, flags=re.S)
     open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write(lt)
+    import lifecoach
+    lifecoach.run(ROOT)
+    for pat in ("*.html", "programs/*.html", "articles/*.html"):
+        for f in glob.glob(os.path.join(ROOT, pat)):
+            h = open(f, encoding="utf-8").read()
+            h2 = re.sub(r"/site\.css(\?v=[0-9a-z]+)?", "/site.css?v=" + CSSV, h)
+            if h2 != h:
+                open(f, "w", encoding="utf-8").write(h2)
     print("נבנו דפים")
 
 
