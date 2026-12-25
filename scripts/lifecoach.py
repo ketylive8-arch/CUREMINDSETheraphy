@@ -14,6 +14,27 @@ PHOTOS = {  # דף: (תמונת פתיחה, תמונה לצד הטקסט הרא�
 }
 ALT = {"kety-920": "קטי שגב בשיחה", "kety-about": "קטי שגב כותבת על לוח", "kety-digital": "קטי שגב",
        "brand-mind": "", "brand-transformation": ""}
+# הכותרות שקטי רוצה (25.12): אלה שהיו לפני חבילת התוכן. אין להחליף בלי בקשה שלה.
+H1 = {
+    "index.html": "יש דרך להתחיל מחדש. צעד אחד, בקצב שלך.",
+    "about.html": "חיפשתי פתרון שנים. הוא היה במקום שלא חיפשתי.",
+    "adults.html": '"הכל מסודר" — חוץ מהראש',
+    "articles.html": "מאמרים",
+    "contact.html": "בואו נדבר",
+    "cure-teens.html": 'לא כל נער ש"בסדר" הוא באמת בסדר',
+    "emotional-therapist-krayot.html": "מטפלת רגשית בקריות",
+    "faq.html": "שאלות נפוצות",
+    "first-aid.html": "עזרה ראשונה לחרדה",
+    "method.html": "השיטה: CureMindset",
+    "programs.html": "התוכניות",
+    "programs/anxiety.html": "חרדה: ללמוד להרגיע את המערכת, ולהבין מה היא מנסה להגיד",
+    "programs/fears.html": "פחדים: עולים בסולם צעד אחרי צעד, עד שהפחד לא מחליט במקומכם",
+    "programs/self-confidence.html": "ביטחון עצמי: לזהות את המשפט שמנהל אותך, ולבחור אחר",
+}
+HOME_TITLE = "קטי שגב | חוסן רגשי וביטחון עצמי לבני נוער וצעירים"
+BOOK = "https://calendly.com/ketysegev/meet-with-me"
+ZOOM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h9a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2zm14 3l4-2.5v9L17 14z"/></svg>'
+
 ROTATE = ["kety-920", "brand-mind", "kety-about", "kety-digital"]
 
 
@@ -42,12 +63,49 @@ def add(el, *cls):
     el["class"] = el.get("class", []) + [c for c in cls if c not in el.get("class", [])]
 
 
+def one_button(s, main):
+    """כפתור קביעה אחד באתר: פגישת זום בראש הדף. כל השאר יורד."""
+    for a in main.find_all("a", class_="btn"):
+        if "calendly.com" in a.get("href", "") or a.get("href") == "/contact":
+            box = a.parent
+            a.decompose()
+            if "btns" in box.get("class", []) and not box.find(True):
+                box.decompose()
+    for x in s.select(".ftr .zoomBtn, .ftr .zoomNote"):
+        x.decompose()
+    for x in s.find_all("script", src="/booking-float.js"):
+        x.decompose()
+    top = s.select_one("header.hdr a.btn")
+    if top:
+        top.clear()
+        top.append(BeautifulSoup(ZOOM, "html.parser"))
+        top.append("פגישת זום חינם")
+        top["href"] = BOOK
+        add(top, "book")
+
+
+def headlines(s, main, rel):
+    h1 = main.find("h1")
+    if rel in H1 and h1:
+        h1.string = H1[rel]
+    if rel == "index.html":
+        s.title.string = HOME_TITLE
+        for m in s.find_all("meta"):
+            key = m.get("property") or m.get("name") or ""
+            if key == "og:title":
+                m["content"] = HOME_TITLE
+            elif key.endswith("description"):
+                m["content"] = m["content"].replace("ביטחון פנימי שמחזיר אותך לתנועה. ", "")
+
+
 def arrange(html, rel):
     s = BeautifulSoup(html, "html.parser")
     body, main = s.body, s.find("main")
     if not body or not main or not s.select_one("header.hdr") or "lc" in body.get("class", []):
         return None
     add(body, "lc")
+    one_button(s, main)
+    headlines(s, main, rel)
     for x in main.select(".crumbs"):
         for t in x.find_all(string=lambda t: "←" in t):
             t.replace_with(t.replace("←", "/"))
@@ -99,26 +157,8 @@ def arrange(html, rel):
             add(sec, "narrow")
             continue
         if 2 <= len(folds) <= 4:
-            links = [f.select(".fold-in > p > a:only-child") for f in folds]
-            if len(folds) == 3 and all(links):
-                grid = tag(s, "div", "cards")
-                imgs = ["kety-920", "kety-about", "brand-mind"]
-                for f, ln, im in zip(folds, links, imgs):
-                    art = tag(s, "article")
-                    art.append(tag(s, "img", src=f"/images/{im}.jpg", alt="", loading="lazy"))
-                    box = tag(s, "div")
-                    title = tag(s, "h3")
-                    title.string = f.summary.get_text()
-                    box.append(title)
-                    a = ln[-1]
-                    a.parent.extract()
-                    add(a, "go")
-                    f.summary.string = "לקרוא עוד"
-                    box.append(f.extract())
-                    box.append(a)
-                    art.append(box)
-                    grid.append(art)
-                txt.append(grid)
+            if all(f.select(".fold-in > p > a:only-child") for f in folds):
+                add(sec, "narrow")  # רשימה נקייה, בלי כרטיסים
             else:
                 names = " ".join(f.summary.get_text() for f in folds)
                 seq = any(w in names for w in ("שלב", "ראשון", "Clarity")) and not any(c.isdigit() for c in names.split("דקות")[0])
