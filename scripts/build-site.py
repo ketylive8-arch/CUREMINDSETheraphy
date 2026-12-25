@@ -821,9 +821,9 @@ cnt.textContent=f?('מוצגים '+n+' מאמרים בנושא '+f):'';});})();<
     for key in PD.PAGES_ORDER:
         vj["rewrites"].append({"source": "/programs/" + key, "destination": "/programs/" + key + ".html"})
     vj["redirects"] = [r for r in vj["redirects"] if r["source"] not in ("/online", "/online.html", "/procrastination", "/procrastination.html")]
-    for src in ("/young-adults", "/young-adults.html"):
+    for src, dst in (("/young-adults", "/adults"), ("/young-adults.html", "/adults"), ("/v3", "/"), ("/v3/index.html", "/")):
         if not any(r["source"] == src for r in vj["redirects"]):
-            vj["redirects"].append({"source": src, "destination": "/adults", "permanent": True})
+            vj["redirects"].append({"source": src, "destination": dst, "permanent": True})
     vj["rewrites"] = [r for r in vj["rewrites"] if r["source"] != "/young-adults"]
     for pth in new_paths:
         if not any(r["source"] == pth for r in vj["rewrites"]):
@@ -832,7 +832,7 @@ cnt.textContent=f?('מוצגים '+n+' מאמרים בנושא '+f):'';});})();<
 
     # ---------- מפת אתר ----------
     pr = {"/": "1.0", "/programs": "0.9", "/articles": "0.8"}
-    urls = [(p, pr.get(p, "0.6" if p.startswith("/articles/") else "0.8")) for p, _ in PAGES] + [("/v3/", "0.6")]
+    urls = [(p, pr.get(p, "0.6" if p.startswith("/articles/") else "0.8")) for p, _ in PAGES]
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
             f'  <url><loc>{SITE}{u if u != "/" else "/"}</loc><lastmod>{TODAY}</lastmod><priority>{q}</priority></url>\n' for u, q in urls) + "</urlset>\n")

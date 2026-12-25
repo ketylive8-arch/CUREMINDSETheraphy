@@ -267,6 +267,16 @@
       "source": "/young-adults.html",
       "destination": "/adults",
       "permanent": true
+    },
+    {
+      "source": "/v3",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/v3/index.html",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "rewrites": [
