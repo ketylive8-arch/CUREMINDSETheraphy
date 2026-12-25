@@ -98,6 +98,79 @@ def headlines(s, main, rel):
                 m["content"] = m["content"].replace("ביטחון פנימי שמחזיר אותך לתנועה. ", "")
 
 
+# תמונות לפי התוכן (קטי שלחה, 25.12). המפתח: מספר התמונה בדף.
+TEENS = "curemindset-teens"
+FOLDER = "kety-folder"
+SWAP = {
+    "about.html": {0: FOLDER}, "contact.html": {0: FOLDER}, "adults.html": {0: FOLDER},
+    "emotional-therapist-krayot.html": {0: FOLDER}, "faq.html": {0: FOLDER}, "programs.html": {0: FOLDER},
+    "programs/self-confidence.html": {0: FOLDER}, "articles/intro-call.html": {0: FOLDER},
+    "articles/successful-outside-noisy-inside.html": {0: FOLDER},
+    "cure-teens.html": {0: TEENS},
+    **{f"articles/{n}.html": {0: TEENS} for n in (
+        "teen-anger-outbursts", "teen-closed-door", "teen-emotional-resilience", "teen-exam-anxiety",
+        "teen-social-anxiety-parent-guide", "emotional-therapist-teens-krayot")},
+}
+NEW_ALT = {FOLDER: "קטי שגב עם מחברת עבודה", TEENS: "איור של בני נוער בלמידה, עם הלוגו Curemindset By Kety Segev"}
+
+
+def swap_photos(path, rel):
+    if rel not in SWAP:
+        return
+    old = open(path, encoding="utf-8").read()
+    s = BeautifulSoup(old, "html.parser")
+    imgs = s.find("main").find_all("img")
+    for i, name in SWAP[rel].items():
+        img = imgs[i]
+        img["src"], img["alt"] = f"/images/{name}.jpg", NEW_ALT[name]
+        fig = img.find_parent("figure")
+        if name == TEENS and fig:  # איור: מוצג שלם, בלי חיתוך
+            add(fig, "art")
+    if str(s) != old:
+        open(path, "w", encoding="utf-8").write(str(s))
+
+
+# הנחיית קטי 25.12: הרקע והביוגרפיה שלה בדף "אודות" בלבד.
+BIO = re.compile(r"^אני קטי שגב|NLP Master|Tony Robbins|^ההכשרות נתנו")
+BIO_HEAD = re.compile(r"הסמכות שמאחורי|^מי את, קטי שגב|ההכשרות שלך")
+BIO_TAILS = [", בהובלת קטי שגב, מנטורית לריפוי רגשי NLP ומפתחת CureMindset", "שפיתחה קטי שגב, מנטורית לריפוי רגשי NLP"]
+NO_BIO_PAGES = {"about.html", "terms.html", "privacy.html"}
+
+
+def about_only(path, rel):
+    if rel in NO_BIO_PAGES:
+        return
+    old = open(path, encoding="utf-8").read()
+    s = BeautifulSoup(old, "html.parser")
+    main = s.find("main")
+    for h in main.find_all(["summary", "h3"]):
+        if BIO_HEAD.search(h.get_text(strip=True)):
+            (h.parent if h.name == "summary" else h).decompose()
+    for el in main.find_all(["p", "li"]):
+        before = el.decode_contents()
+        text = before
+        for t in BIO_TAILS:
+            text = text.replace(t, "שפיתחה קטי שגב" if t.startswith("שפיתחה") else "")
+        parts = [x for x in re.split(r"(?<=[.!?])\s+", text.strip())
+                 if not BIO.search(re.sub(r"<[^>]+>", "", x).strip())]
+        new = " ".join(parts)
+        if new != before.strip():
+            el.clear()
+            el.append(BeautifulSoup(new, "html.parser"))
+            if not el.get_text(strip=True):
+                el.decompose()
+    for p in s.select("footer.ftr p"):
+        for node in p.find_all(string=lambda t: "שיטה שנבנתה מניסיון אישי." in t):
+            node.replace_with(node.replace(" שיטה שנבנתה מניסיון אישי.", ""))
+    for sc in s.find_all("script", type="application/ld+json"):
+        data = json.loads(sc.string)
+        if data.get("@type") == "FAQPage":
+            data["mainEntity"] = [q for q in data["mainEntity"] if not BIO_HEAD.search(q["name"])]
+            sc.string = json.dumps(data, ensure_ascii=False)
+    if str(s) != old:
+        open(path, "w", encoding="utf-8").write(str(s))
+
+
 def arrange(html, rel):
     s = BeautifulSoup(html, "html.parser")
     body, main = s.body, s.find("main")
@@ -209,4 +282,7 @@ def run(root):
             if out:
                 open(path, "w", encoding="utf-8").write(out)
                 n += 1
+            if "header class=\"hdr\"" in open(path, encoding="utf-8").read():
+                swap_photos(path, rel)
+                about_only(path, rel)
     return n
