@@ -65,13 +65,13 @@ def arrange(html, rel):
         else:
             first, used = photo_for(rel)
             if "photo" not in hero.get("class", []):
-                inner = tag(s, "div", "hero-in")
-                col = tag(s, "div")
-                for c in list(wrap.contents):
-                    col.append(c.extract())
-                inner.append(col)
-                inner.append(figure(s, first))
-                wrap.append(inner)
+                if "hero-in" not in wrap.get("class", []):
+                    col = tag(s, "div")
+                    for c in list(wrap.contents):
+                        col.append(c.extract())
+                    wrap.append(col)
+                    add(wrap, "hero-in")
+                wrap.append(figure(s, first))
                 add(hero, "photo")
             h1 = wrap.find("h1")
             col = h1.parent
