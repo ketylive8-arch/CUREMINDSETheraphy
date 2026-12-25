@@ -2,3 +2,11 @@ server/
 node_modules/
 *.db
 .env
+
+# internal work files: kept in the repo, not published
+*.md
+/content/
+/scripts/
+/test/
+/.claude/
+.env.example
