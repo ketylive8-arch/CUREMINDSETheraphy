@@ -5,32 +5,32 @@
   "redirects": [
     {
       "source": "/anxiety-krayot",
-      "destination": "/emotional-therapist-krayot",
+      "destination": "/%D7%98%D7%99%D7%A4%D7%95%D7%9C-%D7%A8%D7%92%D7%A9%D7%99-%D7%91%D7%A7%D7%A8%D7%99%D7%95%D7%AA",
       "permanent": true
     },
     {
       "source": "/anxiety-krayot.html",
-      "destination": "/emotional-therapist-krayot",
+      "destination": "/%D7%98%D7%99%D7%A4%D7%95%D7%9C-%D7%A8%D7%92%D7%A9%D7%99-%D7%91%D7%A7%D7%A8%D7%99%D7%95%D7%AA",
       "permanent": true
     },
     {
       "source": "/nlp-haifa",
-      "destination": "/emotional-therapist-krayot",
+      "destination": "/%D7%98%D7%99%D7%A4%D7%95%D7%9C-%D7%A8%D7%92%D7%A9%D7%99-%D7%91%D7%A7%D7%A8%D7%99%D7%95%D7%AA",
       "permanent": true
     },
     {
       "source": "/nlp-haifa.html",
-      "destination": "/emotional-therapist-krayot",
+      "destination": "/%D7%98%D7%99%D7%A4%D7%95%D7%9C-%D7%A8%D7%92%D7%A9%D7%99-%D7%91%D7%A7%D7%A8%D7%99%D7%95%D7%AA",
       "permanent": true
     },
     {
       "source": "/emotional-therapy-haifa",
-      "destination": "/emotional-therapist-krayot",
+      "destination": "/%D7%98%D7%99%D7%A4%D7%95%D7%9C-%D7%A8%D7%92%D7%A9%D7%99-%D7%91%D7%A7%D7%A8%D7%99%D7%95%D7%AA",
       "permanent": true
     },
     {
       "source": "/emotional-therapy-haifa.html",
-      "destination": "/emotional-therapist-krayot",
+      "destination": "/%D7%98%D7%99%D7%A4%D7%95%D7%9C-%D7%A8%D7%92%D7%A9%D7%99-%D7%91%D7%A7%D7%A8%D7%99%D7%95%D7%AA",
       "permanent": true
     },
     {
@@ -287,6 +287,16 @@
       "source": "/articles/healing-anxiety-journey",
       "destination": "/programs/anxiety",
       "permanent": true
+    },
+    {
+      "source": "/emotional-therapist-krayot",
+      "destination": "/%D7%98%D7%99%D7%A4%D7%95%D7%9C-%D7%A8%D7%92%D7%A9%D7%99-%D7%91%D7%A7%D7%A8%D7%99%D7%95%D7%AA",
+      "permanent": true
+    },
+    {
+      "source": "/emotional-therapist-krayot.html",
+      "destination": "/%D7%98%D7%99%D7%A4%D7%95%D7%9C-%D7%A8%D7%92%D7%A9%D7%99-%D7%91%D7%A7%D7%A8%D7%99%D7%95%D7%AA",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -349,10 +359,6 @@
     {
       "source": "/emotional-resilience",
       "destination": "/emotional-resilience.html"
-    },
-    {
-      "source": "/emotional-therapist-krayot",
-      "destination": "/emotional-therapist-krayot.html"
     },
     {
       "source": "/teens",

@@ -5,10 +5,11 @@ import glob, html, json, os, re
 SITE = "https://www.ketysegev.com"
 AI_BOTS = ["GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended"]
 MAX_DESC = 165
+MAX_LOCAL_TITLE = 60
 
 
 def pages(root):
-    for pat in ("*.html", "programs/*.html", "articles/*.html"):
+    for pat in ("*.html", "programs/*.html", "articles/*.html", "*/index.html"):
         for path in sorted(glob.glob(os.path.join(root, pat))):
             h = open(path, encoding="utf-8").read()
             if 'class="hdr"' in h and not re.search(r'name="robots"[^>]*noindex|content="noindex[^>]*name="robots"', h):
@@ -89,6 +90,8 @@ def check(root):
         elif len(d) > MAX_DESC + 1:
             bad.append(f"{rel}: תיאור ארוך ({len(d)})")
         descs.setdefault(d, []).append(rel)
+        if rel.endswith("-בקריות/index.html") and (len(title.group(1)) > MAX_LOCAL_TITLE or len(d) > 155):
+            bad.append(f"{rel}: כותרת או תיאור ארוכים")
         if len(re.findall(r"<h1\b", h)) != 1:
             bad.append(f"{rel}: צריך H1 אחד")
         if not re.search(r'rel="canonical"', h):

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """מבנה תבנית LifeCoach לכל הדפים. רץ בסוף build-site.py. לא משנה טקסט, רק מסדר אותו."""
 import glob, json, os, re
+import landing
 from bs4 import BeautifulSoup
 
 LEGAL = {"privacy.html", "terms.html", "accessibility.html", "responsibility.html"}
@@ -12,7 +13,7 @@ PHOTOS = {  # דף: (תמונת פתיחה, תמונה לצד הטקסט הרא�
     "programs.html": ("kety-about", "brand-mind"), "parents.html": ("kety-920", None),
     "online.html": ("kety-digital", None), "app-today.html": ("kety-digital", None),
 }
-ALT = {"kety-920": "קטי שגב בשיחה", "kety-about": "קטי שגב כותבת על לוח", "kety-digital": "קטי שגב",
+ALT = {"kety-folder": "קטי שגב עם מחברת עבודה", "kety-920": "קטי שגב בשיחה", "kety-about": "קטי שגב כותבת על לוח", "kety-digital": "קטי שגב",
        "brand-mind": "פנים רגועות מול איור של מוח זוהר", "brand-transformation": ""}
 # הכותרות שקטי רוצה (25.12): אלה שהיו לפני חבילת התוכן. אין להחליף בלי בקשה שלה.
 H1 = {
@@ -39,6 +40,9 @@ ROTATE = ["kety-920", "brand-mind", "kety-about", "kety-digital"]
 
 
 def photo_for(rel):
+    slug = rel.split("/")[0]
+    if slug in landing.BY:
+        return (landing.BY[slug]["photo"], None)
     if rel in PHOTOS:
         return PHOTOS[rel]
     if "anxiety" in rel or "fear" in rel or "resilience" in rel:
@@ -111,7 +115,7 @@ SWAP = {
         "teen-anger-outbursts", "teen-closed-door", "teen-emotional-resilience", "teen-exam-anxiety",
         "teen-social-anxiety-parent-guide", "emotional-therapist-teens-krayot")},
 }
-NEW_ALT = {FOLDER: "קטי שגב עם מחברת עבודה", TEENS: "איור של בני נוער בלמידה, עם הלוגו Curemindset By Kety Segev"}
+NEW_ALT = {"kety-folder": "קטי שגב עם מחברת עבודה", FOLDER: "קטי שגב עם מחברת עבודה", TEENS: "איור של בני נוער בלמידה, עם הלוגו Curemindset By Kety Segev"}
 
 
 def swap_photos(path, rel):
@@ -167,6 +171,39 @@ def about_only(path, rel):
         if data.get("@type") == "FAQPage":
             data["mainEntity"] = [q for q in data["mainEntity"] if not BIO_HEAD.search(q["name"])]
             sc.string = json.dumps(data, ensure_ascii=False)
+    if str(s) != old:
+        open(path, "w", encoding="utf-8").write(str(s))
+
+
+def local_seo(path, rel):
+    """קישורים לדפי הביטויים בתחתית כל דף, וכותרות טאב לדפים הקיימים."""
+    old = open(path, encoding="utf-8").read()
+    s = BeautifulSoup(old, "html.parser")
+    for a in s.select('a[href="/emotional-therapist-krayot"]'):
+        a["href"] = landing.path_of("טיפול-רגשי-בקריות")
+    cols = s.select("footer.ftr .cols > div")
+    if len(cols) >= 2 and not s.select_one(".local-links"):
+        box = tag(s, "p", "local-links")
+        for i, p in enumerate(landing.P):
+            if i:
+                box.append(" · ")
+            a = tag(s, "a", href=landing.path_of(p["slug"]))
+            a.string = p["label"]
+            box.append(a)
+        cols[1].append(box)
+    if rel in landing.EXISTING:
+        title, desc = landing.EXISTING[rel]
+        s.title.string = title
+        for m in s.find_all("meta"):
+            key = m.get("property") or m.get("name") or ""
+            if key in ("description", "og:description"):
+                m["content"] = desc
+            elif key == "og:title":
+                m["content"] = title
+        if rel == "index.html" and not s.find("script", id="ld-business"):
+            sc = tag(s, "script", type="application/ld+json", id="ld-business")
+            sc.string = json.dumps(landing.BUSINESS, ensure_ascii=False)
+            s.head.append(sc)
     if str(s) != old:
         open(path, "w", encoding="utf-8").write(str(s))
 
@@ -275,7 +312,7 @@ def arrange(html, rel):
 
 def run(root):
     n = 0
-    for pat in ("*.html", "programs/*.html", "articles/*.html"):
+    for pat in ("*.html", "programs/*.html", "articles/*.html", "*/index.html"):
         for path in sorted(glob.glob(os.path.join(root, pat))):
             rel = os.path.relpath(path, root)
             out = arrange(open(path, encoding="utf-8").read(), rel)
@@ -285,4 +322,5 @@ def run(root):
             if "header class=\"hdr\"" in open(path, encoding="utf-8").read():
                 swap_photos(path, rel)
                 about_only(path, rel)
+                local_seo(path, rel)
     return n

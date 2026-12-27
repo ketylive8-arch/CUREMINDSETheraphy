@@ -304,3 +304,4 @@ html.embed body::after{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 .rec,.story,.pg-sec,.try>.wrap{background:none;border:0;border-radius:0;box-shadow:none}
+.local-links{margin-top:10px;line-height:2}.ftr .local-links a{display:inline;padding:0}

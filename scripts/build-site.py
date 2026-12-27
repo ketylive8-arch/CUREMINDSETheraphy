@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.ketysegev.com"
 CAL = "https://calendly.com/ketysegev/meet-with-me"
 WA = "https://wa.me/972543032349"
-CSSV = "20261225f"
+CSSV = "20261227a"
 
 DISCLAIMER = ('התכנים באתר הם אימון ותמיכה רגשית בשיטת NLP ו-CureMindset. הם אינם טיפול פסיכולוגי או פסיכיאטרי, '
               'אבחון או תחליף לייעוץ רפואי. הליווי משלים טיפול מקצועי ואינו מחליף אותו, ומי שמטופל כבר מוזמן לעדכן את המטפל/ת. '
@@ -831,6 +831,22 @@ cnt.textContent=f?('מוצגים '+n+' מאמרים בנושא '+f):'';});})();<
             vj["rewrites"].append({"source": pth, "destination": pth + ".html"})
     json.dump(vj, open(vp, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
+    # ---------- דפי ביטויי חיפוש ----------
+    import landing
+    PAGES[:] = [x for x in PAGES if x[0] != "/emotional-therapist-krayot"]
+    PAGES.extend(landing.build(ROOT, head, header, footer))
+    old = landing.path_of("טיפול-רגשי-בקריות")
+    for r in vj["redirects"]:
+        if r["destination"] == "/emotional-therapist-krayot":
+            r["destination"] = old
+    for src in ("/emotional-therapist-krayot", "/emotional-therapist-krayot.html"):
+        if not any(r["source"] == src for r in vj["redirects"]):
+            vj["redirects"].append({"source": src, "destination": old, "permanent": True})
+    vj["rewrites"] = [r for r in vj["rewrites"] if r["source"] != "/emotional-therapist-krayot"]
+    json.dump(vj, open(vp, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    stale = os.path.join(ROOT, "emotional-therapist-krayot.html")
+    if os.path.exists(stale):
+        os.remove(stale)
     # ---------- מפת אתר ----------
     pr = {"/": "1.0", "/programs": "0.9", "/articles": "0.8"}
     urls = [(p, pr.get(p, "0.6" if p.startswith("/articles/") else "0.8")) for p, _ in PAGES]
@@ -851,7 +867,7 @@ cnt.textContent=f?('מוצגים '+n+' מאמרים בנושא '+f):'';});})();<
     open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write(lt)
     import lifecoach
     lifecoach.run(ROOT)
-    for pat in ("*.html", "programs/*.html", "articles/*.html"):
+    for pat in ("*.html", "programs/*.html", "articles/*.html", "*/index.html"):
         for f in glob.glob(os.path.join(ROOT, pat)):
             h = open(f, encoding="utf-8").read()
             h2 = re.sub(r"/site\.css(\?v=[0-9a-z]+)?", "/site.css?v=" + CSSV, h)
