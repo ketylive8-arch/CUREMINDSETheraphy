@@ -11,7 +11,7 @@ CAL = "https://calendly.com/ketysegev/meet-with-me"
 WA = "https://wa.me/972543032349"
 LINKS = [("https://www.youtube.com/@ketynlplive", "יוטיוב"), ("https://open.spotify.com/episode/3XMpL3GBhi9YQ2FVIZNXd3", "ספוטיפיי"),
          ("https://instagram.com/kety_nlp", "אינסטגרם"), ("https://www.facebook.com/Ketyse", "פייסבוק"), (WA, "וואטסאפ")]
-NAV = [("/who", "למי המרכז מתאים"), ("/parents", "מידע להורים"), ("/method", "CureMindset"), ("/today", "הכלים הדיגיטליים"),
+NAV = [("/who", "למי המרכז מתאים"), ("/parents", "מידע להורים"), ("/method", "CureMindset"), ("/programs", "תוכניות"), ("/today", "הכלים הדיגיטליים"),
        ("/about", "אודות"), ("/articles", "מאמרים"), ("/contact", "יצירת קשר")]
 # כל תמונה פעם אחת בלבד בכל האתר (בית: kety-folder, brand-mind, kety-920)
 BANNER = {"about.html": ("kety-about", "קטי שגב כותבת על לוח"), "cure-teens.html": ("curemindset-teens", "איור של בני נוער בלמידה"),
