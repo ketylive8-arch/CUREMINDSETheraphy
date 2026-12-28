@@ -873,6 +873,8 @@ cnt.textContent=f?('מוצגים '+n+' מאמרים בנושא '+f):'';});})();<
             h2 = re.sub(r"/site\.css(\?v=[0-9a-z]+)?", "/site.css?v=" + CSSV, h)
             if h2 != h:
                 open(f, "w", encoding="utf-8").write(h2)
+    import template
+    template.run(ROOT)
     import seo
     seo.run(ROOT)
     print("נבנו דפים")

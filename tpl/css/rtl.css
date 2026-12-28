@@ -31,3 +31,32 @@ a{color:#7a5c22}a:hover{color:#5a431a}
 .hero-wrap .slider-text .text{text-align:right!important}
 @media(max-width:767px){.hero-wrap .slider-item{background-size:100% auto!important;background-position:center top!important;padding-top:330px}
 .hero-wrap .slider-item .overlay{background:linear-gradient(to bottom,rgba(250,248,243,0) 250px,#FAF8F3 332px)!important}}
+.topbar{background:#ECE7DB;font-size:13px;padding:6px 0}.topbar a,.topbar span{color:#26221D}
+.ftco_navbar{position:relative;top:0}.navbar-brand{margin-left:12px}
+.btn.book{padding:10px 16px;font-size:14px;white-space:nowrap}
+.ftco-navbar-light .navbar-nav>.nav-item>.nav-link{font-size:13px;padding:20px 8px;white-space:nowrap}
+.ftco-navbar-light .navbar-nav>.nav-item>.nav-link[aria-current=page]{color:#8A6420!important}
+@media(max-width:1199px){.navbar-nav .nav-link{padding:10px 0!important}.btn.book{margin-right:auto;margin-left:8px}}
+@media(max-width:380px){.btn.book{font-size:12px;padding:8px 10px}}
+.lead2{margin:0}
+.ftco-section{padding:56px 0}
+.page-banner{background:#ECE7DB;padding:48px 0}.page-banner h1{font-size:34px;line-height:1.25;color:#26221D;font-weight:700}.page-banner p{font-size:16px;color:#26221D}
+.banner-img{max-height:420px;width:100%;object-fit:cover;object-position:center 20%}.banner-img.art{object-fit:contain}
+.portrait{max-height:520px;object-fit:cover}
+main h2{font-size:24px;color:#26221D;font-weight:700}main h3{font-size:18px;color:#26221D}
+.heading-section.text-center h2{margin-bottom:0}
+main p,main li{line-height:1.8}
+.art3{border-top:2px solid #C29A4B;padding-top:14px;margin-bottom:20px}.art3 .heading{font-size:17px}.art3 a{color:#26221D}
+.services-2 h3{font-size:17px}
+.pq{font-size:24px;color:#26221D;font-weight:700;border:0;text-align:center}
+.local-links{line-height:2}
+.btn-ghost,.btn.ghost{background:transparent;border:1px solid #C29A4B;color:#6F5320}
+.btn{border-radius:4px}
+@media(max-width:767px){.page-banner{padding:28px 0}.page-banner h1{font-size:26px}.page-banner .col-md-5{order:-1;margin-bottom:16px}.banner-img{max-height:260px}.ftco-section{padding:38px 0}}
+.links-line,.wrap.related{list-style:none;padding:0;text-align:center}.links-line li{margin-bottom:6px}
+.wrap.related{padding:20px 15px}.wrap.related a{margin:0 8px}
+main img{max-width:100%}
+.col-md-7 .steps{display:block}.col-md-7 .steps>*{margin-bottom:8px}
+.hero-wrap .slider-text .text p.lead2{color:#26221D}
+.col-md-7 .cols-grid.n4{display:block}.col-md-7 .cols-grid.n4>*{margin-bottom:10px}
+main form.lead-form{margin:0 auto}main form.lead-form .btn{background:#C29A4B;border-color:#C29A4B;color:#26221D;justify-self:start;padding:10px 36px;font-weight:700}

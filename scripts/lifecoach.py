@@ -215,6 +215,7 @@ def arrange(html, rel):
         return None
     add(body, "lc")
     one_button(s, main)
+    no_call_pitch(s, main)
     headlines(s, main, rel)
     for x in main.select(".crumbs"):
         for t in x.find_all(string=lambda t: "←" in t):
@@ -308,6 +309,73 @@ def arrange(html, rel):
         else:
             add(sec, "narrow")
     return str(s)
+
+
+# הנחיית קטי 25.12: להוריד את המשפטים על "שיחה של 20 דקות" ועל לחיצה על כפתור. רק אותם.
+CALL = re.compile(r"20 דקות|אחרי הלחיצה|לוחץ על הכפתור|לחיצה על הכפתור|בלחיצה אחת")
+KEEP = re.compile(r"מחיר|מספר המפגשים|המסלול נקבע|עם ההורים")  # משפטים עם מידע: מוריד רק את "20 דקות"
+MINUTES = [(r"\s*וייעוץ ראשון של 20 דקות", " וייעוץ ראשון"), (r",? ואורכה 20 דקות", ""), (r"\s+(קצרה )?של 20 דקות", "")]
+
+
+def clean(markup):
+    """מסיר משפטים על השיחה מתוך טקסט או HTML של פסקה."""
+    if not CALL.search(markup):
+        return markup
+    out = []
+    for part in re.split(r"(?<=[.!?])\s+", markup.strip()):
+        plain = re.sub(r"<[^>]+>", "", part)
+        if CALL.search(plain):
+            if not KEEP.search(plain):
+                continue
+            for x, y in MINUTES:
+                part = re.sub(x, y, part)
+        out.append(part)
+    return " ".join(out)
+
+
+def no_call_pitch(s, main):
+    for d in main.find_all("details"):
+        if d.summary and CALL.search(d.summary.get_text()):
+            d.decompose()
+    for h in main.find_all(["h2", "h3"]):
+        if h.string and "20 דקות" in h.string:
+            h.string = re.sub(r"\s+(קצרה )?של 20 דקות", "", h.string)
+    for x in main.select("section.band"):
+        if CALL.search(x.get_text()):
+            x.decompose()
+    for el in main.find_all(["p", "li", "span"]):
+        if el.decomposed or el.find(["p", "li", "ul", "details", "input", "span"]):
+            continue
+        old = el.decode_contents()
+        new = clean(old)
+        if new != old:
+            el.clear()
+            el.append(BeautifulSoup(new, "html.parser"))
+            if not el.get_text(strip=True):
+                el.decompose()
+    for sec in main.find_all("section", class_="sec"):  # כותרת שנשארה בלי תוכן
+        h2 = sec.find("h2")
+        if h2 and len(sec.get_text(strip=True)) == len(h2.get_text(strip=True)) and not sec.select_one("form, img, iframe, audio"):
+            sec.decompose()
+    for m in s.find_all("meta"):
+        if m.get("content") and (m.get("property") or m.get("name") or "").endswith(("description", "title")):
+            m["content"] = clean(m["content"])
+    if s.title and s.title.string:
+        for x, y in MINUTES:
+            s.title.string = re.sub(x, y, s.title.string)
+    for sc in s.find_all("script", type="application/ld+json"):
+        data = json.loads(sc.string)
+        if data.get("@type") == "FAQPage":
+            data["mainEntity"] = [q for q in data["mainEntity"] if not CALL.search(q["name"])]
+            for q in data["mainEntity"]:
+                q["acceptedAnswer"]["text"] = clean(q["acceptedAnswer"]["text"])
+        elif data.get("@type") == "BreadcrumbList":
+            for it in data["itemListElement"]:
+                for x, y in MINUTES:
+                    it["name"] = re.sub(x, y, it["name"])
+        elif "description" in data:
+            data["description"] = clean(data["description"])
+        sc.string = json.dumps(data, ensure_ascii=False)
 
 
 def run(root):

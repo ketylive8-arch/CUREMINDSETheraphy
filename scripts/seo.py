@@ -12,7 +12,7 @@ def pages(root):
     for pat in ("*.html", "programs/*.html", "articles/*.html", "*/index.html"):
         for path in sorted(glob.glob(os.path.join(root, pat))):
             h = open(path, encoding="utf-8").read()
-            if 'class="hdr"' in h and not re.search(r'name="robots"[^>]*noindex|content="noindex[^>]*name="robots"', h):
+            if re.search(r'class="(tplhdr|hdr)"', h) and not re.search(r'name="robots"[^>]*noindex|content="noindex[^>]*name="robots"', h):
                 yield path, os.path.relpath(path, root), h
 
 
@@ -33,7 +33,7 @@ def shorten(text):
             break
         out = (out + " " + part).strip()
     if len(out) < 70:
-        out = text[:MAX_DESC].rsplit(" ", 1)[0].rstrip(",:;·-") + "…"
+        out = text[:MAX_DESC].rsplit(",", 1)[0].rstrip(" ,:;·-") + "."
     return out
 
 
