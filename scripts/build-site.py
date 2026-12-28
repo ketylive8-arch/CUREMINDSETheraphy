@@ -257,6 +257,15 @@ def _old_section(file, needle):
     return ""
 
 
+# כותרות לגוגל מסוכן ה-SEO (קטי אישרה: "תתקן הכל", 17.12 ו-28.12.2026)
+SEO_TITLES = {"/teens": "ליווי רגשי לבני נוער עם חרדה בקריות, חיפה ובזום | קטי שגב"}
+FIRST_AID_LINK = '<p><a href="/first-aid">תרגול הרגעה חינמי של שבע דקות ←</a></p>'
+SEO_EXTRA_END = {
+    "/teens": '<section class="sec"><div class="wrap"><h2>להורים</h2><div class="txt"><p>אם אתם רואים אצל בן או בת הנוער חרדה, הסתגרות או מתח לפני בחינות, אפשר להתחיל בשיחת היכרות איתי. אני מלווה בקריית מוצקין ובקריית חיים, ובזום לכל הארץ.</p>' + FIRST_AID_LINK + '</div></div></section>',
+    "/programs/anxiety": '<section class="sec"><div class="wrap"><h2>לתרגל כבר עכשיו</h2><div class="txt">' + FIRST_AID_LINK + '</div></div></section>',
+    "/first-aid": '<section class="sec"><div class="wrap"><h2>שתי נשימות שאפשר לתרגל לבד</h2><div class="txt"><p><strong>נשימת קופסה:</strong> שואפים דרך האף בספירה של 4, עוצרים 4, נושפים 4 ועוצרים שוב 4. חוזרים על זה כמה סבבים.</p><p><strong>נשימת 4-7-8:</strong> שואפים בספירה של 4, עוצרים 7 ונושפים לאט בספירה של 8. אם העצירה לא נוחה, מקצרים אותה.</p><p>אלה כלים לתרגול עצמי. הם לא טיפול ולא מחליפים פנייה לעזרה כשצריך.</p></div></div></section>',
+}
+
 PKG_PAGES = [
     # (קובץ, נתיב, קובץ פלט, תמונה, alt)
     ("01-דף-בית.md", "/", "index.html", "/images/kety-920.jpg", "קטי שגב, מנטורית לריפוי רגשי NLP ומפתחת שיטת CureMindset"),
@@ -286,7 +295,7 @@ def import_package():
             i = body.index("</section>") + len("</section>")
             body = body[:i] + extra_after_hero + body[i:]
         body += extra_end + note()
-        title = PI.deage(PI.clean_words(seo["title"])) or h1
+        title = SEO_TITLES.get(path) or PI.deage(PI.clean_words(seo["title"])) or h1
         desc = PI.clean_words(seo["meta"])
         desc = re.sub(r"מחיר\s*350\s*ש[\"״']ח\s*מ[־-]?1\.1\.2027", "מחיר", desc)
         title = re.sub(r"350\s*ש[\"״']ח", "", title)
@@ -319,7 +328,7 @@ def import_package():
             end = ('<section class="sec"><div class="wrap"><h2>דוגמה להשמעה</h2><div class="txt"><p>תרגול בוקר בקולי. אפשר ללחוץ ולהאזין עכשיו.</p></div>'
                    '<audio controls preload="none" style="width:100%;max-width:520px;margin-top:8px"><source src="/audio/morning-meditation.m4a" type="audio/mp4"></audio></div></section>' + listen
                    + '<section class="sec"><div class="wrap"><h2>לתרגל עכשיו</h2><div class="txt"><p><a href="/practice">תרגול מודרך</a> · <a href="/first-aid">עזרה ראשונה לחרדה</a></p></div></div></section>')
-        put(path, out, seo, md, photo, alt, after, end)
+        put(path, out, seo, md, photo, alt, after, end + SEO_EXTRA_END.get(path, ""))
     # קבצי 17: אונליין וקריות
     t17 = PI.read("17-אונליין-קריות-וחיפה-מפת-מיזוג.md")
     parts = re.split(r"^## תוכן מלא להדבקה — ", t17, flags=re.M)
@@ -637,8 +646,8 @@ def build():
     body = '<script>if(/embed/.test(location.search))document.documentElement.className+=" embed"</script>' + body
     body += '<script src="/practice.js" defer></script>'
     body += note(" אם הכאב חדש, חריף או לא מוסבר, יש לפנות לרופא.") + related([("/progress", "מדד חוסן והתקדמות"), ("/today", "הליווי הדיגיטלי"), ("/contact", "צור קשר")])
-    page("/practice", "practice.html", "תרגול מודרך: כפתור חירום, Somatic Tracking ותהליך להרגעת כאב | CureMindset",
-         "כלי תרגול מודרך בעברית: כפתור חירום, נשימה, התבוננות בתחושה ותהליך להרגעת כאב. התשובות נשארות במכשיר שלך.", body)
+    page("/practice", "practice.html", "תרגול מודרך להרגעת חרדה וכאב: נשימה וכפתור חירום | CureMindset",
+         "כלי תרגול מודרך בעברית להרגעת חרדה וכאב: כפתור חירום, נשימה והתבוננות בתחושה. התשובות נשארות במכשיר שלך.", body)
 
     # ---------- מדד חוסן והתקדמות ----------
     body = hero("מדד חוסן והתקדמות אישי", "השיקוף של התהליך שלך: מה הצלחת, איפה עדיין יש עומס, ומה הצעד הבא. מחושב מהתרגולים והמדידות שלך בלבד.", extra_btns='<div class="btns"><a class="btn" href="/practice#check">לבדיקה מהירה</a></div>')
