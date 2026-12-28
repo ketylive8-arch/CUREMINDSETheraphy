@@ -1,0 +1,33 @@
+@font-face{font-family:H;font-weight:400;src:url(/fonts/heebo-hebrew-400-normal.woff2) format('woff2')}@font-face{font-family:H;font-weight:500;src:url(/fonts/heebo-hebrew-500-normal.woff2) format('woff2')}@font-face{font-family:H;font-weight:600;src:url(/fonts/heebo-hebrew-600-normal.woff2) format('woff2')}@font-face{font-family:H;font-weight:700;src:url(/fonts/heebo-hebrew-700-normal.woff2) format('woff2')}@font-face{font-family:H;font-weight:800;src:url(/fonts/heebo-hebrew-800-normal.woff2) format('woff2')}
+body,h1,h2,h3,h4,.btn,.nav-link,.navbar-brand{font-family:H,"Heebo",sans-serif!important}
+body{direction:rtl;text-align:right;color:#4b453c;font-size:15px}
+a{color:#7a5c22}a:hover{color:#5a431a}
+.wrap{background:#ECE7DB}.wrap .phone,.wrap .phone a{color:#26221D}
+.ftco_navbar{background:#FAF8F3!important}.navbar-brand{color:#26221D!important}.navbar-brand span{color:#8A6420!important}
+.ftco-navbar-light .navbar-nav>.nav-item>.nav-link{color:#26221D!important;text-transform:none;letter-spacing:0;font-size:14px;padding:22px 12px}
+.navbar-toggler{color:#26221D!important;border:0}
+.hero-wrap,.hero-wrap .slider-item{height:520px}
+.slider-item{background-size:cover;background-position:left 30%}
+.hero-wrap .slider-item .overlay{background:linear-gradient(to right,rgba(250,248,243,0) 30%,#FAF8F3 68%);opacity:1}
+.slider-text{height:520px}.slider-text h1{color:#26221D;font-size:40px;line-height:1.2}.slider-text h2{color:#8A6420;text-transform:none;letter-spacing:0;font-size:15px}
+.btn.btn-primary{background:#C29A4B!important;border-color:#C29A4B!important;color:#26221D!important;text-transform:none;letter-spacing:0;font-size:15px;font-weight:700}
+.lead2{font-size:18px;color:#26221D}
+.heading-section h2{font-size:27px;color:#26221D}.heading-section .subheading{color:#8A6420;text-transform:none;letter-spacing:0;font-size:13px}
+.services .icon,.services-2 .icon{background:#ECE7DB!important}.services .icon span,.services-2 .icon span{color:#8A6420!important}
+.services .heading{font-size:18px}.services .heading a{color:#26221D}
+.services-2 .tx{padding-right:18px}.services-2 h4{font-size:17px;color:#26221D}
+.bg-light{background:#F2EEE5!important}
+.img-video{min-height:380px;background-size:cover;background-position:center}
+.testimony-section{background:#ECE7DB!important}.testimony-section .overlay{display:none}
+.voice audio{width:100%;max-width:460px}.links{margin-top:18px}.media-link{display:inline-block;margin:0 12px;padding:10px 0;font-weight:700}
+.blog-entry .block-20{display:block;height:220px;background-size:cover;background-position:center}.blog-entry .heading{font-size:17px}.blog-entry .heading a{color:#26221D}
+.q{font-size:26px;color:#26221D;font-weight:700}
+.footer{background:#ECE7DB!important;color:#4b453c!important;padding:48px 0 24px}.footer p,.footer a{color:#4b453c}.footer a{text-decoration:underline}.footer .footer-heading{color:#26221D!important;font-size:16px}.copyright{font-size:12px}
+@media(max-width:991px){.navbar-nav .nav-link{padding:8px 0!important}}
+@media(max-width:767px){.hero-wrap,.hero-wrap .slider-item{height:auto}.slider-item{background-position:center 20%;padding-top:320px;background-size:cover}.hero-wrap .slider-item .overlay{background:linear-gradient(to bottom,rgba(250,248,243,0) 220px,#FAF8F3 320px)}.slider-text{height:auto;padding:0 0 28px}.slider-text h1{font-size:28px}.intro .text-left{margin-top:14px;text-align:right!important}}
+.hero-wrap .slider-item{background-color:#FAF8F3;background-size:50% auto!important;background-repeat:no-repeat;background-position:left 22%!important}
+.hero-wrap .slider-item .overlay{background:linear-gradient(to right,rgba(250,248,243,0) 36%,#FAF8F3 50%)!important}
+.hero-wrap .slider-text h1{color:#26221D!important}.hero-wrap .slider-text h2{color:#8A6420!important}
+.hero-wrap .slider-text .text{text-align:right!important}
+@media(max-width:767px){.hero-wrap .slider-item{background-size:100% auto!important;background-position:center top!important;padding-top:330px}
+.hero-wrap .slider-item .overlay{background:linear-gradient(to bottom,rgba(250,248,243,0) 250px,#FAF8F3 332px)!important}}
