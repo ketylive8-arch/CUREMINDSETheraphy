@@ -60,3 +60,78 @@ main img{max-width:100%}
 .hero-wrap .slider-text .text p.lead2{color:#26221D}
 .col-md-7 .cols-grid.n4{display:block}.col-md-7 .cols-grid.n4>*{margin-bottom:10px}
 main form.lead-form{margin:0 auto}main form.lead-form .btn{background:#C29A4B;border-color:#C29A4B;color:#26221D;justify-self:start;padding:10px 36px;font-weight:700}
+
+/* ===== 29.12.2026 — הערות קטי: לבן וזהב, בננה לפסקאות הצבעוניות, תפריט, שוליים, תוכניות, האזנה ===== */
+:root{--banana:#FBF2CF;--pink:#C98B86;--gold:#C29A4B;--gold-deep:#6F5320}
+body.tpl{background:#fff}
+.topbar{display:none!important}
+.tplhdr .navbar.bg-light,.ftco-navbar-light{background:#fff!important;box-shadow:0 1px 0 #EFE6CF}
+.navbar-brand{padding:6px 0;margin-left:16px}
+.navbar-brand .brand-logo{height:72px;width:auto;display:block;mix-blend-mode:multiply}
+.ftco-navbar-light .navbar-nav>.nav-item>.nav-link{font-size:17px!important;font-weight:600;padding:24px 14px!important}
+.ftco-navbar-light .navbar-nav>.nav-item>.nav-link:hover,.ftco-navbar-light .navbar-nav>.nav-item>.nav-link:focus-visible{color:#26221D!important}
+.ftco-navbar-light .navbar-nav>.nav-item>.nav-link:hover:before,.ftco-navbar-light .navbar-nav>.nav-item>.nav-link:focus-visible:before{background-color:var(--pink)!important}
+.ftco-navbar-light .navbar-nav>.nav-item>.nav-link[aria-current=page]{box-shadow:inset 0 -3px 0 var(--gold)}
+.ftco-navbar-light .dropdown-item:hover{background:var(--pink)!important;color:#26221D!important}
+@media(max-width:1199px){.ftco-navbar-light .navbar-nav>.nav-item>.nav-link{padding:12px 4px!important;font-size:18px!important}.navbar-brand .brand-logo{height:52px}}
+/* פסקאות צבעוניות: בננה במקום אפור-בז' */
+section.ftco-section.bg-light,.page-banner{background:var(--banana)!important}
+/* עימוד מצומצם ושוליים בכל הדפים */
+.ftco-section{padding:clamp(40px,6vw,72px) 0!important}
+.container{padding-inline:clamp(18px,4vw,32px)}
+.heading-section.mb-4{margin-bottom:1.2rem!important}
+main p,main li{max-width:72ch}
+main .text-center p,main p.text-center{margin-inline:auto}
+img{max-width:100%;height:auto}
+a:focus-visible,button:focus-visible,summary:focus-visible,audio:focus-visible{outline:3px solid var(--gold-deep);outline-offset:3px;border-radius:4px}
+/* אודות */
+.name-kicker{font-weight:700;color:var(--gold-deep);letter-spacing:.02em;margin:0 0 .4rem;font-size:1.05rem}
+.who-note{background:#fff;border-inline-start:4px solid var(--gold);padding:14px 18px;border-radius:8px;margin:0 auto 1.2rem}
+/* תוכניות: קוביות עם תמונה */
+.prog-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.prog-card{display:flex;flex-direction:column;background:#fff;border:1px solid #EFE6CF;border-radius:14px;overflow:hidden;text-decoration:none!important;color:#26221D;box-shadow:0 14px 34px -22px rgba(111,83,32,.45);transition:transform .2s,box-shadow .2s}
+.prog-card:hover{transform:translateY(-4px);box-shadow:0 22px 44px -22px rgba(111,83,32,.6)}
+.prog-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.pc-body{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px}
+.pc-body b{font-size:1.15rem}
+.pc-body span{color:#51493F}
+.pc-body .pc-more{color:var(--gold-deep);font-weight:700;margin-top:auto}
+@media(max-width:991px){.prog-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:575px){.prog-cards{grid-template-columns:1fr}}
+/* נושאים: מלבנים פרוסים */
+.topic-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.topic-tiles>details.fold{background:#fff;border:1px solid #EFE6CF!important;border-radius:12px;padding:0 18px!important}
+.topic-tiles>details.fold>summary{min-height:58px;display:flex;align-items:center;font-weight:700;font-size:1.05rem;cursor:pointer;list-style:none}
+.topic-tiles>details.fold>summary::-webkit-details-marker{display:none}
+.topic-tiles>details.fold>summary::after{content:"+";margin-inline-start:auto;font-size:1.4rem;color:var(--gold-deep)}
+.topic-tiles>details[open].fold>summary::after{content:"–"}
+.topic-tiles>details[open]{grid-column:1/-1}
+@media(max-width:767px){.topic-tiles{grid-template-columns:1fr}}
+.faq .faq-a p{margin:0 0 .8em}
+.faq .faq-a .txt>p:first-child{margin-top:0}
+.parents-note p{background:#fff;border-radius:12px;padding:18px 20px;border:1px solid #EFE6CF}
+/* להאזין לקטי: כרטיס תלת-ממדי */
+.listen-sec{background:linear-gradient(180deg,#fff 0%,var(--banana) 100%)!important}
+.listen-card{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(20px,4vw,48px);align-items:center;max-width:980px;margin:0 auto;padding:clamp(24px,4vw,44px);border-radius:24px;
+  background:linear-gradient(135deg,#FFFDF6 0%,#F8E7B5 55%,#E9C77E 100%);box-shadow:0 30px 60px -30px rgba(111,83,32,.55),0 8px 18px -10px rgba(111,83,32,.35),inset 0 1px 0 #fff;border:1px solid #F1DFA9;transform:perspective(1200px) rotateX(1.5deg)}
+.lc-kicker{display:inline-block;background:#fff;color:var(--gold-deep);font-weight:700;font-size:.85rem;padding:4px 12px;border-radius:99px;box-shadow:0 4px 10px -6px rgba(111,83,32,.5)}
+.listen-card h2{margin:.5rem 0 .4rem;font-size:clamp(1.6rem,3vw,2.2rem)}
+.listen-card p{color:#3A332A}
+.lc-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.lc-links a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:99px;background:#fff;color:#26221D!important;font-weight:600;text-decoration:none!important;box-shadow:0 6px 14px -8px rgba(111,83,32,.55)}
+.lc-links a svg{width:18px;height:18px;fill:var(--gold-deep)}
+.lc-links a:hover{background:var(--pink);color:#26221D!important}
+.lc-player{display:flex;flex-direction:column;align-items:center;gap:16px}
+.lc-disc{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 8%,#E7C574 9% 35%,#C29A4B 36% 70%,#8A6420 71%);box-shadow:0 18px 30px -12px rgba(111,83,32,.7),inset 0 -6px 14px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}
+.lc-disc span{width:34px;height:34px;border-radius:50%;background:#FFFDF6;box-shadow:inset 0 2px 6px rgba(0,0,0,.2)}
+.lc-player audio{width:100%;max-width:300px}
+@media(prefers-reduced-motion:no-preference){.listen-card:hover .lc-disc{animation:lcspin 6s linear infinite}}
+@keyframes lcspin{to{transform:rotate(360deg)}}
+@media(max-width:767px){.listen-card{grid-template-columns:1fr;transform:none;text-align:center}.lc-links{justify-content:center}}
+/* כלים דיגיטליים: תרגול + מאמר מתאים */
+.pr-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pr-tile{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #EFE6CF;border-radius:14px;padding:18px;box-shadow:0 12px 28px -22px rgba(111,83,32,.5)}
+.pr-tile b{font-size:1.1rem}
+.pr-go{align-self:flex-start;background:var(--gold);color:#fff!important;padding:8px 16px;border-radius:8px;font-weight:700;text-decoration:none!important}
+.pr-read{color:var(--gold-deep)!important;font-weight:600;margin-top:auto}
+@media(max-width:767px){.pr-tiles{grid-template-columns:1fr}}
