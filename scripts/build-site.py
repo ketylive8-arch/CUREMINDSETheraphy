@@ -884,6 +884,8 @@ cnt.textContent=f?('מוצגים '+n+' מאמרים בנושא '+f):'';});})();<
                 open(f, "w", encoding="utf-8").write(h2)
     import template
     template.run(ROOT)
+    import pages2912
+    pages2912.run(ROOT)
     import seo
     seo.run(ROOT)
     print("נבנו דפים")

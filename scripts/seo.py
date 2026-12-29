@@ -4,7 +4,7 @@ import glob, html, json, os, re
 
 SITE = "https://www.ketysegev.com"
 AI_BOTS = ["GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended"]
-MAX_DESC = 165
+MAX_DESC = 200  # התיאורים במדריך 29.12 מועתקים כלשונם
 MAX_LOCAL_TITLE = 60
 
 
