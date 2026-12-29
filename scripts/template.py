@@ -244,8 +244,14 @@ def run(root):
 
 
 # ---------- 29.12.2026: הערות קטי — תוכניות כקוביות, נושאים כמלבנים, שאלות ותשובות, להורים, אודות, כלים קוליים ----------
-CARD_IMG = {"/adults": "brand-transformation", "/teens": "curemindset-teens", "/programs/anxiety": "brand-mind",
-            "/programs/self-confidence": "kety-personal-candid", "/programs/fears": "kety-digital", "/procrastination": "kety-640"}
+# תמונות אווירה (Unsplash, רישיון חופשי), מותאמות לנושא של כל תוכנית (קטי, 29.12)
+U = "https://images.unsplash.com/photo-{}?w=800&h=500&fit=crop&auto=format&q=72"
+CARD_IMG = {"/adults": U.format("1505762924203-b085ebd0c5ee"),            # אישה נשענת על דלת ומביטה החוצה
+            "/teens": U.format("1774840966345-3d61b22c0cd0"),             # אמא ובת הולכות בחוף בשקיעה
+            "/programs/anxiety": U.format("1439405326854-014607f694d7"),  # מים שקטים בשעת זהב
+            "/programs/self-confidence": U.format("1613492636024-9430710a84d4"),  # צללית על סלע בשקיעה
+            "/programs/fears": U.format("1530224264768-7ff8c1789d79"),    # קרני אור בין העצים
+            "/procrastination": U.format("1688743477182-d8f5fdb98b76")}   # קפה ומחברת על שולחן
 CARDS = [("/adults", "צעירים ומבוגרים", "חרדה, השוואה, מחשבות בלופ וקושי להחליט."),
          ("/teens", "נוער, עם ההורים כשותפים", "ליווי מגיל 11, בשפה ובקצב שמתאימים לגיל."),
          ("/programs/anxiety", "חרדה ורוגע", "לזהות מה מפעיל את הגוף, להרגיע ולהתקדם בצעדים קטנים."),
@@ -300,7 +306,7 @@ def programs_layout(html):
     main = s.find("main")
     if main.select_one(".prog-cards"):
         return None
-    cards = "".join(f'<a class="prog-card" href="{u}"><img src="/images/{CARD_IMG[u]}.jpg" alt="" loading="lazy" width="400" height="260"><span class="pc-body"><b>{t}</b><span>{d}</span><span class="pc-more">רוצה לקרוא עוד ←</span></span></a>' for u, t, d in CARDS)
+    cards = "".join(f'<a class="prog-card" href="{u}"><img src="{CARD_IMG[u]}" alt="" loading="lazy" width="800" height="500"><span class="pc-body"><b>{t}</b><span>{d}</span><span class="pc-more">רוצה לקרוא עוד ←</span></span></a>' for u, t, d in CARDS)
     cards_sec = BeautifulSoup(f'<section class="ftco-section"><div class="container"><div class="heading-section text-center mb-4"><h2>התוכניות</h2></div><div class="prog-cards">{cards}</div></div></section>', "html.parser")
     topics = _sec(s, "נושאי תהליך מפורטים בתוך חמש התוכניות")
     if topics:
