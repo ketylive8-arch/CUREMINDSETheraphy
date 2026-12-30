@@ -190,11 +190,10 @@ def method():
 
 
 # ---------------------------------------------------------------- תוכניות
-CARD = [("/adults", "צעירים ומבוגרים", "חרדה, השוואה, מחשבות בלופ וקושי להחליט.", "brand-transformation"),
-        ("/teens", "נוער, עם ההורים כשותפים", "ליווי מגיל 11, בשפה ובקצב שמתאימים לגיל.", "curemindset-teens"),
-        (A, "חרדה ורוגע", "לזהות מה מפעיל את הגוף, להרגיע ולהתקדם בצעדים קטנים.", "brand-mind"),
-        (SC, "ביטחון עצמי ודימוי עצמי", "לעבוד על ביקורת עצמית והשוואה, ולבנות ביטחון שמחזיק.", "kety-about"),
-        ("/programs/fears", "פחדים", "לפרק פחד מסוים בצעדים מדורגים ולחזור לעשות את מה שנמנעתם ממנו.", "kety-digital")]
+def card_rows():
+    """חמש התוכניות, עם תמונות האווירה שכבר באתר (template.CARD_IMG)."""
+    from template import CARD_IMG, CARDS
+    return [(u, t, d, CARD_IMG[u]) for u, t, d in CARDS if u != "/procrastination"]
 
 
 def programs():
@@ -202,7 +201,7 @@ def programs():
              "תוכנית אישית של 5 עד 12 מפגשים ומעלה, פרונטלי בקריית מוצקין או בקריית חיים, או בזום. המסלול המדויק נבנה אחרי שיחת היכרות.")
     where = "".join(f"<li>{esc(T('programs', i))}</li>" for i in (46, 47, 48, 49, 50))
     m += sec(T("programs", 44).rstrip("?"), P("programs", 45) + f'<ul class="list">{where}</ul>')
-    cards = "".join(f'<a class="prog-card" href="{u}"><img src="/images/{img}.jpg" alt="" loading="lazy" width="400" height="260"><span class="pc-body"><b>{t}</b><span>{d}</span></span></a>' for u, t, d, img in CARD)
+    cards = "".join(f'<a class="prog-card" href="{u}"><img src="{img}" alt="" loading="lazy" width="800" height="500"><span class="pc-body"><b>{t}</b><span>{d}</span></span></a>' for u, t, d, img in card_rows())
     m += sec("התוכניות", f'<div class="prog-cards">{cards}</div>' + links(("/procrastination", "דחיינות: להבין את המנגנון ולחזור לתנועה")), True)
     m += sec("מה כלול בתוכנית אישית", UL("programs", 54, 55, 56, 57))
     icons = ["flaticon-stress", "flaticon-marriage", "flaticon-account", "flaticon-skills", "flaticon-goal", "flaticon-performance", "flaticon-event", "flaticon-crm"]
