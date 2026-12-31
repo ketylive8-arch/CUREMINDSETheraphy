@@ -172,3 +172,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,audio:focus-visible{o
 .prog-cards>.prog-card{flex:0 1 calc(33.333% - 16px)}
 @media(max-width:991px){.prog-cards>.prog-card{flex-basis:calc(50% - 12px)}}
 @media(max-width:575px){.prog-cards>.prog-card{flex-basis:100%}}
+
+/* ===== 31.12.2026 — קטי: בלי ריבועים ובלי כרטיסים, בשום דף ===== */
+.prog-card,.prog-card:hover,.pr-tile,.listen-card,.who-note,.parents-note p,.topic-tiles>details.fold{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.who-note,.parents-note p,.pr-tile,.listen-card{padding-inline:0!important}
+.listen-card{transform:none!important}
+.listen-sec{background:#fff!important}
+.prog-card{align-items:center;text-align:center;overflow:visible}
+.prog-card:hover{transform:none}
+.prog-card img{width:200px!important;height:200px!important;aspect-ratio:1;border-radius:50%;object-fit:cover}
+.prog-card:hover b{color:#6F5320;text-decoration:underline;text-decoration-color:#C29A4B}
+.pc-body{align-items:center;padding:14px 8px}

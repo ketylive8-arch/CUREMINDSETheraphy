@@ -6,7 +6,7 @@ from bs4 import BeautifulSoup
 
 import landing
 
-V = "20261229b"
+V = "20261231a"
 CAL = "https://calendly.com/ketysegev/meet-with-me"
 WA = "https://wa.me/972543032349"
 LINKS = [("https://www.youtube.com/@ketynlplive", "יוטיוב"), ("https://open.spotify.com/episode/3XMpL3GBhi9YQ2FVIZNXd3", "ספוטיפיי"),
