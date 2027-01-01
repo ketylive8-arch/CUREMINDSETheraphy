@@ -1,0 +1,34 @@
+/* Compass (MIT, Freeframe) בעברית: גופנים וכיוון. העיצוב עצמו מהטמפלייט. */
+@font-face{font-family:FR;font-weight:400;font-display:swap;src:url(fonts/frank-ruhl-libre-hebrew-400-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:FR;font-weight:500;font-display:swap;src:url(fonts/frank-ruhl-libre-hebrew-500-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:FR;font-weight:600;font-display:swap;src:url(fonts/frank-ruhl-libre-hebrew-600-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:FR;font-weight:400;font-display:swap;src:url(fonts/frank-ruhl-libre-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:H;font-weight:400;font-display:swap;src:url(/fonts/heebo-hebrew-400-normal.woff2) format('woff2')}
+@font-face{font-family:H;font-weight:600;font-display:swap;src:url(/fonts/heebo-hebrew-600-normal.woff2) format('woff2')}
+@font-face{font-family:H;font-weight:700;font-display:swap;src:url(/fonts/heebo-hebrew-700-normal.woff2) format('woff2')}
+:root{--font-sans:H,Heebo,system-ui,sans-serif;--font-serif:FR,'Frank Ruhl Libre',Georgia,serif;
+ --gold:#e9b949;--gold-deep:#3b4677;--ink:#1c2140;--muted:#5d564c;--line:#e7ded0;--bg:#fbf8f3;--stone2:#f4efe6;--stone3:#ece4d6}
+html{direction:rtl}
+.display,h1,h2,h3{letter-spacing:0!important}
+.accent-em{font-style:normal}
+.cmp-logo{height:3.6rem;width:auto;mix-blend-mode:multiply}
+.cmp-photo{border-radius:999px 999px 2rem 2rem;aspect-ratio:4/5;object-fit:cover;width:100%}
+.cmp-photo.art{object-fit:contain;border-radius:2rem;aspect-ratio:auto}
+.cmp-circle{width:11rem;height:11rem;border-radius:999px;object-fit:cover}
+.cmp-prose p{margin-top:1rem;line-height:1.8}.cmp-prose h2{margin-top:2.5rem;font-family:var(--font-serif);font-size:1.75rem}
+.cmp-prose h3{margin-top:1.5rem;font-family:var(--font-serif);font-size:1.3rem}
+.cmp-prose ul,.cmp-prose ol{margin-top:1rem;padding-inline-start:1.25rem;list-style:disc;line-height:1.8}.cmp-prose ol{list-style:decimal}
+.cmp-prose a:not(.btn){color:var(--gold-deep);text-decoration:underline;text-underline-offset:4px}
+.cmp-prose img{max-width:100%;height:auto;border-radius:1.5rem}
+.cmp-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.cmp-faq summary::-webkit-details-marker{display:none}.cmp-faq summary::after{content:"+";font-size:1.4rem}.cmp-faq details[open] summary::after{content:"–"}
+.cmp-sticky{display:none}
+@media(max-width:640px){.cmp-sticky{display:flex;position:fixed;inset-inline:4.75rem;bottom:.75rem;z-index:60;justify-content:center;padding-inline:.5rem;font-size:.9rem}body{padding-bottom:4.5rem}}
+main .lead-form{margin-inline:auto}
+/* הכלים הדיגיטליים: אותם כפתורים של הטמפלייט */
+main #practice .btn,main .pg .btn,main .lead-form .btn{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:0 1.5rem;border-radius:999px;background:#2b3258;color:#fff;font-weight:600;border:1px solid #2b3258;cursor:pointer}
+main #practice .btn.ghost,main .pg .btn.ghost{background:transparent;color:#1c2140;border-color:#d9cdb9}
+main .btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem}
+main #practice,main .pg{max-width:46rem;margin-inline:auto}
+main .related{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+main input[type=text],main input[type=tel],main input[type=email],main textarea,main select{width:100%;border:1px solid #d9cdb9;border-radius:.9rem;background:#fff;padding:.75rem 1rem;min-height:3rem}

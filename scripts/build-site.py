@@ -26,7 +26,7 @@ import package_import as PI
 NOINDEX = set()
 CRUMB_NAME = {}
 PAGES = []
-TODAY = "2026-12-23"
+TODAY = "2027-01-01"
 
 def esc(s):
     return html.escape(s, quote=True)
@@ -204,8 +204,15 @@ def page(path, file, title, desc, body, extra_ld=""):
     if path == "/about":
         extra_ld += ld(PERSON)
     if path in SERVICE_NAMES:
-        extra_ld += ld({"@context": "https://schema.org", "@type": "Service", "name": SERVICE_NAMES[path], "provider": {"@type": "Person", "name": "קטי שגב"},
-                        "areaServed": "IL", "serviceType": "ליווי רגשי ואימון מנטלי", "url": SITE + path})
+        extra_ld += ld({"@context": "https://schema.org", "@type": "Service", "name": SERVICE_NAMES[path], "provider": {"@type": "ProfessionalService", "name": "קטי שגב · CureMindset", "url": SITE + "/", "telephone": "+972-54-3032349",
+                                     "address": {"@type": "PostalAddress", "streetAddress": "מרכז דיאלוג, קק\"ל 5", "addressLocality": "קריית מוצקין", "addressCountry": "IL"}},
+                        "areaServed": [{"@type": "City", "name": c} for c in ("קריית מוצקין", "קריית ביאליק", "קריית ים", "קריית אתא", "קריית חיים", "חיפה")] + [{"@type": "Country", "name": "ישראל"}],
+                        "serviceType": "ליווי רגשי ואימון מנטלי", "url": SITE + path})
+    if path == "/first-aid":
+        extra_ld += ld({"@context": "https://schema.org", "@type": "WebPage", "name": "עזרה ראשונה לחרדה: תרגול הרגעה", "url": SITE + path, "inLanguage": "he",
+                        "isPartOf": {"@type": "WebSite", "name": "CureMindset · קטי שגב", "url": SITE + "/"},
+                        "author": {"@type": "Person", "name": "קטי שגב", "url": SITE + "/about"},
+                        "about": "תרגול הרגעה עצמי לחרדה: נשימת קופסה, נשימת 4-7-8 ותרגול מוקלט של שבע דקות"})
     rm = (gift_section() if path == "/anxiety" else "") + readmore(path)
     if rm:
         body = body.replace('<section class="band">', rm + '<section class="band">', 1) if '<section class="band">' in body else body + rm
@@ -258,8 +265,21 @@ def _old_section(file, needle):
 
 
 # כותרות לגוגל מסוכן ה-SEO (קטי אישרה: "תתקן הכל", 17.12 ו-28.12.2026)
-SEO_TITLES = {"/teens": "ליווי רגשי לבני נוער עם חרדה בקריות, חיפה ובזום | קטי שגב"}
+SEO_TITLES = {"/teens": "ליווי רגשי לבני נוער עם חרדה בקריות, חיפה ובזום | קטי שגב",
+              "/adults": "הכל מסודר חוץ מהראש | אימון רגשי למבוגרים — קטי שגב",
+              "/programs": "תוכניות אימון רגשי: חרדה, ביטחון עצמי ונוער | קטי שגב",
+              "/procrastination": "דחיינות: למה דוחים משימות ואיך חוזרים לתנועה | קטי שגב",
+              "/programs/fears": "התמודדות עם פחדים: סולם הדרגתי | קטי שגב"}
+_TEENS_LINK = '<p><a href="/teens">ליווי רגשי לבני נוער ולהוריהם, בקריות, בחיפה ובזום ←</a></p>'
+_RELATED = lambda *links: '<section class="sec"><div class="wrap"><h2>להמשך</h2><div class="txt">' + "".join(links) + '</div></div></section>'
 FIRST_AID_LINK = '<p><a href="/first-aid">תרגול הרגעה חינמי של שבע דקות ←</a></p>'
+SEO_EXTRA_ARTICLES = {
+    "/articles/emotional-therapist-teens-krayot": _RELATED(_TEENS_LINK, FIRST_AID_LINK),
+    "/articles/teen-exam-anxiety": _RELATED(FIRST_AID_LINK),
+    "/articles/teen-social-anxiety-parent-guide": _RELATED(FIRST_AID_LINK),
+    "/articles/anxiety-at-night": _RELATED(FIRST_AID_LINK),
+    "/articles/teen-closed-door": _RELATED(FIRST_AID_LINK),
+}
 SEO_EXTRA_END = {
     "/teens": '<section class="sec"><div class="wrap"><h2>להורים</h2><div class="txt"><p>אם אתם רואים אצל בן או בת הנוער חרדה, הסתגרות או מתח לפני בחינות, אפשר להתחיל בשיחת היכרות איתי. אני מלווה בקריית מוצקין ובקריית חיים, ובזום לכל הארץ.</p>' + FIRST_AID_LINK + '</div></div></section>',
     "/programs/anxiety": '<section class="sec"><div class="wrap"><h2>לתרגל כבר עכשיו</h2><div class="txt">' + FIRST_AID_LINK + '</div></div></section>',
@@ -348,6 +368,8 @@ def import_package():
 
 
 def build():
+    import compass
+    compass.restore(ROOT)
     # ---------- בית ----------
     inside = [("הרגע שלי", "כפתור לרגעי מתח וכאב: נשימה והתבוננות בתחושה, צעד אחרי צעד."), ("תהליך להרגעת כאב", "תהליך מודרך שמלווה אותך בשיחה, בקצב שלך."),
               ("Somatic Tracking", "תרגול קצר של התבוננות בתחושה בגוף, בלי להילחם בה."), ("בדיקה מהירה", "חמש מדידות קצרות שמראות איך זה משתנה."),
@@ -804,6 +826,7 @@ cnt.textContent=f?('מוצגים '+n+' מאמרים בנושא '+f):'';});})();<
         if a["faq"]:
             extra += ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": an}} for q, an in a["faq"]]})
+        body += SEO_EXTRA_ARTICLES.get(path, "")
         page(path, "articles/" + a["slug"] + ".html", a["title"], a["desc"], body, extra)
 
     # ---------- עזרה ראשונה לחרדה (תוכן מהעמוד שהועלה, בעיצוב האתר) ----------
@@ -886,6 +909,8 @@ cnt.textContent=f?('מוצגים '+n+' מאמרים בנושא '+f):'';});})();<
     template.run(ROOT)
     import pages2912
     pages2912.run(ROOT)
+    import compass
+    compass.run(ROOT)
     import seo
     seo.run(ROOT)
     print("נבנו דפים")

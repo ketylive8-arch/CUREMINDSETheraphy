@@ -12,7 +12,7 @@ def pages(root):
     for pat in ("*.html", "programs/*.html", "articles/*.html", "*/index.html"):
         for path in sorted(glob.glob(os.path.join(root, pat))):
             h = open(path, encoding="utf-8").read()
-            if re.search(r'class="(tplhdr|hdr)"', h) and not re.search(r'name="robots"[^>]*noindex|content="noindex[^>]*name="robots"', h):
+            if re.search(r'class="(tplhdr|hdr)"|class="cmphdr ', h) and not re.search(r'name="robots"[^>]*noindex|content="noindex[^>]*name="robots"', h):
                 yield path, os.path.relpath(path, root), h
 
 
