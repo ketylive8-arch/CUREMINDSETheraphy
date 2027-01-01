@@ -342,7 +342,8 @@ def import_package():
     seo14 = PI.seo_from(t14)
     slug = (seo14["slug"] or "/articles/successful-outside-noisy-inside").strip("/ ").split("/")[-1]
     os.makedirs(os.path.join(ROOT, "articles"), exist_ok=True)
-    put("/articles/" + slug, "articles/" + slug + ".html", seo14, PI.body_of(t14, "## תוכן מלא להדבקה באתר"))
+    put("/articles/" + slug, "articles/" + slug + ".html", seo14, PI.body_of(t14, "## תוכן מלא להדבקה באתר"),
+        extra_end='<section class="sec"><div class="wrap"><h2>לצעד הבא</h2><div class="txt"><p>להיכרות עם <a href="/">האתר של קטי שגב</a> ועם <a href="/programs">התוכניות</a>.</p></div></div></section>')
     new_paths += ["/online", "/procrastination", "/articles/" + slug]
     return new_paths
 
@@ -794,7 +795,7 @@ cnt.textContent=f?('מוצגים '+n+' מאמרים בנושא '+f):'';});})();<
         body += f'<section class="sec art"><div class="wrap"><p class="byline">מאת קטי שגב</p><nav class="toc" aria-label="תוכן העניינים"><h2>במאמר</h2><ol>{toc}</ol></nav><div class="txt">{a["body"]}</div></div></section>'
         faqh = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(an)}</p></details>" for q, an in a["faq"])
         body += f'<section class="sec"><div class="wrap"><h2>שאלות נפוצות</h2><div class="faq">{faqh}</div></div></section>'
-        body += f'<section class="sec"><div class="wrap"><h2>לצעד הבא</h2><p>רוצים להבין אם זה מתאים לכם? <a href="{a["program"][0]}">{esc(a["program"][1])}</a>, או שיחת היכרות קצרה.</p></div></section>'
+        body += f'<section class="sec"><div class="wrap"><h2>לצעד הבא</h2><p>רוצים להבין אם זה מתאים לכם? <a href="{a["program"][0]}">{esc(a["program"][1])}</a>, או שיחת היכרות קצרה.</p><p>להיכרות עם <a href="/">האתר של קטי שגב</a> ועם <a href="/programs">התוכניות</a>.</p></div></section>'
         body += cta() + note() + related([(a["program"][0], a["program"][1]), ("/articles", "כל המאמרים"), ("/programs", "תוכניות")])
         extra = ld({"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["desc"], "inLanguage": "he",
                     "datePublished": AD.PUB, "dateModified": TODAY, "mainEntityOfPage": SITE + path,
