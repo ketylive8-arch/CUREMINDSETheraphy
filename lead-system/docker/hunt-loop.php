@@ -15,7 +15,7 @@ $every = (int) (getenv('HUNT_EVERY_SEC') ?: 3600);
 $tick = (int) (getenv('MAIL_TICK_SEC') ?: 600);
 function say(string $m): void { fwrite(STDOUT, '[hunter] ' . date('Y-m-d H:i') . " $m\n"); fflush(STDOUT); }
 say('הטיימר עלה · מסד נתונים: ' . (str_starts_with((string) getenv('DB_DSN'), 'pgsql') || getenv('DATABASE_URL') ? 'Postgres (קבוע)' : 'SQLite זמני — נמחק בכל עדכון'));
-say('תיבת segevmkg: ' . (mail_ready() ? 'מחוברת' : 'לא מחוברת (חסרה סיסמת אפליקציה)') . ' · שליחה: ' . (mail_cfg()['approved'] ? 'מאושרת' : 'ממתינה לאישור של קטי') . ' · תקרה יומית: ' . mail_cfg()['cap']);
+say('תיבת segevmkg: ' . (mail_ready() ? 'מחוברת' : 'לא מחוברת (חסרה סיסמת אפליקציה)') . ' · שליחה: ' . (getenv('SEND_PAUSED') === '1' ? 'עצורה (SEND_PAUSED)' : 'רק לידים שאושרו במסך אישור שליחה: ' . (int) db()->query("SELECT COUNT(*) FROM leads WHERE status='new' AND send_ok IS NOT NULL")->fetchColumn()) . ' · תקרה יומית: ' . mail_cfg()['cap']);
 $first = getenv('HUNT_FIRST_DELAY_SEC');
 sleep($first === false ? 90 : (int) $first); // לתת לשרת לעלות קודם
 

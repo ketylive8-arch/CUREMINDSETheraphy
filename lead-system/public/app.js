@@ -67,7 +67,9 @@
 
   // ---------- Login / Register ----------
   function Login({ onLogin }) {
-    const [mode, setMode] = useState("login"); // "login" | "register" — open on login; new businesses tap register
+    const resetToken = (() => { try { return new URLSearchParams(window.location.search).get("reset") || ""; } catch (e) { return ""; } })();
+    const [mode, setMode] = useState(resetToken ? "reset" : "login"); // login | register | forgot | reset
+    const [info, setInfo] = useState("");
     const [name, setName] = useState("");
     const [business, setBusiness] = useState("");
     const [email, setEmail] = useState("");
@@ -79,8 +81,20 @@
     const reg = mode === "register";
     async function submit(e) {
       e.preventDefault();
-      setErr(""); setBusy(true);
+      setErr(""); setInfo(""); setBusy(true);
       try {
+        if (mode === "forgot") {
+          const r = await api("/password/forgot", { method: "POST", body: JSON.stringify({ email }) });
+          setInfo(r.mail_ready
+            ? "אם הכתובת רשומה אצלנו — נשלח אליה קישור לאיפוס (תקף לשעה). כדאי לבדוק גם בספאם."
+            : "שליחת מיילים עדיין לא מחוברת. כתבי למנהלת המערכת (ketyse@gmail.com) והיא תנפיק לך קוד כניסה חדש.");
+          setBusy(false); return;
+        }
+        if (mode === "reset") {
+          await api("/password/reset", { method: "POST", body: JSON.stringify({ token: resetToken, new: password }) });
+          try { window.history.replaceState({}, "", "/"); } catch (x) {}
+          setPassword(""); setMode("login"); setInfo("הסיסמה הוחלפה. אפשר להיכנס עם הסיסמה החדשה."); setBusy(false); return;
+        }
         const body = reg
           ? { name, email, password, business_name: business }
           : { email, password };
@@ -106,34 +120,37 @@
         <form class="login-card" onSubmit=${submit}>
           <div class="brand">
             <div class="logo"><img class="logo-img" src="/logo.svg" alt="Segev" /></div>
-            <h1>${reg ? "פתיחת חשבון לעסק" : "כניסה למערכת"}</h1>
-            <p>${reg ? "ממלאים פרטים ומתחילים לקבל לידים" : "ברוכים השבים"}</p>
+            <h1>${reg ? "פתיחת חשבון לעסק" : mode === "forgot" ? "שכחתי סיסמה" : mode === "reset" ? "בחירת סיסמה חדשה" : "כניסה למערכת"}</h1>
+            <p>${reg ? "ממלאים פרטים ומתחילים לקבל לידים" : mode === "forgot" ? "נשלח קישור לאיפוס למייל שלך" : mode === "reset" ? "לפחות 8 תווים" : "ברוכים השבים"}</p>
           </div>
           ${err && html`<div class="err">${err}</div>`}
+          ${info && html`<div class="notice">${info}</div>`}
           ${reg && html`<div class="field"><label>שם מלא</label>
             <input value=${name} onInput=${(e) => setName(e.target.value)} required /></div>`}
           ${reg && html`<div class="field"><label>שם העסק</label>
             <input value=${business} onInput=${(e) => setBusiness(e.target.value)} placeholder="לדוגמה: מלון X / חברת Y" /></div>`}
-          <div class="field">
+          ${mode !== "reset" && html`<div class="field">
             <label>אימייל</label>
             <input type="email" value=${email} onInput=${(e) => setEmail(e.target.value)} dir="ltr" required />
-          </div>
-          <div class="field">
-            <label>סיסמה</label>
+          </div>`}
+          ${mode !== "forgot" && html`<div class="field">
+            <label>${mode === "reset" ? "סיסמה חדשה" : "סיסמה"}</label>
             <div class="pw-wrap">
               <input type=${showPw ? "text" : "password"} value=${password} onInput=${(e) => setPassword(e.target.value)} required />
               <button type="button" class="pw-toggle" onClick=${() => setShowPw(!showPw)} title=${showPw ? "הסתר" : "הצג"}>${showPw ? "הסתר" : "הצג"}</button>
             </div>
-          </div>
-          ${!reg && html`<div class="login-row">
+          </div>`}
+          ${mode === "login" && html`<div class="login-row">
             <label class="switchrow" style=${{ fontSize: "13px" }}>
               <input type="checkbox" checked=${remember} onChange=${(e) => setRemember(e.target.checked)} /> זכור אותי
             </label>
-            <a href="#" onClick=${(e) => { e.preventDefault(); setErr("לאיפוס סיסמה פנו למנהל המערכת: ketyse@gmail.com"); }}>שכחתי סיסמה</a>
+            <a href="#" onClick=${(e) => { e.preventDefault(); setErr(""); setInfo(""); setMode("forgot"); }}>שכחתי סיסמה</a>
           </div>`}
-          <button class="btn block" disabled=${busy}>${busy ? "רגע…" : (reg ? "הרשמה והתחלה →" : "כניסה")}</button>
+          <button class="btn block" disabled=${busy}>${busy ? "רגע…" : (reg ? "הרשמה והתחלה →" : mode === "forgot" ? "שליחת קישור לאיפוס" : mode === "reset" ? "שמירת הסיסמה החדשה" : "כניסה")}</button>
           <div class="hint">
-            ${reg
+            ${mode === "forgot" || mode === "reset"
+              ? html`<a href="#" onClick=${(e) => { e.preventDefault(); setErr(""); setInfo(""); setMode("login"); }}>חזרה לכניסה</a>`
+              : reg
               ? html`כבר יש לכם חשבון? <a href="#" onClick=${(e) => { e.preventDefault(); setErr(""); setMode("login"); }}>כניסה</a>`
               : html`עסק חדש? <a href="#" onClick=${(e) => { e.preventDefault(); setErr(""); setMode("register"); }}>פתיחת חשבון וקבלת לידים</a>`}
           </div>
@@ -298,12 +315,17 @@
     const [status, setStatus] = useState("all");
     const [q, setQ] = useState("");
     const [adding, setAdding] = useState(false);
-    const load = useCallback(async () => {
+    const [page, setPage] = useState(0);
+    const [total, setTotal] = useState(0);
+    const PAGE = 50;
+    const load = useCallback(async (p) => {
+      const pg = typeof p === "number" ? p : page;
       setLeads(null);
-      const r = await api("/leads?status=" + encodeURIComponent(status) + "&q=" + encodeURIComponent(q));
-      setLeads(r.leads);
-    }, [status, q]);
-    useEffect(() => { load(); }, [status]);
+      const r = await api("/leads?status=" + encodeURIComponent(status) + "&q=" + encodeURIComponent(q) + "&limit=" + PAGE + "&offset=" + (pg * PAGE));
+      setLeads(r.leads); setTotal(r.total);
+    }, [status, q, page]);
+    useEffect(() => { setPage(0); load(0); }, [status]);
+    function goPage(p) { setPage(p); load(p); window.scrollTo({ top: 0, behavior: "smooth" }); }
     const filters = [["all", "הכל"], ["new", "לא נשלחו"], ["sent", "נשלחו"], ["no_reply", "ללא מענה"], ["replied", "ענו"], ["bounced", "חזרו"]];
 
     async function act(lead, kind) {
@@ -314,15 +336,15 @@
       <div class="card">
         <div class="head"><h2>מרכז לידים</h2>
           <div style=${{ display: "flex", gap: "8px", alignItems: "center" }}>
-            <span class="muted">${leads ? (leads.length + (status === "new" ? " לידים שלא נשלחו" : " רשומות")) : ""}</span>
+            <span class="muted">${leads ? (total + (status === "new" ? " לידים שלא נשלחו" : " רשומות")) : ""}</span>
             <button class="btn sm" onClick=${() => setAdding(true)}>➕ ליד חדש</button>
             <button class="btn sm ghost" onClick=${() => exportLeadsCsv(status, q)} title="ייצוא הרשימה הנוכחית לאקסל/CSV">⬇ ייצוא לרשימה</button>
           </div></div>
         <div class="toolbar">
           ${filters.map(([v, l]) => html`<button key=${v} class=${"tab" + (status === v ? " active" : "")} onClick=${() => setStatus(v)}>${l}</button>`)}
           <input class="search" placeholder="חיפוש חברה / מייל / תחום…" value=${q}
-            onInput=${(e) => setQ(e.target.value)} onKeyDown=${(e) => e.key === "Enter" && load()} />
-          <button class="btn sm ghost" onClick=${load}>חיפוש</button>
+            onInput=${(e) => setQ(e.target.value)} onKeyDown=${(e) => e.key === "Enter" && (setPage(0), load(0))} />
+          <button class="btn sm ghost" onClick=${() => { setPage(0); load(0); }}>חיפוש</button>
         </div>
         <div class="scroll">
           ${!leads ? html`<div class="loading">טוען…</div>` : leads.length === 0
@@ -359,6 +381,11 @@
             </tbody>
           </table>`}
         </div>
+        ${leads && total > PAGE && html`<div class="pager">
+          <button class="btn sm ghost" disabled=${page === 0} onClick=${() => goPage(page - 1)}>→ הקודם</button>
+          <span>עמוד ${page + 1} מתוך ${Math.ceil(total / PAGE)} · ${page * PAGE + 1}–${Math.min(total, (page + 1) * PAGE)} מתוך ${total}</span>
+          <button class="btn sm ghost" disabled=${(page + 1) * PAGE >= total} onClick=${() => goPage(page + 1)}>הבא ←</button>
+        </div>`}
         ${adding && html`<${AddLeadModal} onClose=${() => setAdding(false)} onSaved=${() => { setAdding(false); load(); }} />`}
         ${offer && html`<${FollowupModal} draft=${offer} title="ההצעה של הסוכן — טיוטה" onClose=${() => setOffer(null)} />`}
         ${record && html`<${LeadRecordModal} lead=${record} onClose=${() => setRecord(null)} onAction=${act} />`}
@@ -414,6 +441,12 @@
     const [err, setErr] = useState("");
     const load = useCallback(async () => { const r = await api("/users"); setRows(r.users); }, []);
     useEffect(() => { load(); }, []);
+    async function resetUser(u) {
+      if (!window.confirm("להנפיק ל-" + u.name + " קוד כניסה חדש? הסיסמה הקודמת תפסיק לעבוד והמכשירים שלו יתנתקו.")) return;
+      setErr(""); setMade(null);
+      try { const r = await api("/users/" + u.id + "/reset", { method: "POST" }); setMade(r.user); load(); }
+      catch (ex) { setErr(ex.message); }
+    }
     async function create(e) {
       e.preventDefault(); setErr(""); setMade(null);
       try {
@@ -437,14 +470,104 @@
         </div>
         <div class="scroll">
           ${!rows ? html`<div class="loading">טוען…</div>` : html`<table>
-            <thead><tr><th>שם</th><th>אימייל</th><th>תפקיד</th><th>קוד</th></tr></thead>
+            <thead><tr><th>שם</th><th>אימייל</th><th>תפקיד</th><th>קוד</th><th>סיסמה</th></tr></thead>
             <tbody>${rows.map((u) => html`<tr key=${u.id}>
               <td><div class="company">${u.name}</div></td>
               <td><div class="email">${u.email}</div></td>
-              <td>${u.role === "admin" ? "מנהלת" : "סוכן"}</td>
+              <td>${u.role === "admin" ? "מנהלת" : u.role === "client" ? "לקוח" : "סוכן"}</td>
               <td><span class="code">${u.access_code || "—"}</span></td>
+              <td>${u.role !== "admin" && html`<button class="btn sm ghost" onClick=${() => resetUser(u)}>קוד כניסה חדש</button>`}</td>
             </tr>`)}</tbody></table>`}
         </div>
+      </div>`;
+  }
+
+  // ---------- Send approval (per list, documented) ----------
+  function SendApproval() {
+    const [view, setView] = useState("ready");
+    const [data, setData] = useState(null);
+    const [page, setPage] = useState(0);
+    const [sel, setSel] = useState({});
+    const [open, setOpen] = useState(null);
+    const [msg, setMsg] = useState(null);
+    const [busy, setBusy] = useState(false);
+    const PAGE = 20;
+    const load = useCallback(async (v, p) => {
+      setData(null);
+      try { setData(await api("/send/queue?view=" + v + "&limit=" + PAGE + "&offset=" + (p * PAGE))); }
+      catch (e) { setMsg({ ok: false, text: e.message }); setData({ leads: [], counts: {} }); }
+    }, []);
+    useEffect(() => { setPage(0); setSel({}); load(view, 0); }, [view]);
+    const chosen = Object.keys(sel).filter((k) => sel[k]).map(Number);
+    const counts = (data && data.counts) || {};
+    async function act(path, body, okText) {
+      setBusy(true); setMsg(null);
+      try {
+        const r = await api(path, { method: "POST", body: JSON.stringify(body) });
+        setMsg({ ok: true, text: okText(r) }); setSel({}); await load(view, page);
+      } catch (e) { setMsg({ ok: false, text: e.message }); }
+      setBusy(false);
+    }
+    const allOnPage = data && data.leads.length > 0 && data.leads.every((l) => sel[l.id]);
+    function toggleAll() {
+      const n = { ...sel };
+      data.leads.forEach((l) => { n[l.id] = !allOnPage; });
+      setSel(n);
+    }
+    const total = view === "ready" ? counts.ready : view === "approved" ? counts.approved : counts.nodraft;
+    return html`
+      <div class="card">
+        <div class="head"><h2>אישור שליחה</h2><span class="muted">שום הודעה לא נשלחת בלי האישור שלך כאן</span></div>
+        <div style=${{ padding: "14px 18px" }}>
+          <div class="send-state">
+            <div class=${"pill " + (data && data.mailbox_connected ? "ok" : "warn")}>
+              ${data ? (data.mailbox_connected ? "תיבת המייל מחוברת" : "תיבת המייל עדיין לא מחוברת — אישור נשמר, אבל לא יישלח כלום עד שתתחבר") : "בודק…"}
+            </div>
+            ${data && data.paused && html`<div class="pill warn">השליחה עצורה (עצירת חירום)</div>`}
+            ${data && html`<div class="pill">קצב: עד ${data.daily_cap} ביום · בשעות עבודה בלבד</div>`}
+          </div>
+          ${msg && html`<div class=${msg.ok ? "notice" : "err"}>${msg.text}</div>`}
+          <div class="toolbar" style=${{ padding: "10px 0" }}>
+            ${[["ready", "מחכים לאישור" + (counts.ready != null ? " (" + counts.ready + ")" : "")],
+               ["approved", "אושרו וממתינים לשליחה" + (counts.approved != null ? " (" + counts.approved + ")" : "")],
+               ["nodraft", "בלי טיוטה" + (counts.nodraft != null ? " (" + counts.nodraft + ")" : "")]]
+              .map(([v, l]) => html`<button key=${v} class=${"tab" + (view === v ? " active" : "")} onClick=${() => setView(v)}>${l}</button>`)}
+          </div>
+          ${view === "nodraft" && html`<div class="notice">ללידים האלה אין עדיין נוסח פנייה. "הכנת טיוטות" ממלאת להם את ההצעה של הסוכן שמצא אותם — אחר כך הם יופיעו ב"מחכים לאישור" וכך תראי כל נוסח לפני שהוא יוצא.
+            <div style=${{ marginTop: "8px" }}><button class="btn sm" disabled=${busy || !counts.nodraft} onClick=${() => act("/send/prepare", {}, (r) => "הוכנו " + r.prepared + " טיוטות" + (r.skipped ? " · " + r.skipped + " דולגו (אין הצעה מתאימה)" : ""))}>הכנת טיוטות (עד 100 בכל לחיצה)</button></div></div>`}
+          ${view === "ready" && html`<div class="row-actions" style=${{ gap: "8px", flexWrap: "wrap", marginBottom: "10px" }}>
+            <button class="btn sm ghost" onClick=${toggleAll} disabled=${!data || !data.leads.length}>${allOnPage ? "ביטול סימון העמוד" : "סימון כל העמוד"}</button>
+            <button class="btn" disabled=${busy || !chosen.length}
+              onClick=${() => window.confirm("לאשר שליחה ל-" + chosen.length + " לידים? ההודעות יישלחו לאט, בשעות עבודה, בתקרה היומית.") && act("/send/approve", { ids: chosen }, (r) => "אושרו " + r.approved + " לידים (אצווה #" + r.batch + ")")}>
+              ✔ אישור שליחה ל-${chosen.length} שנבחרו</button>
+          </div>`}
+          ${view === "approved" && html`<div class="row-actions" style=${{ marginBottom: "10px" }}>
+            <button class="btn sm ghost" disabled=${busy || !counts.approved}
+              onClick=${() => window.confirm("לבטל את האישור לכל מי שעוד לא נשלח?") && act("/send/revoke", { all: true }, (r) => "בוטל אישור ל-" + r.revoked + " לידים")}>ביטול אישור לכולם</button>
+          </div>`}
+        </div>
+        <div class="scroll">
+          ${!data ? html`<div class="loading">טוען…</div>` : data.leads.length === 0
+            ? html`<div class="loading">${view === "ready" ? "אין כרגע לידים שמחכים לאישור." : view === "approved" ? "לא אושר דבר — אין מה שמחכה לשליחה." : "כל הלידים עם מייל כבר עם טיוטה."}</div>`
+            : html`<table>
+              <thead><tr>${view === "ready" && html`<th></th>`}<th>חברה</th><th>מייל</th><th class="hide-sm">תחום · עיר</th><th>הנוסח</th>${view === "approved" && html`<th></th>`}</tr></thead>
+              <tbody>${data.leads.map((l) => html`<${React.Fragment} key=${l.id}>
+                <tr>
+                  ${view === "ready" && html`<td><input type="checkbox" checked=${!!sel[l.id]} onChange=${(e) => setSel({ ...sel, [l.id]: e.target.checked })} /></td>`}
+                  <td><div class="company">${l.company}</div></td>
+                  <td><div class="email">${l.email}</div></td>
+                  <td class="hide-sm">${l.sector || "—"}${l.city ? " · " + l.city : ""}</td>
+                  <td><button class="btn sm ghost" onClick=${() => setOpen(open === l.id ? null : l.id)}>${open === l.id ? "הסתרה" : "הצגת הנוסח"}</button></td>
+                  ${view === "approved" && html`<td><button class="btn sm ghost" disabled=${busy} onClick=${() => act("/send/revoke", { ids: [l.id] }, () => "האישור בוטל")}>ביטול</button></td>`}
+                </tr>
+                ${open === l.id && html`<tr><td colspan="6"><div class="draft-box"><div><b>נושא: ${l.subject}</b></div><div class="draft-text">${l.draft}</div></div></td></tr>`}
+              <//>`)}</tbody></table>`}
+        </div>
+        ${data && total > PAGE && html`<div class="pager">
+          <button class="btn sm ghost" disabled=${page === 0} onClick=${() => { setPage(page - 1); load(view, page - 1); }}>→ הקודם</button>
+          <span>עמוד ${page + 1} מתוך ${Math.ceil(total / PAGE)}</span>
+          <button class="btn sm ghost" disabled=${(page + 1) * PAGE >= total} onClick=${() => { setPage(page + 1); load(view, page + 1); }}>הבא ←</button>
+        </div>`}
       </div>`;
   }
 
@@ -531,6 +654,7 @@
             <div class="stepc"><span class="num">3</span> שולחים, עוקבים, ומסירים מי שלא רלוונטי — אוטומטית</div>
           </div>
           <div class="notice">הלידים הראשונים שלך יופיעו כאן בלוח ברגע שהאיתור מתחיל. בלי להמציא — רק כתובות אמיתיות.</div>
+          <div class="kv" style=${{ marginTop: "10px" }}>סטטוס החשבון: <b>פעיל</b> · פרטי העסק נשמרו · חבילות ונקודות יתווספו בהמשך — עד אז אין שום חיוב.</div>
         </div>
       </div>`;
   }
@@ -855,12 +979,12 @@
   }
 
   // ---------- Progress by the audit stages ----------
-  const PROGRESS_DATE = "20.12.2026";
+  const PROGRESS_DATE = "23.12.2026";
   const STAGES = [
     ["1", "מיפוי המערכת הקיימת (אודיט)", "done", "מה עובד, מה חסר ומה מסוכן."],
     ["2", "אפיון מוצר ומפת מסכים", "wait", "מסע הלקוח, המסכים והחבילות. ממתין לאישור שלך על 10 החלטות."],
-    ["3", "אבטחה, פרטיות והפרדת לקוחות", "doing", "הפרדת לקוחות נבדקה ותוקנה (46 בדיקות עוברות). נשאר: הסכמות מתועדות בהרשמה, מחיקה וייצוא של חשבון, מסמכי פרטיות ותנאי שימוש."],
-    ["4", "חשבונות ואזור אישי", "todo", "הרשמה, אשף הגדרה, מסך בית, חיפוש ותוצאות, דוח פעילות ביומן, עיצוב חדש."],
+    ["3", "אבטחה, פרטיות והפרדת לקוחות", "doing", "הפרדת לקוחות נבדקה ותוקנה (117 בדיקות עוברות). נשאר: הסכמות מתועדות בהרשמה, מחיקה וייצוא של חשבון, מסמכי פרטיות ותנאי שימוש."],
+    ["4", "חשבונות ואזור אישי", "doing", "נעשה: בחירת עיצוב, דוח עם יומן תאריכים וייצוא, החלפת סיסמה, שכחתי סיסמה, אישור שליחה לכל רשימה, עימוד ברשימת הלידים. נשאר: אימות מייל בהרשמה, רשימות שמורות, אנגלית, והעיצוב שתבחרי בכל המסכים."],
     ["5", "קרדיטים וחבילות", "todo", "ארנק קרדיטים, מדידת עלויות, שלוש חבילות."],
     ["6", "תשלומים ומנויים", "todo", "תשלום מאובטח, חידוש וביטול. בלי חיוב אמיתי לפני אישורך."],
     ["7", "ממשק ניהול", "todo", "הכנסות, לקוחות, עלויות ותקלות במקום אחד."],
@@ -869,11 +993,12 @@
   ];
   const STAGE_LABEL = { done: ["הושלם", "sent"], wait: ["ממתין לך", "no_reply"], doing: ["בתהליך", "no_reply"], next: ["הבא בתור", "queued"], todo: ["עוד לא התחיל", "new"] };
   const TODAY = [
-    ["הפרדת לקוחות", "נבדק", "sent", "לקוח לא רואה ולא משנה מידע של לקוח אחר. 46 בדיקות אוטומטיות עוברות."],
+    ["הפרדת לקוחות", "נבדק", "sent", "לקוח לא רואה ולא משנה מידע של לקוח אחר. 117 בדיקות אוטומטיות עוברות."],
     ["איסוף לידים אוטומטי", "עובד", "sent", "בערך 7 לידים ביום. היעד 25 עד 30 עוד לא הושג."],
     ["מרכז לידים וייצוא לרשימה", "עובד", "sent", "מסננים ומורידים קובץ."],
     ["כרטיס ליד", "עובד", "sent", "לחיצה על שורה פותחת את הפרטים."],
     ["חיבור וואטסאפ וקבוצות", "בתיקון", "no_reply", "הסריקה עכשיו בתוך המסך 'קבוצות וואטסאפ'."],
+    ["אישור שליחה", "עובד", "sent", "מסך 'אישור שליחה': רואים את הנוסח של כל ליד ומאשרים רשימה. בלי אישור לא יוצא כלום."],
     ["שליחת מיילים", "כבויה", "bounced", "תיבת segevmkg לא מחוברת. שום דבר לא נשלח."],
     ["סוכנים חיצוניים", "כרטיס חיבור בלבד", "new", "הסוכן עצמו רץ בפלטפורמה החיצונית."],
     ["טלגרם", "לא נבנה", "new", "אפשרי דרך בוט. ממתין להחלטה."],
@@ -1068,7 +1193,7 @@
       ["פייסבוק וטלגרם", "new", "לא נבנה", "ממתין להחלטה שלך."],
     ]],
     ["2", "מרכז לידים", [
-      ["רשימת הלידים", "sent", "עובד", "סינון, חיפוש וסינון 'לא נשלחו'. מציג עד 500."],
+      ["רשימת הלידים", "sent", "עובד", "סינון, חיפוש, ועמודים של 50 ברשומה."],
       ["כרטיס ליד", "sent", "עובד", "לחיצה על שורה: פרטים, מקור והערות."],
       ["ייצוא לרשימה", "sent", "עובד", "קובץ אחד לפי הסינון שבחרת."],
       ["הפרדת לקוחות", "sent", "נבדק", "כל לקוח רואה רק את הלידים שלו."],
@@ -1078,8 +1203,8 @@
       ["התאמה אישית ב-AI", "no_reply", "מחובר, לא נבדק", "מפתח Claude מוגדר. עוד לא נבדק על לידים חדשים."],
     ]],
     ["4", "אישור ושליחה", [
-      ["מסך אישור לפני שליחה", "new", "לא נבנה", "יבנה בשלב 4."],
-      ["שליחת מייל", "bounced", "כבויה", "אין סיסמת מייל והאישור הגורף כבוי. שום דבר לא נשלח."],
+      ["מסך אישור לפני שליחה", "sent", "עובד", "מאשרים לכל רשימה, ורואים כל נוסח לפני שהוא יוצא."],
+      ["שליחת מייל", "bounced", "כבויה", "אין סיסמת מייל. גם כשתחובר, יישלחו רק לידים שאושרו במסך אישור שליחה."],
     ]],
     ["5", "אחרי השליחה", [
       ["קריאת תשובות", "bounced", "כבויה", "תרוץ פעם ביום ב-20:00 אחרי חיבור המייל."],
@@ -1092,8 +1217,7 @@
       ["התקדמות ומפת מערכת", "sent", "עובד", "המסכים האלה."],
     ]],
     ["7", "עוד לא קיים (מהאפיון)", [
-      ["הרשמה עם אימות מייל", "new", "לא נבנה", "כולל איפוס סיסמה."],
-      ["אשף הגדרה ללקוח חדש", "new", "לא נבנה", "שלב 4."],
+      ["אימות מייל בהרשמה", "new", "לא נבנה", "שלב 4. איפוס סיסמה כבר קיים."],
       ["קרדיטים וחבילות", "new", "לא נבנה", "שלב 5."],
       ["תשלום ומנויים", "new", "לא נבנה", "שלב 6."],
       ["קונסולת ניהול מלאה", "new", "לא נבנה", "שלב 7."],
@@ -1221,7 +1345,7 @@
     const [modal, setModal] = useState(null); // "theme" | "account"
     const tabs = isClient
       ? [["dashboard", "לוח בקרה", "◧"]]
-      : [["dashboard", "לוח בקרה", "◧"], ["progress", "התקדמות", "✔"], ["map", "מפת המערכת", "▦"], ["agents", "חיבורי סוכנים", "⚡"], ["groups", "קבוצות וואטסאפ", "💬"], ["bounces", "חזרו", "↩"], ["activity", "דוחות", "▤"], ["users", "משתמשים", "👥"]];
+      : [["dashboard", "לוח בקרה", "◧"], ["progress", "התקדמות", "✔"], ["map", "מפת המערכת", "▦"], ["agents", "חיבורי סוכנים", "⚡"], ["groups", "קבוצות וואטסאפ", "💬"], ["send", "אישור שליחה", "✉"], ["bounces", "חזרו", "↩"], ["activity", "דוחות", "▤"], ["users", "משתמשים", "👥"]];
     const cur = tabs.find((t) => t[0] === tab) || tabs[0];
 
     return html`
@@ -1261,6 +1385,7 @@
             <//>`}
             ${tab === "progress" && html`<${Progress} />`}
             ${tab === "map" && html`<${SystemMap} />`}
+            ${tab === "send" && html`<${SendApproval} />`}
             ${tab === "bounces" && html`<${Bounces} onAction=${onAction} />`}
             ${tab === "activity" && html`<${Reports} />`}
             ${tab === "agents" && html`<${AgentsHub} />`}

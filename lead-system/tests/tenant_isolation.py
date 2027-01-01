@@ -228,6 +228,111 @@ def main():
         check(f"המכשיר שהחליף נשאר מחובר ({s})", s == 200)
         s, _ = call("POST", "/api/account/password", None, {"current": "x", "new": "newpassword2"})
         check(f"החלפת סיסמה בלי התחברות ({s})", s == 401)
+
+        print("\nי. אישור שליחה לכל רשימה")
+        seed = (
+            'require "%s/api/db.php"; $p=db();'
+            '$p->prepare("INSERT INTO agents (name, owner_user_id, offer, subject) VALUES (?,1,?,?)")->execute(["סוכן בדיקה","שלום {שם העסק}, הצעה ל{תחום}","נושא ל{שם העסק}"]);'
+            'for($i=1;$i<=3;$i++){ $p->prepare("INSERT INTO leads (agent_id,company,email,sector,status,subject,draft) VALUES (1,?,?,?,\'new\',\'נושא\',\'טיוטה\')")'
+            '->execute(["READY_$i","ready$i@x.co","מלונות"]); }'
+            '$p->prepare("INSERT INTO leads (agent_id,company,email,sector,status) VALUES (1,\'NODRAFT_1\',\'nd@x.co\',\'מלונות\',\'new\')")->execute();'
+            '$p->prepare("INSERT INTO suppressions (email, reason) VALUES (\'ready3@x.co\', \'test\')")->execute();'
+        ) % ROOT
+        subprocess.run(["php", "-r", seed], env=env, check=True)
+        for m, pth in [("GET", "/api/send/queue"), ("POST", "/api/send/approve"), ("POST", "/api/send/prepare"), ("POST", "/api/send/revoke")]:
+            s, _ = call(m, pth, A, {"ids": [1]} if m == "POST" else None)
+            check(f"{m} {pth} חסום ללקוח ({s})", s == 403)
+            s, _ = call(m, pth, staff, {"ids": [1]} if m == "POST" else None)
+            check(f"{m} {pth} חסום לאיש צוות ({s})", s == 403)
+            s, _ = call(m, pth, None, {"ids": [1]} if m == "POST" else None)
+            check(f"{m} {pth} בלי התחברות ({s})", s == 401)
+        s, b = call("GET", "/api/send/queue", admin)
+        q = jget(b)
+        ready = {l["company"]: l["id"] for l in q.get("leads", [])}
+        check("רק לידים מוכנים מופיעים לאישור (לא כתובת שביקשה הסרה, לא בלי טיוטה)", set(ready) == {"READY_1", "READY_2"})
+        check("המונים נכונים", q["counts"]["ready"] == 2 and q["counts"]["approved"] == 0 and q["counts"]["nodraft"] == 1)
+        s, b = call("POST", "/api/send/prepare", admin)
+        check(f"הכנת טיוטות עובדת ({s})", s == 200 and jget(b).get("prepared") == 1)
+        s, b = call("GET", "/api/send/queue", admin)
+        nd = [l for l in jget(b).get("leads", []) if l["company"] == "NODRAFT_1"]
+        check("הטיוטה מולאה משם העסק ומההצעה של הסוכן", nd and nd[0]["draft"] == "שלום NODRAFT_1, הצעה למלונות" and nd[0]["subject"] == "נושא לNODRAFT_1")
+        check("אחרי הכנת הטיוטה אין יותר ליד בלי טיוטה", jget(b)["counts"]["nodraft"] == 0)
+        s, b = call("POST", "/api/send/approve", admin, {"ids": []})
+        check(f"אישור בלי בחירה נדחה ({s})", s == 400)
+        s, b = call("POST", "/api/send/approve", admin, {"ids": list(range(1, 400))})
+        check(f"אישור של יותר מ-200 בבת אחת נדחה ({s})", s == 400)
+        s, b = call("POST", "/api/send/approve", admin, {"ids": [ready["READY_1"]], "note": "בדיקה"})
+        check(f"אישור ליד אחד עובד ({s})", s == 200 and jget(b).get("approved") == 1)
+        s, b = call("POST", "/api/send/approve", admin, {"ids": [ready["READY_1"]]})
+        check(f"אישור כפול לאותו ליד לא נספר שוב ({s})", s == 422)
+        s, b = call("GET", "/api/send/queue?view=approved", admin)
+        check("הליד שאושר עבר לרשימת 'אושרו'", [l["company"] for l in jget(b).get("leads", [])] == ["READY_1"])
+        s, b = call("GET", "/api/send/queue", admin)
+        check("הליד שאושר כבר לא מחכה לאישור", {l["company"] for l in jget(b).get("leads", [])} == {"READY_2", "NODRAFT_1"})
+        s, b = call("POST", "/api/send/revoke", admin, {"ids": [ready["READY_1"]]})
+        check(f"ביטול אישור עובד ({s})", s == 200 and jget(b).get("revoked") == 1)
+        s, b = call("GET", "/api/send/queue", admin)
+        check("אחרי ביטול שני הלידים שוב מחכים לאישור", {l["company"] for l in jget(b).get("leads", [])} == {"READY_1", "READY_2", "NODRAFT_1"})
+        s, b = call("GET", "/api/activity", admin)
+        check("האישור והביטול נרשמו ביומן", "send_approved" in b and "send_revoked" in b)
+
+        print("\nיא. עימוד ברשימת הלידים")
+        for i in range(60):
+            add(B, f"PAGE_{i:02d}", f"pg{i}@x.co")
+        s, b = call("GET", "/api/leads?limit=20&offset=0", B)
+        j = jget(b)
+        check("עמוד ראשון מחזיר 20 ומספר כולל נכון", len(j.get("leads", [])) == 20 and j.get("total") == 62)
+        s, b = call("GET", "/api/leads?limit=20&offset=60", B)
+        check("העמוד האחרון מחזיר את השארית", len(jget(b).get("leads", [])) == 2)
+        s, b = call("GET", "/api/leads?limit=9999", B)
+        check("בקשת עמוד ענק נחתכת ל-200", jget(b).get("limit") == 200)
+        s, b = call("GET", "/api/leads?limit=50&offset=0", A)
+        check("העימוד לא חושף לידים של אחרים", jget(b).get("total") == 3 and not any("PAGE_" in l["company"] for l in jget(b).get("leads", [])))
+
+        print("\nיב. שכחתי סיסמה + איפוס")
+        s, b = call("POST", "/api/password/forgot", None, {"email": "a@t.t"})
+        check(f"בקשת איפוס מחזירה תשובה רגילה ({s})", s == 200 and jget(b).get("ok") is True)
+        s, b2 = call("POST", "/api/password/forgot", None, {"email": "nobody@t.t"})
+        check("התשובה על כתובת לא רשומה זהה (לא חושפת מי רשום)", jget(b) == jget(b2))
+        s, _ = call("POST", "/api/password/reset", None, {"token": "bogus", "new": "brandnewpass1"})
+        check(f"קישור מומצא נדחה ({s})", s == 400)
+        mk = (
+            'require "%s/api/db.php"; $p=db(); $uid=(int)$p->query("SELECT id FROM users WHERE email=\'b@t.t\'")->fetchColumn();'
+            '$p->prepare("INSERT INTO password_resets (token_hash,user_id,expires_at) VALUES (?,?,?)")'
+            '->execute([hash("sha256","tok-good"),$uid,gmdate("Y-m-d H:i:s",time()+600)]);'
+            '$p->prepare("INSERT INTO password_resets (token_hash,user_id,expires_at) VALUES (?,?,?)")'
+            '->execute([hash("sha256","tok-old"),$uid,gmdate("Y-m-d H:i:s",time()-600)]);'
+        ) % ROOT
+        subprocess.run(["php", "-r", mk], env=env, check=True)
+        s, _ = call("POST", "/api/password/reset", None, {"token": "tok-old", "new": "brandnewpass1"})
+        check(f"קישור שפג תוקפו נדחה ({s})", s == 400)
+        s, _ = call("POST", "/api/password/reset", None, {"token": "tok-good", "new": "short"})
+        check(f"סיסמה קצרה באיפוס נדחית ({s})", s == 400)
+        s, _ = call("GET", "/api/me", B)
+        check(f"לפני האיפוס המכשיר של ב' מחובר ({s})", s == 200)
+        s, _ = call("POST", "/api/password/reset", None, {"token": "tok-good", "new": "brandnewpass1"})
+        check(f"איפוס עם קישור תקף עובד ({s})", s == 200)
+        check("הסיסמה החדשה נכנסת", login("b@t.t", "brandnewpass1") is not None)
+        check("הסיסמה הישנה לא נכנסת", login("b@t.t", "clientpass1") is None)
+        s, _ = call("GET", "/api/me", B)
+        check(f"אחרי האיפוס המכשיר הישן נותק ({s})", s == 401)
+        s, _ = call("POST", "/api/password/reset", None, {"token": "tok-good", "new": "another-pass-2"})
+        check(f"אותו קישור לא עובד פעמיים ({s})", s == 400)
+
+        print("\nיג. המנהלת מנפיקה קוד כניסה חדש")
+        s, b = call("GET", "/api/users", admin)
+        uid_a = [u["id"] for u in jget(b).get("users", []) if u["email"] == "a@t.t"][0]
+        s, _ = call("POST", f"/api/users/{uid_a}/reset", A)
+        check(f"לקוח לא יכול לאפס משתמש ({s})", s == 403)
+        s, _ = call("POST", f"/api/users/{uid_a}/reset", staff)
+        check(f"איש צוות לא יכול לאפס משתמש ({s})", s == 403)
+        s, b = call("POST", f"/api/users/{uid_a}/reset", admin)
+        code = jget(b).get("user", {}).get("access_code")
+        check(f"המנהלת מקבלת קוד חדש ({s})", s == 200 and code)
+        check("הקוד החדש משמש להתחברות", login("a@t.t", code) is not None)
+        check("הסיסמה הקודמת כבר לא נכנסת", login("a@t.t", "newpassword1") is None)
+        s, _ = call("POST", "/api/users/99999/reset", admin)
+        check(f"איפוס משתמש שלא קיים ({s})", s == 404)
     finally:
         server.terminate()
         try:

@@ -14,6 +14,7 @@ require_once __DIR__ . '/agents.php';
 require_once __DIR__ . '/hunter.php';
 require_once __DIR__ . '/wa.php';
 require_once __DIR__ . '/reports.php';
+require_once __DIR__ . '/approval.php';
 
 $path   = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
 $method = $_SERVER['REQUEST_METHOD'];
@@ -80,6 +81,10 @@ try {
         handle_delete_group((int) $m[1]);
     }
 
+    if (preg_match('#^/api/users/(\d+)/reset$#', $path, $m) && $method === 'POST') {
+        handle_admin_reset_user((int) $m[1]);
+    }
+
     $route = "$method $path";
     match ($route) {
         'POST /api/login'       => handle_login(),
@@ -106,6 +111,12 @@ try {
         'GET /api/report'        => handle_report(),
         'GET /api/report/export' => handle_report_export(),
         'POST /api/account/password' => handle_change_password(),
+        'POST /api/password/forgot'  => handle_forgot_password(),
+        'POST /api/password/reset'   => handle_reset_password(),
+        'GET /api/send/queue'        => handle_send_queue(),
+        'POST /api/send/prepare'     => handle_send_prepare(),
+        'POST /api/send/approve'     => handle_send_approve(),
+        'POST /api/send/revoke'      => handle_send_revoke(),
         'GET /api/wa/status'    => handle_wa_status(),
         'GET /api/wa/auth'      => handle_wa_auth_get(),
         'POST /api/wa/auth'     => handle_wa_auth_set(),

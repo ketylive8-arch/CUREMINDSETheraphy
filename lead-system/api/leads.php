@@ -61,10 +61,16 @@ function handle_leads(): void
         $like = "%$q%";
         array_push($args, $like, $like, $like);
     }
-    $sql .= ' ORDER BY updated_at DESC, id DESC LIMIT 500';
+    // עימוד: ברירת מחדל 50 בעמוד (עד 200); total = כמה יש בסך הכול לסינון הזה.
+    $cnt = db()->prepare(str_replace('SELECT *', 'SELECT COUNT(*)', $sql));
+    $cnt->execute($args);
+    $total = (int) $cnt->fetchColumn();
+    $limit = max(1, min(200, (int) ($_GET['limit'] ?? 50)));
+    $offset = max(0, (int) ($_GET['offset'] ?? 0));
+    $sql .= " ORDER BY updated_at DESC, id DESC LIMIT $limit OFFSET $offset";
     $st = db()->prepare($sql);
     $st->execute($args);
-    json_out(['leads' => $st->fetchAll()]);
+    json_out(['leads' => $st->fetchAll(), 'total' => $total, 'limit' => $limit, 'offset' => $offset]);
 }
 
 /** Add a lead manually (a lead Kety found herself — e.g. from Facebook).

@@ -179,6 +179,93 @@ function handle_change_password(): void
     json_out(['ok' => true]);
 }
 
+/** כתובת האתר לקישורים במיילים. לא נבנית מכותרת Host של הבקשה (מניעת הזרקת קישור). */
+function app_url(): string
+{
+    db();
+    return rtrim((string) (env('APP_URL', '') ?: 'https://segev-mkg-leads.onrender.com'), '/');
+}
+
+/**
+ * "שכחתי סיסמה": שולחת קישור חד-פעמי (שעה) למייל. התשובה זהה תמיד — לא חושפת אם הכתובת רשומה.
+ * השליחה מתבצעת מתיבת segevmkg; אם היא עדיין לא מחוברת — מחזירים mail_ready=false והמסך מפנה למנהלת.
+ */
+function handle_forgot_password(): void
+{
+    $pdo = db();
+    $in = body();
+    $email = strtolower(trim((string) ($in['email'] ?? '')));
+    require_once __DIR__ . '/mailer.php';
+    $ready = mail_ready();
+    if (filter_var($email, FILTER_VALIDATE_EMAIL) && $ready) {
+        $st = $pdo->prepare("SELECT id, name FROM users WHERE email = ? AND status = 'active'");
+        $st->execute([$email]);
+        $u = $st->fetch();
+        if ($u) {
+            $cnt = $pdo->prepare('SELECT COUNT(*) FROM password_resets WHERE user_id = ? AND created_at >= ?');
+            $cnt->execute([(int) $u['id'], gmdate('Y-m-d H:i:s', time() - 3600)]);
+            if ((int) $cnt->fetchColumn() < 3) { // עד 3 בקשות בשעה לחשבון
+                $token = random_token(24);
+                $pdo->prepare('INSERT INTO password_resets (token_hash, user_id, expires_at) VALUES (?,?,?)')
+                    ->execute([hash('sha256', $token), (int) $u['id'], gmdate('Y-m-d H:i:s', time() + 3600)]);
+                $link = app_url() . '/?reset=' . $token;
+                try {
+                    smtp_send($email, 'איפוס סיסמה — Segev MKG',
+                        "שלום {$u['name']},\n\nביקשת לאפס את הסיסמה. הקישור תקף לשעה אחת:\n$link\n\nאם לא ביקשת — אפשר להתעלם מהמייל, הסיסמה לא תשתנה.");
+                    log_activity(null, (int) $u['id'], 'password_reset_sent', $email);
+                } catch (Throwable $e) {
+                    log_activity(null, (int) $u['id'], 'password_reset_failed', $e->getMessage());
+                }
+            }
+        }
+    }
+    json_out(['ok' => true, 'mail_ready' => $ready]);
+}
+
+/** קובעת סיסמה חדשה מהקישור. הקישור חד-פעמי, וכל המכשירים המחוברים מתנתקים. */
+function handle_reset_password(): void
+{
+    $pdo = db();
+    $in = body();
+    $token = (string) ($in['token'] ?? '');
+    $new = (string) ($in['new'] ?? '');
+    if (strlen($new) < 8) {
+        json_err('הסיסמה החדשה צריכה לפחות 8 תווים');
+    }
+    $st = $pdo->prepare('SELECT * FROM password_resets WHERE token_hash = ? AND used = 0 AND expires_at > ?');
+    $st->execute([hash('sha256', $token), gmdate('Y-m-d H:i:s')]);
+    $r = $st->fetch();
+    if ($token === '' || !$r) {
+        json_err('הקישור לא תקף או שפג תוקפו. אפשר לבקש קישור חדש.', 400);
+    }
+    $uid = (int) $r['user_id'];
+    $pdo->prepare('UPDATE users SET password_hash = ?, access_code = NULL WHERE id = ?')->execute([password_hash($new, PASSWORD_BCRYPT), $uid]);
+    $pdo->prepare('UPDATE password_resets SET used = 1 WHERE user_id = ?')->execute([$uid]);
+    $pdo->prepare('DELETE FROM sessions WHERE user_id = ?')->execute([$uid]);
+    log_activity(null, $uid, 'password_reset_done', '');
+    json_out(['ok' => true]);
+}
+
+/** המנהלת מנפיקה קוד כניסה זמני חדש למשתמש (כשאין מייל מחובר, או שהמשתמש נעול בחוץ). */
+function handle_admin_reset_user(int $id): void
+{
+    $a = require_admin();
+    $st = db()->prepare('SELECT id, name, email FROM users WHERE id = ?');
+    $st->execute([$id]);
+    $u = $st->fetch();
+    if (!$u) {
+        json_err('משתמש לא נמצא', 404);
+    }
+    if ((int) $u['id'] === (int) $a['id']) {
+        json_err('את הסיסמה שלך מחליפים דרך "החשבון שלי"', 400);
+    }
+    $code = strtoupper(substr(random_token(6), 0, 8));
+    db()->prepare('UPDATE users SET password_hash = ?, access_code = ? WHERE id = ?')->execute([password_hash($code, PASSWORD_BCRYPT), $code, $id]);
+    db()->prepare('DELETE FROM sessions WHERE user_id = ?')->execute([$id]);
+    log_activity(null, (int) $a['id'], 'admin_reset_password', (string) $u['email']);
+    json_out(['ok' => true, 'user' => ['name' => $u['name'], 'email' => $u['email'], 'access_code' => $code]]);
+}
+
 function public_user(array $u): array
 {
     return [

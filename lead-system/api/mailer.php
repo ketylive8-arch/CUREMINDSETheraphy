@@ -3,7 +3,7 @@
  * תיבת הדואר של segevmkg@gmail.com — שליחה וקריאת תשובות, ישירות מול Gmail
  * (SMTP 465 / IMAP 993 עם סיסמת אפליקציה), בלי ספריות ובלי שירות נוסף.
  *
- * שליחה: רק אחרי שקטי אישרה את הנוסחים (SEND_APPROVED=1), רק לידים של סוכן
+ * שליחה: רק לידים שקטי אישרה במסך "אישור שליחה" (send_ok), רק לידים של סוכן
  * הלידים עם מייל אמיתי וטיוטה, אף פעם לכתובת שביקשה הסרה, בשעות עבודה,
  * בקצב איטי ועם תקרה יומית.
  * תשובות: "הסר" / "לא רלוונטי" → רשימת הסרה + הליד מוסר מכל הרשימות.
@@ -152,7 +152,8 @@ function mail_sent_today(): int
 function mail_send_next(): string
 {
     $c = mail_cfg();
-    if (!mail_ready() || !$c['approved']) {
+    // שליחה רק ללידים שקטי אישרה (send_ok); SEND_PAUSED=1 = עצירת חירום לכל השליחה.
+    if (!mail_ready() || getenv('SEND_PAUSED') === '1') {
         return '';
     }
     if (!mail_business_hours()) {
@@ -163,7 +164,7 @@ function mail_send_next(): string
     }
     $lead = db()->query(
         "SELECT l.* FROM leads l
-          WHERE l.status = 'new' AND l.agent_id IS NOT NULL AND l.email IS NOT NULL AND l.email <> ''
+          WHERE l.status = 'new' AND l.send_ok IS NOT NULL AND l.agent_id IS NOT NULL AND l.email IS NOT NULL AND l.email <> ''
             AND l.draft IS NOT NULL AND l.draft <> '' AND l.subject IS NOT NULL AND l.subject <> ''
             AND NOT EXISTS (SELECT 1 FROM suppressions s WHERE LOWER(s.email) = LOWER(l.email))
             AND NOT EXISTS (SELECT 1 FROM leads o WHERE LOWER(o.email) = LOWER(l.email) AND o.id <> l.id AND o.status <> 'new')

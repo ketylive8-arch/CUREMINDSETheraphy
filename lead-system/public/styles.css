@@ -410,3 +410,12 @@ td.muted-cell{color:var(--ink-2);font-size:13.5px}
 :root[data-theme="soft"] .snav,:root[data-theme="soft"] .tab{border-radius:999px}
 :root[data-theme="soft"] .side-brand .logo,:root[data-theme="soft"] .topbar .logo{background:linear-gradient(150deg,#3E8E7E,#2F6F63)}
 :root[data-theme="soft"] .map-card,:root[data-theme="soft"] .wa-link,:root[data-theme="soft"] .bars-wrap{border-radius:18px}
+
+/* ---- pager + send approval (uses theme tokens so all 3 looks work) ---- */
+.pager { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 14px 18px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 14px; flex-wrap: wrap; }
+.send-state { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.pill { display: inline-block; padding: 6px 12px; border-radius: 999px; font-size: 13px; background: var(--sunken); color: var(--ink); }
+.pill.ok { background: var(--green-bg); color: var(--green); }
+.pill.warn { background: var(--amber-bg); color: var(--amber); }
+.draft-box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 4px 0 10px; }
+.draft-box .draft-text { white-space: pre-wrap; margin-top: 10px; line-height: 1.7; }

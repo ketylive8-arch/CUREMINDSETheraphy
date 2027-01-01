@@ -218,6 +218,31 @@ function migrate(PDO $pdo): void
             created_at $now
         )
     ");
+    // אישור שליחה מתועד לכל רשימה: ליד נשלח רק אם יש לו send_ok (מתי אושר) ומספר אצווה.
+    try { $pdo->exec('ALTER TABLE leads ADD COLUMN send_ok TEXT'); } catch (Throwable $e) {}
+    try { $pdo->exec('ALTER TABLE leads ADD COLUMN send_batch INTEGER'); } catch (Throwable $e) {}
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS send_batches (
+            id          $pk,
+            approved_by INTEGER,
+            lead_count  INTEGER NOT NULL DEFAULT 0,
+            note        TEXT,
+            revoked_at  TEXT,
+            created_at  $now
+        )
+    ");
+    // הסכמה מתועדת בהרשמה (גרסת הנוסח ומתי אושר) + איפוס סיסמה בקישור חד-פעמי.
+    try { $pdo->exec('ALTER TABLE users ADD COLUMN consent_at TEXT'); } catch (Throwable $e) {}
+    try { $pdo->exec('ALTER TABLE users ADD COLUMN consent_version TEXT'); } catch (Throwable $e) {}
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS password_resets (
+            token_hash TEXT PRIMARY KEY,
+            user_id    INTEGER NOT NULL,
+            expires_at TEXT NOT NULL,
+            used       INTEGER NOT NULL DEFAULT 0,
+            created_at $now
+        )
+    ");
     // Activity log — every action the system performs, so it is all visible.
     $pdo->exec("
         CREATE TABLE IF NOT EXISTS activity (
