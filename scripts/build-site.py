@@ -791,7 +791,7 @@ cnt.textContent=f?('מוצגים '+n+' מאמרים בנושא '+f):'';});})();<
         path = "/articles/" + a["slug"]
         toc = "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in a["toc"])
         body = hero(esc(a["h1"]), esc(a["answer"]), extra_btns=" ")
-        body += f'<section class="sec art"><div class="wrap"><p class="byline">מאת קטי שגב · עודכן ב-23.11.2026</p><nav class="toc" aria-label="תוכן העניינים"><h2>במאמר</h2><ol>{toc}</ol></nav><div class="txt">{a["body"]}</div></div></section>'
+        body += f'<section class="sec art"><div class="wrap"><p class="byline">מאת קטי שגב</p><nav class="toc" aria-label="תוכן העניינים"><h2>במאמר</h2><ol>{toc}</ol></nav><div class="txt">{a["body"]}</div></div></section>'
         faqh = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(an)}</p></details>" for q, an in a["faq"])
         body += f'<section class="sec"><div class="wrap"><h2>שאלות נפוצות</h2><div class="faq">{faqh}</div></div></section>'
         body += f'<section class="sec"><div class="wrap"><h2>לצעד הבא</h2><p>רוצים להבין אם זה מתאים לכם? <a href="{a["program"][0]}">{esc(a["program"][1])}</a>, או שיחת היכרות קצרה.</p></div></section>'
